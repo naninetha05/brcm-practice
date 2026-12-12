@@ -22,7 +22,7 @@ function Landing(){
   root.unmount()
  }
  return <div className="room relative flex flex-col items-center justify-center overflow-hidden text-center">
-  <span className='signature'>~Nani</span>
+  <span className="signature liquid-glass"><span>~Nani</span></span>
   <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover z-0" aria-hidden="true" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4"/>
   <div className="relative z-10 flex flex-col items-center px-6">
    <div className="animate-fade-rise text-xs tracking-[0.24em] font-medium">BRCM PRACTICE ROOM</div>

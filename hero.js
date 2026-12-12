@@ -25,7 +25,7 @@ var y0;
 function Lg() {
   return y0 || (y0 = 1, Uo.exports = Zg()), Uo.exports;
 }
-var Ul = Lg(), Ho = { exports: {} }, $ = {};
+var Rl = Lg(), Ho = { exports: {} }, $ = {};
 var g0;
 function Kg() {
   if (g0) return $;
@@ -3685,7 +3685,7 @@ Error generating stack: ` + a.message + `
     };
     return Bl === null ? P.memoizedState = Bl = l : Bl = Bl.next = l, Bl;
   }
-  function Rl() {
+  function Ul() {
     if (Tl === null) {
       var l = P.alternate;
       l = l !== null ? l.memoizedState : null;
@@ -3741,7 +3741,7 @@ Error generating stack: ` + a.message + `
     return typeof t == "function" ? t(l) : t;
   }
   function ni(l) {
-    var t = Rl();
+    var t = Ul();
     return af(t, Tl, l);
   }
   function af(l, t, e) {
@@ -3807,7 +3807,7 @@ Error generating stack: ` + a.message + `
     return u === null && (a.lanes = 0), [l.memoizedState, a.dispatch];
   }
   function uf(l) {
-    var t = Rl(), e = t.queue;
+    var t = Ul(), e = t.queue;
     if (e === null) throw Error(s(311));
     e.lastRenderedReducer = l;
     var a = e.dispatch, u = e.pending, n = t.memoizedState;
@@ -3822,7 +3822,7 @@ Error generating stack: ` + a.message + `
     return [n, a];
   }
   function br(l, t, e) {
-    var a = P, u = Rl(), n = el;
+    var a = P, u = Ul(), n = el;
     if (n) {
       if (e === void 0) throw Error(s(407));
       e = e();
@@ -4032,7 +4032,7 @@ Error generating stack: ` + a.message + `
     ), u.dispatch = e, a.memoizedState = l, [t, e, !1];
   }
   function xr(l) {
-    var t = Rl();
+    var t = Ul();
     return Rr(t, Tl, l);
   }
   function Rr(l, t, e) {
@@ -4047,7 +4047,7 @@ Error generating stack: ` + a.message + `
         throw i === Ja ? Wn : i;
       }
     else a = t;
-    t = Rl();
+    t = Ul();
     var u = t.queue, n = u.dispatch;
     return e !== t.memoizedState && (P.flags |= 2048, $a(
       9,
@@ -4060,10 +4060,10 @@ Error generating stack: ` + a.message + `
     l.action = t;
   }
   function Ur(l) {
-    var t = Rl(), e = Tl;
+    var t = Ul(), e = Tl;
     if (e !== null)
       return Rr(t, e, l);
-    Rl(), t = t.memoizedState, e = Rl();
+    Ul(), t = t.memoizedState, e = Ul();
     var a = e.queue.dispatch;
     return e.memoizedState = l, [t, a, !1];
   }
@@ -4071,7 +4071,7 @@ Error generating stack: ` + a.message + `
     return l = { tag: l, create: e, deps: a, inst: t, next: null }, t = P.updateQueue, t === null && (t = ai(), P.updateQueue = t), e = t.lastEffect, e === null ? t.lastEffect = l.next = l : (a = e.next, e.next = l, l.next = a, t.lastEffect = l), l;
   }
   function Hr() {
-    return Rl().memoizedState;
+    return Ul().memoizedState;
   }
   function ii(l, t, e, a) {
     var u = ct();
@@ -4083,7 +4083,7 @@ Error generating stack: ` + a.message + `
     );
   }
   function ci(l, t, e, a) {
-    var u = Rl();
+    var u = Ul();
     a = a === void 0 ? null : a;
     var n = u.memoizedState.inst;
     Tl !== null && a !== null && $c(a, Tl.memoizedState.deps) ? u.memoizedState = $a(t, n, e, a) : (P.flags |= l, u.memoizedState = $a(
@@ -4110,7 +4110,7 @@ Error generating stack: ` + a.message + `
     }
   }
   function Br(l) {
-    var t = Rl().memoizedState;
+    var t = Ul().memoizedState;
     return vy({ ref: t, nextImpl: l }), function() {
       if ((ml & 2) !== 0) throw Error(s(440));
       return t.impl.apply(void 0, arguments);
@@ -4141,13 +4141,13 @@ Error generating stack: ` + a.message + `
   function of() {
   }
   function Qr(l, t) {
-    var e = Rl();
+    var e = Ul();
     t = t === void 0 ? null : t;
     var a = e.memoizedState;
     return t !== null && $c(t, a[1]) ? a[0] : (e.memoizedState = [l, t], l);
   }
   function Vr(l, t) {
-    var e = Rl();
+    var e = Ul();
     t = t === void 0 ? null : t;
     var a = e.memoizedState;
     if (t !== null && $c(t, a[1]))
@@ -4264,10 +4264,10 @@ Error generating stack: ` + a.message + `
     return Fl(gu);
   }
   function Jr() {
-    return Rl().memoizedState;
+    return Ul().memoizedState;
   }
   function kr() {
-    return Rl().memoizedState;
+    return Ul().memoizedState;
   }
   function gy(l) {
     for (var t = l.return; t !== null; ) {
@@ -4560,7 +4560,7 @@ Error generating stack: ` + a.message + `
     },
     useDebugValue: of,
     useDeferredValue: function(l, t) {
-      var e = Rl();
+      var e = Ul();
       return wr(
         e,
         Tl.memoizedState,
@@ -4569,7 +4569,7 @@ Error generating stack: ` + a.message + `
       );
     },
     useTransition: function() {
-      var l = ni(Se)[0], t = Rl().memoizedState;
+      var l = ni(Se)[0], t = Ul().memoizedState;
       return [
         typeof l == "boolean" ? l : Ku(l),
         t
@@ -4581,7 +4581,7 @@ Error generating stack: ` + a.message + `
     useFormState: xr,
     useActionState: xr,
     useOptimistic: function(l, t) {
-      var e = Rl();
+      var e = Ul();
       return _r(e, Tl, l, t);
     },
     useMemoCache: ef,
@@ -4604,7 +4604,7 @@ Error generating stack: ` + a.message + `
     },
     useDebugValue: of,
     useDeferredValue: function(l, t) {
-      var e = Rl();
+      var e = Ul();
       return Tl === null ? sf(e, l, t) : wr(
         e,
         Tl.memoizedState,
@@ -4613,7 +4613,7 @@ Error generating stack: ` + a.message + `
       );
     },
     useTransition: function() {
-      var l = uf(Se)[0], t = Rl().memoizedState;
+      var l = uf(Se)[0], t = Ul().memoizedState;
       return [
         typeof l == "boolean" ? l : Ku(l),
         t
@@ -4625,7 +4625,7 @@ Error generating stack: ` + a.message + `
     useFormState: Ur,
     useActionState: Ur,
     useOptimistic: function(l, t) {
-      var e = Rl();
+      var e = Ul();
       return Tl !== null ? _r(e, Tl, l, t) : (e.baseState = l, [l, e.queue.dispatch]);
     },
     useMemoCache: ef,
@@ -15102,10 +15102,10 @@ const th = lh, eh = (f, _) => (T) => th(f, T?.class, T?.className), ah = (f, _) 
   };
 }, K0 = /* @__PURE__ */ _h(Ih), Ph = eh("inline-flex items-center justify-center rounded-full text-base font-medium transition-transform hover:scale-[1.03] active:scale-95 focus-visible:outline-2 disabled:pointer-events-none");
 function l1({ className: f, ..._ }) {
-  return /* @__PURE__ */ Ul.jsx("button", { "data-slot": "button", className: K0(Ph(), f), ..._ });
+  return /* @__PURE__ */ Rl.jsx("button", { "data-slot": "button", className: K0(Ph(), f), ..._ });
 }
 function M0({ className: f, ..._ }) {
-  return /* @__PURE__ */ Ul.jsx("input", { "data-slot": "input", className: K0("flex w-full min-w-0 rounded-full bg-transparent text-base outline-none disabled:opacity-50", f), ..._ });
+  return /* @__PURE__ */ Rl.jsx("input", { "data-slot": "input", className: K0("flex w-full min-w-0 rounded-full bg-transparent text-base outline-none disabled:opacity-50", f), ..._ });
 }
 const J0 = Pg.createRoot(document.getElementById("intro"));
 function t1() {
@@ -15126,27 +15126,27 @@ function t1() {
       document.body.classList.remove("entering"), J0.unmount();
     }
   }
-  return /* @__PURE__ */ Ul.jsxs("div", { className: "room relative flex flex-col items-center justify-center overflow-hidden text-center", children: [
-    /* @__PURE__ */ Ul.jsx("span", { className: "signature", children: "~Nani" }),
-    /* @__PURE__ */ Ul.jsx("video", { autoPlay: !0, loop: !0, muted: !0, playsInline: !0, className: "absolute inset-0 w-full h-full object-cover z-0", "aria-hidden": "true", src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" }),
-    /* @__PURE__ */ Ul.jsxs("div", { className: "relative z-10 flex flex-col items-center px-6", children: [
-      /* @__PURE__ */ Ul.jsx("div", { className: "animate-fade-rise text-xs tracking-[0.24em] font-medium", children: "BRCM PRACTICE ROOM" }),
-      /* @__PURE__ */ Ul.jsxs("h1", { style: { fontFamily: "'Instrument Serif', serif" }, className: "animate-fade-rise text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] font-normal", children: [
+  return /* @__PURE__ */ Rl.jsxs("div", { className: "room relative flex flex-col items-center justify-center overflow-hidden text-center", children: [
+    /* @__PURE__ */ Rl.jsx("span", { className: "signature liquid-glass", children: /* @__PURE__ */ Rl.jsx("span", { children: "~Nani" }) }),
+    /* @__PURE__ */ Rl.jsx("video", { autoPlay: !0, loop: !0, muted: !0, playsInline: !0, className: "absolute inset-0 w-full h-full object-cover z-0", "aria-hidden": "true", src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" }),
+    /* @__PURE__ */ Rl.jsxs("div", { className: "relative z-10 flex flex-col items-center px-6", children: [
+      /* @__PURE__ */ Rl.jsx("div", { className: "animate-fade-rise text-xs tracking-[0.24em] font-medium", children: "BRCM PRACTICE ROOM" }),
+      /* @__PURE__ */ Rl.jsxs("h1", { style: { fontFamily: "'Instrument Serif', serif" }, className: "animate-fade-rise text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] font-normal", children: [
         "Ready for",
-        /* @__PURE__ */ Ul.jsx("br", {}),
+        /* @__PURE__ */ Rl.jsx("br", {}),
         "your ",
-        /* @__PURE__ */ Ul.jsx("em", { children: "quiz?" })
+        /* @__PURE__ */ Rl.jsx("em", { children: "quiz?" })
       ] }),
-      /* @__PURE__ */ Ul.jsxs("form", { onSubmit: H, children: [
-        /* @__PURE__ */ Ul.jsx("div", { className: "modes liquid-glass", children: ["login", "signup"].map((Z) => /* @__PURE__ */ Ul.jsx("button", { type: "button", disabled: T, "aria-pressed": f === Z, onClick: () => {
+      /* @__PURE__ */ Rl.jsxs("form", { onSubmit: H, children: [
+        /* @__PURE__ */ Rl.jsx("div", { className: "modes liquid-glass", children: ["login", "signup"].map((Z) => /* @__PURE__ */ Rl.jsx("button", { type: "button", disabled: T, "aria-pressed": f === Z, onClick: () => {
           _(Z), U("");
         }, children: Z === "login" ? "Log in" : "Sign up" }, Z)) }),
-        /* @__PURE__ */ Ul.jsx("div", { className: "liquid-glass animate-fade-rise-delay rounded-full", children: /* @__PURE__ */ Ul.jsx(M0, { id: "nickname", readOnly: T, onChange: () => U(""), required: !0, maxLength: 28, pattern: ".*\\S.*", autoComplete: "username", "aria-label": "Enter your name", placeholder: "Enter your name", className: "text-center" }) }),
-        /* @__PURE__ */ Ul.jsx("div", { className: "liquid-glass animate-fade-rise-delay rounded-full", children: /* @__PURE__ */ Ul.jsx(M0, { id: "password", type: "password", readOnly: T, onChange: () => U(""), required: !0, maxLength: 256, autoComplete: f === "login" ? "current-password" : "new-password", "aria-label": "Password", placeholder: "Password", className: "text-center" }) }),
-        /* @__PURE__ */ Ul.jsx("div", { className: "animate-fade-rise-delay-2", children: /* @__PURE__ */ Ul.jsx(l1, { disabled: T, className: "liquid-glass cursor-pointer px-14 py-5", type: "submit", children: T ? "Please wait…" : f === "login" ? "Log in" : "Sign up" }) }),
-        C && /* @__PURE__ */ Ul.jsx("div", { role: "alert", style: { marginTop: 14, textShadow: "0 1px 4px #001", background: "#001d32dc", padding: 10, borderRadius: 14 }, children: C })
+        /* @__PURE__ */ Rl.jsx("div", { className: "liquid-glass animate-fade-rise-delay rounded-full", children: /* @__PURE__ */ Rl.jsx(M0, { id: "nickname", readOnly: T, onChange: () => U(""), required: !0, maxLength: 28, pattern: ".*\\S.*", autoComplete: "username", "aria-label": "Enter your name", placeholder: "Enter your name", className: "text-center" }) }),
+        /* @__PURE__ */ Rl.jsx("div", { className: "liquid-glass animate-fade-rise-delay rounded-full", children: /* @__PURE__ */ Rl.jsx(M0, { id: "password", type: "password", readOnly: T, onChange: () => U(""), required: !0, maxLength: 256, autoComplete: f === "login" ? "current-password" : "new-password", "aria-label": "Password", placeholder: "Password", className: "text-center" }) }),
+        /* @__PURE__ */ Rl.jsx("div", { className: "animate-fade-rise-delay-2", children: /* @__PURE__ */ Rl.jsx(l1, { disabled: T, className: "liquid-glass cursor-pointer px-14 py-5", type: "submit", children: T ? "Please wait…" : f === "login" ? "Log in" : "Sign up" }) }),
+        C && /* @__PURE__ */ Rl.jsx("div", { role: "alert", style: { marginTop: 14, textShadow: "0 1px 4px #001", background: "#001d32dc", padding: 10, borderRadius: 14 }, children: C })
       ] })
     ] })
   ] });
 }
-J0.render(/* @__PURE__ */ Ul.jsx(t1, {}));
+J0.render(/* @__PURE__ */ Rl.jsx(t1, {}));
