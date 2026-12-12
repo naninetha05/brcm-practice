@@ -38,7 +38,7 @@ body.entering,.room{height:100vh;height:100dvh;overflow:hidden;background:hsl(va
 
 .room .signature.liquid-glass{
  position:absolute;z-index:11;top:max(14px,env(safe-area-inset-top));right:max(4vw,env(safe-area-inset-right));
- background-color:#00223582;padding:10px 24px;color:white;font-size:16px;font-weight:500;line-height:22px;pointer-events:none
+ background-color:#00223582;padding:7px 18px;color:white;font-size:14px;font-weight:500;line-height:20px;pointer-events:none
 }
 .signature span{display:block;animation:name-float 2.8s ease-in-out infinite}
 @keyframes name-float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
