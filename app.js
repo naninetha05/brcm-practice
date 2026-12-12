@@ -10,11 +10,29 @@ function enter(e){
  e.preventDefault()
  user=$('nickname').value.trim()
  if(!user)return
- key='cp3:'+user.toLowerCase()
+ key='cp4:'+user.toLowerCase()
  state={}
- try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ try{
+  const saved=localStorage.getItem(key)
+  if(saved)state=JSON.parse(saved)
+  else{
+   const old=JSON.parse(localStorage.getItem('cp3:'+user.toLowerCase()))
+   if(old){state=upgradeAttempts(old);save()}
+  }
+ }catch{}
  restoreScores()
  home()
+}
+function upgradeAttempts(old){
+ // Bank numbers here are one-based. Keep the old order and best scores, but
+ // don't carry a choice over to a new question or a changed set of options.
+ const changed=new Set([3,8,10,11,12,13,14,19,20,21,22,25,27,28,30,33,37,38,39,42,45,46,53,55,62,65,71,72,74,75,77,79,84,85,91,95,98,101,104,105,108,110,113,114,115,116,117,118,120,122,130,135,136,139,140,141,143,144,145,147,148,151,152,153,158,161,162,165,167,168,169,170,171,172,173,174,176,179,180,186,187,190,191,192,193,194,195,197,202,205,208,209,210,211,213,214,215,216,217,218,219,220,221,222,227,228,230,238,240,241,242,243,244,245,247,250])
+ for(const attempt of Object.values(old)){
+  if(attempt.submitted)continue
+  attempt.ids.forEach((id,i)=>{if(changed.has(id+1))delete attempt.answers[i]})
+  attempt.count=attempt.ids.filter((id,i)=>attempt.answers[i]?.length===bank[id].n).length
+ }
+ return old
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{console.warn('Progress could not be saved')}}
 function home(){
