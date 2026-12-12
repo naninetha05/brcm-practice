@@ -35,3 +35,18 @@ body.entering,.room{height:100vh;height:100dvh;overflow:hidden;background:hsl(va
 .room{padding:20px 0;overflow-y:auto;justify-content:safe center}
 #syncStatus{font-size:13px;margin:auto;padding:0 12px 9px;color:#3545a8}
 @media(max-width:480px){body nav{width:96%;gap:5px}#leaders{font-size:12px}nav button.plain{font-size:13px}#brand{font-size:17px}}
+.room .signature{
+ position:absolute;z-index:11;top:max(16px,env(safe-area-inset-top));right:max(5vw,env(safe-area-inset-right));
+ font:italic 400 clamp(28px,3vw,42px)/1.2 'Instrument Serif',serif;
+ padding:2px .14em;pointer-events:none;color:#ecfaff;
+ filter:drop-shadow(0 2px 3px #00213f) drop-shadow(0 0 8px #96eaff80)
+}
+@supports (background-clip:text){
+ .room .signature{
+  background:linear-gradient(110deg,#b9dcf5 36%,#fff 46%,#fff 50%,#94ebff 54%,#b9dcf5 64%) 100% 0/320% 100%;
+  background-clip:text;color:transparent;animation:signature-shine 3.8s ease-in-out infinite
+ }
+}
+@keyframes signature-shine{0%,12%{background-position:100% 0}68%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.room .signature{animation:none;background-position:50% 0}}
+@media(max-height:540px) and (max-width:560px){.room{padding-top:64px}}
