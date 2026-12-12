@@ -3,7 +3,7 @@ let user='',key,state={},items,l,s,filter=false
 const $=id=>document.getElementById(id)
 const bar=n=>'<div class="bar"><i style="width:'+n*2+'%"></i></div>'
 function welcome(){
- user='';app.innerHTML=start.innerHTML
+ location.reload()
  scrollTo(0,0)
 }
 function enter(e){
@@ -39,7 +39,7 @@ function home(){
  const passed=levels.filter((_,i)=>state[i]?.best>=45).length
  app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose any level. You need 45 of 50 to pass.</p></div><div class="medal">${passed}/5<small>passed</small></div></div>
  <div class="deck">`+levels.map((number,i)=>`<button class="folder c${i}" onclick="openLevel(${i})" aria-label="Level ${number}"><span class="tab" aria-hidden="true"></span><strong>${number}</strong></button>`).join('')+`</div>
-<p class="instructions">Each level has 50 questions. A new attempt shuffles the same questions. Unfinished attempts resume where you left off.</p>`
+<p class="instructions">Your nickname and score appear on the public leaderboard once you answer. Each level has 50 questions. A new attempt shuffles the same questions. Unfinished attempts resume where you left off.</p>`
  $('who').textContent=user
  scrollTo(0,0)
 }
@@ -167,4 +167,4 @@ async function showBoard(){
   if(profile?.pending)standing.insertAdjacentHTML('afterbegin','<p>Your latest answers are waiting to sync.</p>')
  }catch{standing.innerHTML='Scores are unavailable right now. <button class="plain" onclick="showBoard()">Retry</button>'}
 }
-welcome()
+
