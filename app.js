@@ -62,7 +62,7 @@ function home(){
  const passed=levels.filter((_,i)=>state[i]?.best>=45).length
  app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose any level. You need 45 of 50 to pass.</p></div><div class="medal">${passed}/5<small>passed</small></div></div>
  <div class="deck">`+levels.map((number,i)=>`<button class="folder c${i}" onclick="openLevel(${i})" aria-label="Level ${number}"><span class="tab" aria-hidden="true"></span><strong>${number}</strong></button>`).join('')+`</div>
-<p class="instructions">Your nickname and score appear on the public leaderboard once you answer. Each level has 50 questions. A new attempt shuffles the same questions. Unfinished attempts resume where you left off.</p>`
+<p class="instructions">Your nickname and score appear on the public leaderboard after you submit a level. Each level has 50 questions. A new attempt shuffles the same questions. Unfinished attempts resume where you left off.</p>`
  $('who').textContent=user
  scrollTo(0,0)
 }
@@ -154,7 +154,7 @@ async function showBoard(){
   if(!res.ok)throw Error()
   const rows=await res.json()
   if(!Array.isArray(rows))throw Error()
-  standing.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Player</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody></tbody></table>':'No scores yet. Answer a question to join the leaderboard.'
+  standing.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Player</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody></tbody></table>':'No scores yet. Submit a level to join the leaderboard.'
   for(const [i,row] of rows.slice(0,25).entries()){
    const tr=standing.querySelector('tbody').insertRow()
    for(const val of [i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
