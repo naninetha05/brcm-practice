@@ -29,8 +29,8 @@ function Landing(){
    <form onSubmit={start}>
     <div className="modes liquid-glass">{['login','signup'].map(m=><button type="button" key={m} disabled={busy} aria-pressed={mode===m} onClick={()=>{setMode(m);setError('')}}>{m==='login'?'Log in':'Sign up'}</button>)}</div>
     <div className="liquid-glass animate-fade-rise-delay rounded-full"><Input id="nickname" readOnly={busy} onChange={()=>setError('')} required maxLength={28} pattern=".*\S.*" autoComplete="username" aria-label="Username" placeholder="Enter your username" className="text-center"/></div>
-    <div className="liquid-glass animate-fade-rise-delay rounded-full"><Input id="password" type="password" readOnly={busy} onChange={()=>setError('')} required minLength={4} maxLength={256} autoComplete={mode==='login'?'current-password':'new-password'} aria-label="Password" placeholder={mode==='login'?'Password':'Password · 4+ characters'} className="text-center"/></div>
-    {mode==='signup'&&<p className="legacy">Already practiced? Use your original browser and username to keep your progress.</p>}
+    <div className="liquid-glass animate-fade-rise-delay rounded-full"><Input id="password" type="password" readOnly={busy} onChange={()=>setError('')} required maxLength={256} autoComplete={mode==='login'?'current-password':'new-password'} aria-label="Password" placeholder="Password" className="text-center"/></div>
+
     <div className="animate-fade-rise-delay-2"><Button disabled={busy} className="liquid-glass cursor-pointer px-14 py-5" type="submit">{busy?'Please wait…':mode==='login'?'Log in':'Sign up'}</Button></div>
     {error&&<div role="alert" style={{marginTop:14,textShadow:'0 1px 4px #001',background:'#001d32dc',padding:10,borderRadius:14}}>{error}</div>}
    </form>
