@@ -22,3 +22,16 @@ body.entering,.room{height:100vh;height:100dvh;overflow:hidden;background:hsl(va
 .room button,.room #nickname{text-shadow:0 1px 3px #00132f,0 0 6px #00132f}
 @media(min-width:740px) and (min-height:550px){.room{padding-bottom:9vh}.room form{margin-top:32px}}
 @media(max-width:540px) and (min-height:600px){.room h1{font-size:clamp(48px,15vw,64px)}}
+.room form{margin-top:22px;display:grid;gap:11px}
+.room .modes{display:flex;padding:4px}
+.room .modes button,.room form button{margin:0}
+.room .modes button{width:50%;padding:9px;border-radius:40px;background:transparent;font-size:14px}
+.room .modes button[aria-pressed=true]{background:white;color:#022f45;text-shadow:none}
+.room form .liquid-glass{background-color:#00223582}
+.room #password,.room #nickname{padding:14px 16px;background:transparent;border:0;box-shadow:none;color:white;margin:0;text-align:center;width:100%;font-size:16px;outline:0}
+.room #password::placeholder{color:#fffd}
+.room .legacy{color:white;background:#002235bc;padding:7px;border-radius:14px;font-size:14px}
+.room h1{font-size:clamp(46px,10vh,82px);margin-top:14px}
+.room{padding:20px 0;overflow-y:auto;justify-content:safe center}
+#syncStatus{font-size:13px;margin:auto;padding:0 12px 9px;color:#3545a8}
+@media(max-width:480px){body nav{width:96%;gap:5px}#leaders{font-size:12px}nav button.plain{font-size:13px}#brand{font-size:17px}}

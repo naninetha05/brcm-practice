@@ -6,31 +6,67 @@ function welcome(){
  location.reload()
  scrollTo(0,0)
 }
-async function enter(e){
- e.preventDefault()
- user=$('nickname').value.normalize('NFKC').trim().replace(/\s+/g,' ')
- if(!user)return
- key='cp4:'+user.toLowerCase()
- state={}
- try{
-  const saved=localStorage.getItem(key)
-  if(saved)state=JSON.parse(saved)
-  else{
-   const old=JSON.parse(localStorage.getItem('cp3:'+user.toLowerCase()))
-   if(old){state=upgradeAttempts(old);save()}
-  }
- }catch{}
- restoreScores()
- const result=await fetch(endpoint.replace('/scores','/claim'),{method:'POST',body:JSON.stringify({name:user,token:profile.token}),credentials:'omit',signal:AbortSignal.timeout(10000)})
- if(result.status===409)return 'That username is taken. Try another name.'
- if(result.status===400)return 'Choose a valid username up to 28 characters.'
- if(!result.ok || !(await result.json()).saved)throw Error()
- profile.name=user
- persist()
- if(profile.pending)syncScores()
- home()
- return ''
+
+let session,version,profile,timer,dirty=false,writing=null
+async function api(path,data){
+ const res=await fetch(endpoint.replace('/scores','/'+path),{method:'POST',body:JSON.stringify(data),credentials:'omit',signal:AbortSignal.timeout(20000),keepalive:true})
+ const result=await res.json()
+ if(!res.ok)throw new Error(result.error||'Please try again.')
+ return result
 }
+async function enter(mode,name,password){
+ name=name.normalize('NFKC').trim().replace(/\s+/g,' ')
+ if(!name)return 'Enter your username.'
+ const data={name,password}
+ if(mode==='signup'){
+  const suffix=name.toLowerCase()
+  const previous=JSON.parse(localStorage.getItem('claimpath-board-v1:'+suffix)||'null')
+  if(previous?.token){
+   data.legacy=previous.token
+   const old=JSON.parse(localStorage.getItem('cp4:'+suffix)||'null')||upgradeAttempts(JSON.parse(localStorage.getItem('cp3:'+suffix)||'{}'))
+   data.snapshot={state:old,answers:previous.answers}
+  }
+ }
+ let result
+ try{result=await api(mode,data)}catch(e){return e.message}
+ if(!result.session)return 'Login unavailable. Try again.'
+ session=result.session;version=result.version;user=result.name
+ state=result.snapshot.state;profile={answers:result.snapshot.answers}
+ home();return ''
+}
+function statusText(msg){$('syncStatus').textContent=msg}
+function save(){
+ dirty=true
+ statusText('Saving…')
+ clearTimeout(timer)
+ timer=setTimeout(syncScores,300)
+}
+async function syncScores(){
+ clearTimeout(timer)
+ if(writing)return writing
+ if(!session||!dirty)return
+ writing=(async()=>{
+  try{
+   while(dirty){
+    dirty=false
+    const result=await api('sync',{session,version,snapshot:{state,answers:profile.answers}})
+    version=result.version
+   }
+   statusText('Saved')
+  }catch(err){dirty=true;statusText(err.message+' · Unsaved')}
+  finally{writing=null}
+ })()
+ return writing
+}
+async function signOut(){
+ await syncScores()
+ if(dirty&&!confirm('Some changes are unsaved. Log out anyway?'))return
+ try{await api('logout',{session})}catch{}
+ session=null;location.reload()
+}
+window.addEventListener('online',syncScores)
+window.addEventListener('pagehide',syncScores)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)syncScores()})
 function upgradeAttempts(old){
  // Bank numbers here are one-based. Keep the old order and best scores, but
  // don't carry a choice over to a new question or a changed set of options.
@@ -42,7 +78,6 @@ function upgradeAttempts(old){
  }
  return old
 }
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{console.warn('Progress could not be saved')}}
 function home(){
  const passed=levels.filter((_,i)=>state[i]?.best>=45).length
  app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose any level. You need 45 of 50 to pass.</p></div><div class="medal">${passed}/5<small>passed</small></div></div>
@@ -118,7 +153,7 @@ function finish(){
  el.querySelector('.hint').textContent=items[i].n===2?'Select exactly two answers to continue.':'Choose an answer to continue.'
  jump(i);el.querySelector('input').focus({preventScroll:true});return
  }
- syncScores();s.submitted=true;s.best=Math.max(score(),s.best);save();render()
+ s.submitted=true;s.best=Math.max(score(),s.best);save();syncScores();render()
 }
 function retry(){
  if(!s.submitted && Object.values(s.answers).some(a=>a.length) && !confirm('Clear your current answers and shuffle this level?'))return
@@ -129,34 +164,7 @@ function sources(v){
  return v.src.split(',').map(code=>({B:'BRCM',N:'NHT',M:'BRCM MCQ'}[code[0]]+' p. '+code.slice(1))).join(' · ')
 }
 const endpoint='https://claimpath-scores-naninetha05.smarthull2.chatgpt.site/scores'
-let profile,storageKey,timer,writing=Promise.resolve()
-function restoreScores(){
- storageKey='claimpath-board-v1:'+user.toLowerCase()
- profile=null
- try{profile=JSON.parse(localStorage.getItem(storageKey))}catch{}
- if(!profile)profile={name:user,answers:{},revision:0,token:Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')}
-}
-function persist(){try{localStorage.setItem(storageKey,JSON.stringify(profile))}catch{}}
-function recordAnswer(i){
- profile.answers[s.ids[i]]=selected(i).slice()
- profile.revision++;profile.pending=true;persist()
- clearTimeout(timer);timer=setTimeout(syncScores,450)
-}
-function syncScores(){
- clearTimeout(timer)
- if(!profile?.pending)return writing
- const {name,answers,token,revision}=profile
- const body=JSON.stringify({name,answers,token,revision})
- writing=writing.then(async()=>{
-  try{
-   const res=await fetch(endpoint,{method:'POST',body,keepalive:true,credentials:'omit',signal:AbortSignal.timeout(8000)})
-   if(res.ok&&(await res.json()).saved&&profile?.revision===revision&&profile.token===token){profile.pending=false;persist()}
-  }catch{}
- })
- return writing
-}
-window.addEventListener('online',syncScores)
-window.addEventListener('pagehide',syncScores)
+function recordAnswer(i){profile.answers[s.ids[i]]=selected(i).slice()}
 async function showBoard(){
  if(!board.open)board.showModal()
  standing.textContent='Loading scores…'
@@ -171,7 +179,7 @@ async function showBoard(){
    const tr=standing.querySelector('tbody').insertRow()
    for(const val of [i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
   }
-  if(profile?.pending)standing.insertAdjacentHTML('afterbegin','<p>Your latest answers are waiting to sync.</p>')
+  if(dirty)standing.insertAdjacentHTML('afterbegin','<p>Your latest answers are waiting to sync.</p>')
  }catch{standing.innerHTML='Scores are unavailable right now. <button class="plain" onclick="showBoard()">Retry</button>'}
 }
 
