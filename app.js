@@ -3,7 +3,7 @@ let user='',key,state={},items,l,s,filter=false
 const $=id=>document.getElementById(id)
 const bar=n=>'<div class="bar"><i style="width:'+n*2+'%"></i></div>'
 function welcome(){
- user='';person.hidden=true;app.innerHTML=start.innerHTML
+ user='';app.innerHTML=start.innerHTML
  scrollTo(0,0)
 }
 function enter(e){
@@ -13,10 +13,10 @@ function enter(e){
  key='cp3:'+user.toLowerCase()
  state={}
  try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
- person.textContent='Switch name';person.hidden=false
+ restoreScores()
  home()
 }
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{person.textContent='Storage unavailable'}}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{console.warn('Progress could not be saved')}}
 function home(){
  const passed=levels.filter((_,i)=>state[i]?.best>=45).length
  app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose any level. You need 45 of 50 to pass.</p></div><div class="medal">${passed}/5<small>passed</small></div></div>
@@ -82,6 +82,7 @@ function pick(i,j){
  el.querySelectorAll('input').forEach(input=>input.disabled=complete(i)&&!input.checked)
  el.querySelector('.hint').textContent=complete(i)?'2 of 2 selected. Uncheck one to change it.':selected(i).length+' of 2 selected.'
  }else el.querySelector('.hint').textContent=''
+ if(complete(i))recordAnswer(i)
  s.count=items.filter((_,i)=>complete(i)).length;save();update()
 }
 function finish(){
@@ -91,7 +92,7 @@ function finish(){
  el.querySelector('.hint').textContent=items[i].n===2?'Select exactly two answers to continue.':'Choose an answer to continue.'
  jump(i);el.querySelector('input').focus({preventScroll:true});return
  }
- s.submitted=true;s.best=Math.max(score(),s.best);save();render()
+ syncScores();s.submitted=true;s.best=Math.max(score(),s.best);save();render()
 }
 function retry(){
  if(!s.submitted && Object.values(s.answers).some(a=>a.length) && !confirm('Clear your current answers and shuffle this level?'))return
@@ -101,8 +102,51 @@ function retry(){
 function sources(v){
  return v.src.split(',').map(code=>({B:'BRCM',N:'NHT',M:'BRCM MCQ'}[code[0]]+' p. '+code.slice(1))).join(' · ')
 }
-async function shareSite(){
- const url=location.protocol==='file:'?'https://naninetha05.github.io/brcm-practice/':location.href
- try{await navigator.clipboard.writeText(url);share.textContent='Copied ✓';setTimeout(()=>share.textContent='Share ↗',1800)}catch{prompt('Copy practice link',url)}
+const endpoint='https://claimpath-scores-naninetha05.smarthull2.chatgpt.site/scores'
+let profile,storageKey,timer,writing=Promise.resolve()
+function restoreScores(){
+ storageKey='claimpath-board-v1:'+user.toLowerCase()
+ profile=null
+ try{profile=JSON.parse(localStorage.getItem(storageKey))}catch{}
+ if(!profile)profile={name:user,answers:{},revision:0,token:Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')}
+ if(profile.pending)syncScores()
+}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(profile))}catch{}}
+function recordAnswer(i){
+ profile.answers[s.ids[i]]=selected(i).slice()
+ profile.revision++;profile.pending=true;persist()
+ clearTimeout(timer);timer=setTimeout(syncScores,450)
+}
+function syncScores(){
+ clearTimeout(timer)
+ if(!profile?.pending)return writing
+ const {name,answers,token,revision}=profile
+ const body=JSON.stringify({name,answers,token,revision})
+ writing=writing.then(async()=>{
+  try{
+   const res=await fetch(endpoint,{method:'POST',body,keepalive:true,credentials:'omit',signal:AbortSignal.timeout(8000)})
+   if(res.ok&&(await res.json()).saved&&profile?.revision===revision&&profile.token===token){profile.pending=false;persist()}
+  }catch{}
+ })
+ return writing
+}
+window.addEventListener('online',syncScores)
+window.addEventListener('pagehide',syncScores)
+async function showBoard(){
+ if(!board.open)board.showModal()
+ standing.textContent='Loading scores…'
+ await syncScores()
+ try{
+  const res=await fetch(endpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(9000)})
+  if(!res.ok)throw Error()
+  const rows=await res.json()
+  if(!Array.isArray(rows))throw Error()
+  standing.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Player</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody></tbody></table>':'No scores yet. Answer a question to join the leaderboard.'
+  for(const [i,row] of rows.slice(0,25).entries()){
+   const tr=standing.querySelector('tbody').insertRow()
+   for(const val of [i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
+  }
+  if(profile?.pending)standing.insertAdjacentHTML('afterbegin','<p>Your latest answers are waiting to sync.</p>')
+ }catch{standing.innerHTML='Scores are unavailable right now. <button class="plain" onclick="showBoard()">Retry</button>'}
 }
 welcome()

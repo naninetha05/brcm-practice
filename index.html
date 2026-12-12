@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClaimPath — BRCM Practice</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<header><nav><button id="brand" class="plain" onclick="user?home():welcome()"><svg viewBox="0 0 46 46" width="42" height="42"><rect x="1" y="1" width="44" height="44" rx="14" fill="#384bea"/><path d="M18 8h10v10h10v10H28v10H18V28H8V18h10z" fill="white"/><path d="m15 22 6 6 12-13" fill="none" stroke="#384bea" stroke-width="4"/></svg>ClaimPath</button><div class="row"><button id="person" class="plain" hidden onclick="welcome()"></button><button class="secondary" id="share" onclick="shareSite()">Share ↗</button></div></nav></header>
-<main id="app"></main>
+<header><nav><button id="brand" class="plain" onclick="user?home():welcome()"><svg viewBox="0 0 46 46" width="42" height="42"><rect x="1" y="1" width="44" height="44" rx="14" fill="#384bea"/><path d="M18 8h10v10h10v10H28v10H18V28H8V18h10z" fill="white"/><path d="m15 22 6 6 12-13" fill="none" stroke="#384bea" stroke-width="4"/></svg>ClaimPath</button><button class="secondary" id="leaders" onclick="showBoard()"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Leaderboard</button></nav></header>
+<dialog id="board" aria-labelledby="boardTitle"><div class="between"><div><div class="eyebrow">TOP 25</div><h2 id="boardTitle">Leaderboard</h2></div><button class="secondary" onclick="board.close()" aria-label="Close leaderboard">✕</button></div><p>Ranked by correct answers, then accuracy. Each question counts once. Your latest complete answer counts.</p><div id="standing" aria-live="polite"></div></dialog><main id="app"></main>
 <template id="start">
 <div class="landing">
 <section class="intro">
@@ -19,13 +19,13 @@
 <label for="nickname">Your name</label>
 <input id="nickname" name="nickname" required maxlength="28" pattern=".*\S.*" placeholder="Enter your name" autocomplete="off" oninput="this.setCustomValidity('')">
 <button class="main">Click here to choose a level <span>→</span></button>
-<small>Use a nickname. Your progress stays in this browser.</small>
+<small>Use a nickname. Once you answer a question, your nickname and score can appear on the public leaderboard.</small>
 </form>
 </section>
 <div class="scene" aria-hidden="true">
 <svg class="art" viewBox="0 0 570 600">
 <defs>
-<linearGradient id="board" x2=".8" y2="1"><stop stop-color="#879afa"/><stop offset=".48" stop-color="#4559eb"/><stop offset="1" stop-color="#2427ac"/></linearGradient>
+<linearGradient id="clipboard" x2=".8" y2="1"><stop stop-color="#879afa"/><stop offset=".48" stop-color="#4559eb"/><stop offset="1" stop-color="#2427ac"/></linearGradient>
 <linearGradient id="sheet" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff9e7"/></linearGradient>
 <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#bdc8e4"/><stop offset=".65" stop-color="#f8faff"/><stop offset="1" stop-color="#8e96b0"/></linearGradient>
 <linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#9cfadc"/><stop offset="1" stop-color="#25bb91"/></linearGradient>
@@ -36,7 +36,7 @@
 <path d="M30 335h190v185H30z" fill="url(#dots)" opacity=".4"/>
 <g transform="rotate(10 282 306)" filter="url(#shadow)">
 <rect x="103" y="78" width="360" height="462" rx="36" fill="#171d7a"/>
-<rect x="100" y="65" width="360" height="462" rx="36" fill="url(#board)" stroke="#889cff" stroke-width="3"/>
+<rect x="100" y="65" width="360" height="462" rx="36" fill="url(#clipboard)" stroke="#889cff" stroke-width="3"/>
 <rect x="126" y="100" width="309" height="403" rx="16" fill="#a6aad5"/>
 <rect x="126" y="94" width="309" height="403" rx="16" fill="#e5e6ef"/>
 <rect x="126" y="88" width="309" height="403" rx="16" fill="url(#sheet)"/>
@@ -57,4 +57,5 @@
 </svg>
 </div></div>
 </template>
-<script src="questions.js?v=3"></script><script src="app.js?v=3"></script></body></html>
+<script src="questions.js?v=4"></script><script src="app.js?v=4"></script></body></html>
+
