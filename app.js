@@ -6,9 +6,9 @@ function welcome(){
  location.reload()
  scrollTo(0,0)
 }
-function enter(e){
+async function enter(e){
  e.preventDefault()
- user=$('nickname').value.trim()
+ user=$('nickname').value.normalize('NFKC').trim().replace(/\s+/g,' ')
  if(!user)return
  key='cp4:'+user.toLowerCase()
  state={}
@@ -21,7 +21,15 @@ function enter(e){
   }
  }catch{}
  restoreScores()
+ const result=await fetch(endpoint.replace('/scores','/claim'),{method:'POST',body:JSON.stringify({name:user,token:profile.token}),credentials:'omit',signal:AbortSignal.timeout(10000)})
+ if(result.status===409)return 'That username is taken. Try another name.'
+ if(result.status===400)return 'Choose a valid username up to 28 characters.'
+ if(!result.ok || !(await result.json()).saved)throw Error()
+ profile.name=user
+ persist()
+ if(profile.pending)syncScores()
  home()
+ return ''
 }
 function upgradeAttempts(old){
  // Bank numbers here are one-based. Keep the old order and best scores, but
@@ -127,7 +135,6 @@ function restoreScores(){
  profile=null
  try{profile=JSON.parse(localStorage.getItem(storageKey))}catch{}
  if(!profile)profile={name:user,answers:{},revision:0,token:Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')}
- if(profile.pending)syncScores()
 }
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(profile))}catch{}}
 function recordAnswer(i){
