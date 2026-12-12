@@ -16,10 +16,10 @@ async function api(path,data){
 }
 async function enter(mode,name,password){
  name=name.normalize('NFKC').trim().replace(/\s+/g,' ')
- if(!name)return 'Enter your username.'
+ if(!name)return 'Enter your name.'
  const data={name,password}
  let result
- try{result=await api(mode,data)}catch(e){return e.message}
+ try{result=await api(mode,data)}catch(e){return e.message.replace(/Username/g,'Name').replace(/username/g,'name')}
  if(!result.session)return 'Login unavailable. Try again.'
  session=result.session;version=result.version;user=result.name
  state=result.snapshot.state;profile={answers:result.snapshot.answers}
