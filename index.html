@@ -1,23 +1,60 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ClaimPath • BRCM Practice</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#142642;font:16px/1.5 'Segoe UI',Arial,sans-serif}main,nav{width:min(1090px,92%);margin:auto}nav,.row,button,.brand,.tile,.between{display:flex;align-items:center;gap:12px}.between,nav{justify-content:space-between}header{background:white;border-bottom:1px solid #e2e8ef}nav{height:76px}.brand{font-size:23px;letter-spacing:-1px;font-weight:750;background:none;color:#122641;padding:0}.logo,.tile{display:grid;place-items:center;border-radius:15px;background:#126c62;color:white;width:42px;height:42px}svg{display:block}button{font:inherit;font-weight:600;font-size:14px;border:none;cursor:pointer;justify-content:center;background:#123452;color:white;border-radius:12px;padding:13px 20px;transition:transform .22s,background .22s,box-shadow .22s}button:hover{transform:translateY(-2px);box-shadow:0 6px 16px #15294220}button:active{transform:scale(.96)}button svg{transition:transform .25s}button:hover svg{transform:translateX(3px)}.light{background:white;color:#234361;border:1px solid #dce3ec}.tag,small{font-size:12px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}main{padding:32px 0 60px;animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(9px)}}.hero{background:linear-gradient(105deg,#102747 20%,#164960);border-radius:26px;color:white;position:relative;overflow:hidden;padding:40px 44px}.hero>svg{position:absolute;right:0;bottom:0;height:100%;width:55%}.copy{position:relative}.tag{color:#78edce;display:flex;gap:9px;align-items:center}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,49px);letter-spacing:-1.9px;line-height:1.12;margin:15px 0}p{color:#586981;font-size:15px}.hero p{color:#d1e0ec}.primary{background:#72e7c2;color:#093c39;margin-top:25px;padding:15px 24px}.primary:hover{background:#9ff4d9}.heading{margin:33px 0 17px}h2{font-size:25px;letter-spacing:-.7px}.card,.question,aside,.summary{border:1px solid #dfe6ed;background:white;border-radius:18px;padding:23px;box-shadow:0 3px 8px #203a6004;margin-bottom:14px}.card{display:grid;grid-template-columns:auto 1fr 140px 144px;gap:22px;align-items:center;transition:.25s}.card:hover{border-color:#9fbdbf;box-shadow:0 7px 22px #1433540a}.tile{width:68px;height:68px;border-radius:19px;background:var(--bg);color:var(--ink)}small{color:var(--ink)}h3{font-size:20px;letter-spacing:-.4px;margin:2px 0 4px}.card p{font-size:14px}.track{background:#e9eef3;height:6px;border-radius:9px;margin-top:9px;overflow:hidden}.track i{display:block;height:100%;background:#139a81;border-radius:9px}.muted{color:#566880;font-size:14px}.layout{display:grid;grid-template-columns:1fr 296px;gap:24px;align-items:start}aside{position:sticky;top:16px;max-height:96vh;overflow:auto}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0}.grid button{padding:7px 0;border-radius:8px;background:#eff3f8;color:#425672}.grid .done,.chosen{background:#e3f7f3;color:#086559;border-color:#149782}.wide{width:100%;margin-top:12px}.question{scroll-margin-top:18px}.question h3{font-size:18px;margin:9px 0 17px}.opt{display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #dbe3ec;border-radius:11px;margin-top:9px;padding:11px 14px;transition:.2s;font-size:15px}.opt:hover{border-color:#579f99}.opt input{accent-color:#09776c;width:17px;height:17px;flex-shrink:0}.opt b{margin-left:auto;font-size:13px}.good{color:#11693e!important;background:#e0f8e9!important;border-color:#54b77e!important}.bad{color:#a72134!important;background:#ffebed!important;border-color:#ef8890!important}.why{margin-top:15px;color:#294560}.summary{margin:18px 0}.mobile{display:none}.flag{animation:wave 3s infinite alternate;transform-origin:420px 58px}@keyframes wave{to{transform:skewY(5deg)}}footer{text-align:center;padding:24px;font-size:13px;color:#606f82}
-@media(max-width:850px){.card{grid-template-columns:auto 1fr auto}.meter{display:none}.layout{grid-template-columns:1fr}.mobile{display:flex;position:sticky;top:0;background:#f5f7fa;z-index:2;padding:9px 0}.question{scroll-margin-top:75px}aside{position:static;max-height:none}.hero>svg{opacity:.55;right:-12%}.hero{padding:30px}.hero p{max-width:60%}}
-@media(max-width:600px){nav{height:65px}main{padding-top:18px}.hero{padding:24px 20px 134px}.hero>svg{width:100%;height:152px;opacity:1;right:0}.hero p{max-width:none}.primary{margin-top:17px}.card{grid-template-columns:auto 1fr;padding:17px;gap:13px}.card button{grid-column:2}.tile{width:50px;height:54px}.meter{display:block;font-size:12px}.card h3{font-size:18px}.heading{flex-wrap:wrap;margin:22px 0 14px}h2{font-size:22px}.question{padding:17px}.summary{flex-wrap:wrap}.brand{font-size:20px}.light{padding:10px 13px}.tag{font-size:10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<header><nav><button class=brand onclick="home()"><span class=logo><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#aff5da" d="M11 2h10v9h9v10h-9v9H11v-9H2V11h9Z"/><path d="m9 16 5 5 10-11" fill="none" stroke="#126c62" stroke-width="3"/></svg></span>ClaimPath</button><button class=light id=share onclick="shareSite()">Share practice ↗</button></nav></header>
-<main id=app></main><footer>ClaimPath · Basic Revenue Cycle Management · Study practice only</footer>
-<template id=art><svg viewBox="0 0 600 310" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id=rock x2=".4" y2="1"><stop stop-color="#69d2be"/><stop offset="1" stop-color="#145876"/></linearGradient><linearGradient id=fade><stop stop-color="#133852"/><stop offset=".45" stop-color="#133852" stop-opacity="0"/></linearGradient></defs>
-<g fill="#94e3d9"><circle cx="360" cy="160" r="149" opacity=".06"/><circle cx="360" cy="160" r="123" opacity=".1"/><circle cx="360" cy="160" r="93" fill="#ffe0a2"/><path d="M170 68h50m-32-6h66m212 37h104m-60-7h38M96 144h110" stroke="#adebe0" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-<path d="M0 245 165 119 244 185 305 147 490 222 579 120 620 151V310H0" fill="#397e92"/>
-<path d="M94 310 267 173 311 192 420 67 634 276V310" fill="url(#rock)"/>
-<path d="M420 67 395 145 430 172 374 246 550 310H620V256" fill="#14516b"/>
-<path d="m420 67-59 68 40-19 10 13 14-22 44 8Z" fill="#e5fff7"/>
-<path d="M0 186Q140 172 285 264L600 310H0" fill="#113d59"/>
-<path d="M95 310Q226 247 341 244T600 151V310" fill="#0d3049"/>
-<path d="M175 310C237 265 475 280 374 230S290 210 362 164L419 79" stroke="#b0f7df" fill="none" stroke-width="3" stroke-dasharray="6 7"/>
-<g stroke="#0f5262" stroke-width="4" fill="#a2ffda"><circle cx="264" cy="284" r="8"/><circle cx="401" cy="252" r="8"/><circle cx="319" cy="199" r="8"/><circle cx="362" cy="164" r="8"/></g>
-<path d="M420 73V18" stroke="white" stroke-width="3"/><path class="flag" d="M422 18q16-7 29 0t27-1l-6 14 6 10q-16 8-30 1t-26 0" fill="#68f1c1"/>
-<path d="M0 0h600v310H0z" fill="url(#fade)"/></g></svg></template>
-<script src="questions.js"></script><script src="app.js"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClaimPath — BRCM Practice</title>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header><nav><button id="brand" class="plain" onclick="user?home():welcome()"><svg viewBox="0 0 46 46" width="42" height="42"><rect x="1" y="1" width="44" height="44" rx="14" fill="#384bea"/><path d="M18 8h10v10h10v10H28v10H18V28H8V18h10z" fill="white"/><path d="m15 22 6 6 12-13" fill="none" stroke="#384bea" stroke-width="4"/></svg>ClaimPath</button><div class="row"><button id="person" class="plain" hidden onclick="welcome()"></button><button class="secondary" id="share" onclick="shareSite()">Share ↗</button></div></nav></header>
+<main id="app"></main>
+<template id="start">
+<div class="landing">
+<section class="intro">
+<div class="eyebrow"><i></i> BRCM PRACTICE ROOM</div>
+<h1>Ready for<br>your <em>quiz?<svg viewBox="0 0 220 24"><path d="M3 19Q95 -1 216 8Q122 7 63 22" stroke="#ff6846" fill="none" stroke-linecap="round" stroke-width="5"/></svg></em></h1>
+<p>Practice medical billing with 250 questions across five levels. Score 45 out of 50 to pass each one.</p>
+<form onsubmit="enter(event)">
+<label for="nickname">Your name</label>
+<input id="nickname" name="nickname" required maxlength="28" pattern=".*\S.*" placeholder="Enter your name" autocomplete="off" oninput="this.setCustomValidity('')">
+<button class="main">Click here to choose a level <span>→</span></button>
+<small>Use a nickname. Your progress stays in this browser.</small>
+</form>
+</section>
+<div class="scene" aria-hidden="true">
+<svg class="art" viewBox="0 0 570 600">
+<defs>
+<linearGradient id="board" x2=".8" y2="1"><stop stop-color="#879afa"/><stop offset=".48" stop-color="#4559eb"/><stop offset="1" stop-color="#2427ac"/></linearGradient>
+<linearGradient id="sheet" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff9e7"/></linearGradient>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#bdc8e4"/><stop offset=".65" stop-color="#f8faff"/><stop offset="1" stop-color="#8e96b0"/></linearGradient>
+<linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#9cfadc"/><stop offset="1" stop-color="#25bb91"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="210%" height="230%"><feDropShadow dx="6" dy="18" stdDeviation="13" flood-color="#191845" flood-opacity=".26"/></filter>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#4653dd"/></pattern>
+</defs>
+<circle cx="284" cy="315" r="248" fill="#dae2ff"/><circle cx="272" cy="310" r="258" stroke="#a8b6f5" stroke-dasharray="5 9" fill="none"/>
+<path d="M30 335h190v185H30z" fill="url(#dots)" opacity=".4"/>
+<g transform="rotate(10 282 306)" filter="url(#shadow)">
+<rect x="103" y="78" width="360" height="462" rx="36" fill="#171d7a"/>
+<rect x="100" y="65" width="360" height="462" rx="36" fill="url(#board)" stroke="#889cff" stroke-width="3"/>
+<rect x="126" y="100" width="309" height="403" rx="16" fill="#a6aad5"/>
+<rect x="126" y="94" width="309" height="403" rx="16" fill="#e5e6ef"/>
+<rect x="126" y="88" width="309" height="403" rx="16" fill="url(#sheet)"/>
+<g fill="#60698b"><rect x="196" y="63" width="169" height="63" rx="15"/><path d="M239 72a41 41 0 0 1 82 0" /></g>
+<path fill="url(#steel)" fill-rule="evenodd" d="M239 66a41 41 0 0 1 82 0h29q15 0 15 15v24q0 14-14 14H210q-14 0-14-14V81q0-15 15-15zm29-7a12 12 0 1 0 24 0a12 12 0 1 0-24 0"/>
+<rect x="218" y="91" width="124" height="7" rx="3" fill="#8c94ad"/>
+<text x="158" y="187" font-family="Arial" font-size="37" font-weight="900" fill="#1a2555">BRCM</text>
+<path d="M160 207h234" stroke="#d8d9e5" stroke-width="3"/>
+<g transform="translate(158 232)"><rect width="39" height="39" rx="10" fill="#c8f2e0" stroke="#60caa7" stroke-width="2"/><path class="tick" d="m8 19 10 10L39 2" fill="none" stroke="#09956b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="5" width="166" height="11" rx="6" fill="#606e99"/><rect x="58" y="26" width="109" height="8" rx="4" fill="#d2d8e6"/></g><g transform="translate(158 300)"><rect width="39" height="39" rx="10" fill="#c8f2e0" stroke="#60caa7" stroke-width="2"/><path class="tick" d="m8 19 10 10L39 2" fill="none" stroke="#09956b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="5" width="135" height="11" rx="6" fill="#606e99"/><rect x="58" y="26" width="169" height="8" rx="4" fill="#d2d8e6"/></g><g transform="translate(158 368)"><rect width="39" height="39" rx="10" fill="#edf0ff" stroke="#a0a9de" stroke-width="2"/><rect x="58" y="5" width="166" height="11" rx="6" fill="#606e99"/><rect x="58" y="26" width="109" height="8" rx="4" fill="#d2d8e6"/></g>
+<path d="M158 446h199" stroke="#d3d9ed" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g class="float"><g transform="translate(102 154) rotate(-13)" filter="url(#shadow)"><circle r="72" cy="8" fill="#b93936"/><circle r="72" fill="#ff6748"/><circle r="62" fill="none" stroke="#ffccac" stroke-width="2" stroke-dasharray="4 4"/><text text-anchor="middle" y="9" font-family="Arial" font-weight="900" font-size="44" fill="white">90%</text><text text-anchor="middle" y="33" font-family="Arial" font-size="15" font-weight="700" letter-spacing="3" fill="white">PASS</text></g></g>
+<g transform="translate(505 184) rotate(29)" filter="url(#shadow)">
+<rect x="-24" width="48" height="303" rx="16" fill="#e99316"/><rect x="-24" width="48" height="63" rx="15" fill="#ff8676"/><path fill="#ffce35" d="M-24 52h34v239h-34z"/><path fill="#ffe882" d="M-24 52h11v239h-11z"/><rect x="-26" y="40" width="52" height="29" rx="5" fill="url(#steel)"/><path fill="#f8c696" d="M-24 290q10-14 17 0q10-14 17 0q7-14 14 0L0 353z"/><path d="m-8 332 8 21 8-21q-8-6-16 0" fill="#242345"/></g>
+<g class="float slow"><g transform="translate(110 461) rotate(-14)" filter="url(#shadow)"><rect x="-52" y="-46" width="104" height="104" rx="29" fill="#0e886e"/><rect x="-52" y="-55" width="104" height="104" rx="29" fill="url(#mint)"/><path d="m-26-3 18 19 36-40" fill="none" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<path fill="#ffbe22" d="M478 22q3 44 39 46-36 6-39 47-6-41-41-47 35-2 41-46M65 250q2 28 25 30-23 4-25 30-4-26-26-30 22-2 26-30"/>
+<path d="M461 491l28 22m-42 1 9 30m23-73 31 5" fill="none" stroke="#4544cc" stroke-width="8" stroke-linecap="round"/>
+</svg>
+</div></div>
+</template>
+<script src="questions.js?v=2"></script><script src="app.js?v=2"></script></body></html>

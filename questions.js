@@ -1,316 +1,252 @@
-const source=`#Patient|Provider|Payer|Guarantor|Clearinghouse
-Who receives care during a visit?|The patient is the person being treated.
-Which of the three Ps delivers medical services?|The provider performs the service.
-Which of the three Ps processes an insurance claim for payment?|The payer evaluates the claim under the plan.
-Who accepts financial responsibility for a child's bill?|The guarantor is responsible for the account balance.
-Who routes electronic claims between practices and insurers?|A clearinghouse checks and forwards claim files.
-#Beneficiary|Dependent|Subscriber|Benefits|Premium
-What term describes someone entitled to receive plan benefits?|A beneficiary qualifies for covered services.
-A child is added to a parent's plan. What is the child's relationship to the policyholder?|A dependent obtains coverage through the policyholder.
-Who holds the insurance policy covering their family?|The subscriber is the primary policyholder.
-What describes the services and coverage a plan provides?|Benefits specify what the plan covers.
-Which payment keeps a policy active each month?|Premiums pay for continued coverage.
-#Primary care provider|Specialist|Rendering physician|Referring physician|Supervising physician
-What does PCP stand for?|A PCP is usually the patient's first contact for care.
-Which general role focuses on a particular area of medicine?|Specialists concentrate on a specific field.
-Which claim role identifies the doctor who actually performed the service?|Rendering means providing the billed care.
-A doctor sends a patient to another clinician. Which role describes the sender?|The referring physician initiates the referral.
-Which role oversees another clinician's work?|The supervising physician provides clinical oversight.
-#Dermatology|Orthopedics|Ophthalmology|Podiatry|Gynecology
-Which specialty focuses on skin disorders?|Dermatology deals with the skin.
-Which specialty focuses on bones and joints?|Orthopedics covers the musculoskeletal system.
-Which specialty focuses on eye disease?|Ophthalmology is the medical specialty for eye care.
-Which specialty focuses on foot disorders?|Podiatry deals with foot and ankle conditions.
-Which specialty covers the female reproductive system?|Gynecology focuses on reproductive health.
-#Registered nurse|Nurse practitioner|Physician assistant|Anesthesiologist|Billing specialist
-Which title expands the credential RN?|RN stands for registered nurse.
-Which advanced nursing role is abbreviated NP?|NP stands for nurse practitioner.
-Which clinical role is abbreviated PA in the provider list?|PA here means physician assistant.
-Which physician specializes in anesthesia during procedures?|Anesthesiologists manage anesthesia care.
-Who handles pre-bill edits and rejected claims?|Billing staff correct claim submission problems.
-#Inpatient unit|Hospital outpatient department|Emergency department|Ambulatory surgical center|Physician office
-Where would a formally admitted patient stay overnight for hospital care?|Inpatient care follows a hospital admission.
-Where does a hospital provide scheduled non-emergency care without admission on its main campus outside an office?|The outpatient department treats patients without inpatient admission.
-Which hospital setting handles urgent emergencies?|The emergency department is equipped for emergency care.
-Which freestanding facility specializes in same-day surgery?|An ASC provides outpatient surgical services.
-Which setting corresponds to POS 11?|Code 11 identifies an office visit setting.
-#Skilled nursing facility|Hospice|Home health|Diagnostic laboratory|Pharmacy
-Which facility is abbreviated SNF?|SNF stands for skilled nursing facility.
-What service emphasizes comfort for terminally ill patients?|Hospice focuses on comfort and quality of life.
-Which service brings skilled care to a patient's residence?|Home health delivers care in the home.
-Where are blood specimens analyzed for test results?|Diagnostic laboratories perform specimen testing.
-Which location dispenses prescription drugs?|Pharmacies fill medication prescriptions.
-#Government insurance|Commercial insurance|Workers' compensation|Auto insurance|Medicare supplement
-Which broad insurance category includes Medicaid and Original Medicare?|These programs are sponsored by government.
-Which broad category includes private employer plans from Aetna or Cigna?|Commercial plans are issued by private insurers.
-Which liability coverage addresses work-related injuries and illness?|Workers' compensation covers occupational harm.
-Which coverage specifically addresses motor vehicle accidents?|Auto policies can include accident-related medical benefits.
-Which insurance is also known as Medigap?|Medigap supplements Original Medicare.
-#Date of service|Date of birth|Member ID|Payer ID|Patient account number
-Which date records when the patient received care?|DOS refers to the service date.
-Which demographic field records when a person was born?|DOB is the patient's birth date.
-Which identifier on an insurance card identifies the covered member?|The insurer assigns a member identifier.
-Which identifier routes electronic claims to the intended insurer?|The payer ID identifies the receiving insurer.
-Which identifier tracks a patient's account within a practice?|The practice assigns its own account number.
-#Calendar year|Contract year|Referral|Claim|Eligibility
-Which policy period runs from January through December?|A calendar year starts on January 1.
-Which annual period follows the policy's contract start date?|A contract year follows the agreement anniversary.
-What directs a patient from a PCP to a specialist?|A referral directs the patient to another provider.
-What request is sent to an insurer for payment of services?|A claim requests reimbursement for care.
-What is checked to confirm active coverage on the visit date?|Eligibility confirms enrollment for that date.
-#Appointment scheduling|Insurance verification|Front-end registration|Clinical encounter|Payment posting
-Which RCM step reserves a time for the visit?|Scheduling books the appointment.
-Which step checks plan status before the visit?|Verification confirms coverage and benefits.
-Which step handles check-in and demographic updates?|Registration records the patient's current details.
-During which step does the physician examine the patient?|The encounter is the clinical visit.
-Which step records a check received from the patient?|Payment posting records money received.
-#Documentation|Coding|Charge entry|Billing|Accounts receivable
-What turns a clinician's dictation into a visit note?|Documentation captures the clinical record.
-Which activity assigns standardized procedure and diagnosis codes?|Coding translates services and diagnoses into codes.
-Which step enters service charges into the billing system?|Charge entry records the amounts to bill.
-Which team submits completed claims to insurers?|Billing sends claims for adjudication.
-Which team investigates partially paid or unpaid balances?|AR follows outstanding amounts through resolution.
-#Assignment of benefits|Release of information|Advance beneficiary notice|Waiver of liability|Consent to treatment
-Which form authorizes direct payment of benefits to a provider?|AOB directs insurance payment to the provider.
-Which authorization permits sharing specified patient records?|ROI authorizes disclosure of information.
-What does ABN stand for in Medicare billing?|An ABN gives advance notice of possible noncoverage.
-Which phrase is abbreviated WOL in the notes?|WOL stands for waiver of liability.
-Which form records permission to receive clinical care?|Treatment consent documents agreement to care.
-#Insurance card|Photo ID|Superbill|Electronic health record|Explanation of benefits
-Which document is the usual source of the plan name and member number at check-in?|The insurance card identifies coverage.
-Which item helps the receptionist visually confirm identity?|A photo ID links a face with a name.
-Which encounter form summarizes services and diagnoses for billing?|A superbill collects visit details for billing.
-What does EHR stand for?|The EHR stores clinical records electronically.
-Which statement explains how an insurer processed a claim to the member?|An EOB explains the payment decision.
-#Eligibility|Benefits|Network status|Prior authorization|Referral requirement
-What check answers whether the policy was active last Friday?|Eligibility is date-specific.
-What plan information tells you how many therapy visits are covered?|Benefits describe covered services and limits.
-What check establishes whether a provider participates in a plan?|Participation determines network status.
-Which approval may an insurer require before a procedure?|Prior authorization is advance payer approval.
-Which rule determines whether a PCP must direct a specialist visit?|A referral requirement governs access through a PCP.
-#CPT|ICD-10-CM|HCPCS Level II|POS|NPI
-Which five-digit numeric code set describes professional procedures?|CPT identifies medical procedures and services.
-Which code set represents a diagnosis on a US outpatient claim?|ICD-10-CM classifies diagnoses.
-Which alphanumeric system commonly identifies supplies and equipment?|HCPCS Level II includes equipment and supply codes.
-Which abbreviation indicates where care occurred?|POS means place of service.
-Which identifier distinguishes a healthcare provider nationally?|NPI means National Provider Identifier.
-#CMS-1500|UB-04|ERA|EFT|EOB
-Which paper form is used for a professional physician claim?|CMS-1500 is the professional claim form.
-Which paper form is used for institutional hospital billing?|UB-04 is the institutional claim form.
-Which electronic record tells a practice how payments were allocated?|An ERA reports remittance details electronically.
-Which method transfers funds directly to the practice's bank?|EFT moves money electronically.
-Which abbreviation means Explanation of Benefits?|EOB is the member's benefit statement.
-#Claim scrubber|Clearinghouse|Payer|Payment poster|AR analyst
-What automated check flags claim errors before submission?|A scrubber applies pre-billing edits.
-Who can reject an electronic file before it reaches the payer?|The clearinghouse validates incoming transactions.
-Who adjudicates a claim against insurance benefits?|The payer applies coverage and payment rules.
-Who records both insurance payments and denials in the ledger?|The poster records remittance outcomes.
-Who investigates why an adjudicated claim remains unpaid?|AR analyzes outstanding balances and follows up.
-#Rejection|Denial|Adjudication|Resubmission|Reconciliation
-A file fails a format check before adjudication. What happened?|A rejection prevents normal processing.
-A payer processes a claim and refuses coverage. What is the outcome?|A denial follows an adverse payment decision.
-What is the payer's process of deciding whether and how much to pay?|Adjudication applies plan rules to a claim.
-What action sends a corrected rejected claim again?|Resubmission returns the corrected claim for processing.
-What process matches posted payments against actual deposits?|Reconciliation checks recorded totals against receipts.
-#Insurance AR|Patient AR|Timely filing limit|Appeal|Trend analysis
-Which queue handles a missing payment from a health plan?|Insurance AR follows payer balances.
-Which queue follows an unpaid copay after processing?|Patient AR tracks amounts owed by the patient.
-Which deadline applies to submitting the initial claim?|The filing limit sets the submission window.
-What requests reconsideration of a disputed denial?|An appeal challenges the payer's decision.
-Which activity studies repeated denial causes to prevent recurrence?|Trend analysis identifies recurring problems.
-#Medicare|Medicaid|TRICARE|CHAMPVA|CHIP
-Which federal program is commonly associated with eligibility at age 65?|Medicare is the federal program associated with older adults.
-Which joint federal and state program bases eligibility largely on income and state rules?|Medicaid uses state-administered eligibility criteria.
-Which program serves eligible uniformed service members and their families?|TRICARE provides military health coverage.
-Which VA program covers certain eligible spouses and children of qualifying veterans?|CHAMPVA serves qualifying veteran family members.
-Which program targets children whose families may earn too much for Medicaid?|CHIP extends coverage to eligible children.
-#Part A|Part B|Part C|Part D|Medigap
-Which Medicare part covers inpatient hospital facility care?|Part A is hospital insurance.
-Which part typically covers outpatient physician services in Original Medicare?|Part B covers medical services.
-Which part is also called Medicare Advantage?|Part C provides Medicare through approved private plans.
-Which part focuses on prescription drug coverage?|Part D is Medicare drug coverage.
-What private policy can help with Original Medicare cost sharing?|Medigap supplements Original Medicare.
-#Original Medicare|Medicare Advantage|Medicare Part D|Medicaid|Medigap
-What is the traditional combination of Medicare Parts A and B called?|Original Medicare includes hospital and medical insurance.
-Which private plan alternative combines Part A and B benefits and may include dental care?|Medicare Advantage plans can offer additional benefits.
-Which standalone coverage can add outpatient prescriptions to Original Medicare?|Part D plans provide prescription benefits.
-Which program may cover eligible low-income Medicare members as a second program?|Medicaid can coordinate with Medicare for dual enrollees.
-Which supplemental policy is generally purchased individually to cover gaps in Parts A and B?|Medigap policies cover one person at a time.
-#Dual eligibility|Crossover|Medicare secondary payer|Medicare Administrative Contractor|PTAN
-What is enrollment in both Medicare and Medicaid called?|Dual eligibility means qualifying for both programs.
-What describes automatic forwarding of processed Medicare claim data to another payer?|A crossover transmits adjudicated claim details.
-Which term describes Medicare paying after another responsible insurer?|MSP rules identify when Medicare is secondary.
-Who processes Original Medicare claims for an assigned jurisdiction?|A MAC administers claims for its region.
-Which Medicare enrollment identifier means Provider Transaction Access Number?|PTAN is assigned through Medicare enrollment.
-#MA07|MA18|MSP 12|MSP 13|MSP 15
-Which remark code indicates forwarding to Medicaid?|MA07 identifies forwarding to a Medicaid agency.
-Which remark code indicates forwarding to a supplemental insurer?|MA18 reports transmission to a supplemental insurer.
-Which MSP code identifies the working aged with employer group coverage?|Code 12 is the working-aged category.
-Which MSP code identifies ESRD during the group plan coordination period?|Code 13 represents the ESRD coordination category.
-Which MSP code identifies workers' compensation?|Code 15 represents occupational injury coverage.
-#MSP 14|MSP 41|MSP 43|MSP 47|MSP 16
-Which code identifies no-fault insurance in the MSP list?|Code 14 denotes no-fault coverage.
-Which MSP code is associated with the federal Black Lung program?|Code 41 identifies Black Lung benefits.
-Which MSP code represents disability with qualifying large group coverage?|Code 43 identifies the disability group-plan category.
-Which MSP code represents liability insurance other than no-fault?|Code 47 is the liability category.
-Which MSP code identifies Public Health Service or another federal agency?|Code 16 is the federal agency category.
-#HMO|PPO|POS plan|Medigap|MCO
-Which managed care model typically uses a PCP gatekeeper and limits routine out-of-network care?|HMOs generally coordinate care within their network.
-Which model usually allows direct specialist access with higher costs outside the preferred network?|PPOs offer flexibility across networks.
-Which model combines PCP coordination with an out-of-network option at higher cost?|Point-of-service plans combine these features.
-Which policy supplements Original Medicare instead of managing a provider network for Medicare Advantage?|Medigap helps pay Original Medicare cost sharing.
-Which abbreviation means managed care organization?|An MCO arranges care through contracted providers.
-#Spend down|Retroactive eligibility|Managed care|Fee for service|Last payer
-What Medicaid process counts qualifying medical expenses toward an income threshold?|A spend down applies qualifying expenses to eligibility.
-What term means coverage may reach an eligible period before application?|Retroactive eligibility can apply to earlier dates.
-What delivery model uses an organization contracted to coordinate a network for members?|Managed care arranges care through a plan.
-Which model pays for individual services performed?|Fee for service pays separately for each service.
-Which payer position generally describes Medicaid when other liable coverage exists?|Medicaid generally pays after other liable sources.
-#TRICARE Prime|TRICARE East|TRICARE West|CHAMPVA|Veterans Affairs
-Which listed TRICARE name is a plan with a primary care manager?|Prime uses coordinated primary care.
-Which US TRICARE region is paired with Humana Military in the notes?|The notes associate Humana Military with East.
-Which US TRICARE region is paired with Health Net in the training notes?|The notes list West with Health Net as a historical example.
-Which family coverage program in the notes generally excludes people eligible for TRICARE?|CHAMPVA eligibility generally requires no TRICARE eligibility.
-Which department administers CHAMPVA?|The Department of Veterans Affairs administers CHAMPVA.
-#Individual plan|Group plan|Home plan|Host plan|Federal Employee Program
-A person buys their own commercial coverage directly. Which plan type is this?|An individual policy is purchased outside employer group coverage.
-An employer offers one policy arrangement to staff. Which type is this?|Employer-sponsored coverage is a group arrangement.
-Which BCBS plan issued the traveling member's coverage?|The home plan holds the member's policy.
-Which BCBS plan is local to the place of treatment for a visiting member?|The host plan serves the treatment area.
-What does FEP refer to in the BCBS notes?|FEP is the Federal Employee Program.
-#Block 1a|Block 2|Block 3|Block 4|Block 6
-Where does the insured's ID number go on CMS-1500?|Field 1a identifies the insured member.
-Which CMS-1500 field holds the patient's name?|Field 2 records the patient's name.
-Which field combines patient birth date and sex?|Field 3 contains both demographic items.
-Where is the insured person's name entered?|Field 4 identifies the policyholder.
-Which field shows the patient's relationship to the insured?|Field 6 records the relationship.
-#Block 5|Block 7|Block 9|Block 11|Block 11d
-Where is the patient's address entered on CMS-1500?|Field 5 contains the patient address.
-Where is the insured's address entered?|Field 7 contains the policyholder address.
-Which field names the other insured person?|Field 9 identifies the other insured.
-Which field holds the insured's policy group or FECA number?|Field 11 records the group or FECA number.
-Which field asks whether another health benefit plan exists?|Field 11d flags other health coverage.
-#Block 12|Block 13|Block 17|Block 21|Block 23
-Which CMS-1500 field contains the patient signature for information release?|Field 12 authorizes release of necessary information.
-Which field contains the insured signature authorizing payment to the provider?|Field 13 records assignment of payment.
-Where is the referring provider's name entered?|Field 17 identifies the referring or ordering professional.
-Which field lists diagnosis codes for the claim?|Field 21 contains the diagnoses referenced by service lines.
-Where does the prior authorization number go?|Field 23 contains the authorization number.
-#24A|24B|24D|24E|24F
-Which CMS-1500 service-line field holds dates of service?|24A records service dates.
-Which service-line field holds the place of service code?|24B identifies the care setting.
-Which service-line field contains CPT or HCPCS codes and modifiers?|24D identifies the billed service.
-Which field links the service line to a diagnosis in field 21?|24E contains the diagnosis pointer.
-Which service-line field records the charge amount?|24F holds the billed line charge.
-#24G|24J|Block 25|Block 26|Block 28
-Which service-line field shows days or units?|24G records the service quantity.
-Which service-line field identifies the rendering provider?|24J contains the rendering provider identifier.
-Which field records the federal tax ID?|Field 25 identifies the tax number.
-Where does the practice's patient account number go?|Field 26 links the claim to the practice account.
-Which field totals all service charges on a CMS-1500?|Field 28 contains the total charge.
-#POS 11|POS 19|POS 21|POS 22|POS 23
-Which code describes care in a physician's office?|POS 11 denotes an office.
-Which code identifies an off-campus outpatient hospital department?|POS 19 denotes off-campus outpatient hospital care.
-Which code identifies an inpatient hospital setting?|POS 21 is inpatient hospital.
-Which code identifies an on-campus outpatient hospital setting?|POS 22 is on-campus outpatient hospital.
-Which code identifies a hospital emergency room?|POS 23 denotes the emergency room.
-#Anesthesia|Surgery|Radiology|Pathology and laboratory|Evaluation and management
-Which CPT section includes the 00100 series?|The 00100 series starts the anesthesia section.
-Which CPT section includes procedure code 10040?|10040 falls in the surgical procedure range.
-Which CPT section includes the 70000 series for imaging?|Radiology groups diagnostic imaging procedures.
-Which section includes 80000-series lab tests?|Laboratory testing falls under pathology and laboratory.
-Which category includes office visit code 99213?|99213 is an E/M office visit code.
-#G0438|G0439|90460|99391|POS 24
-Which code identifies the initial Medicare annual wellness visit?|G0438 identifies the first annual wellness visit.
-Which code identifies a subsequent Medicare annual wellness visit?|G0439 is used for subsequent annual wellness visits.
-Which listed code belongs to vaccine administration with counseling?|90460 is an immunization administration code.
-Which listed CPT code belongs to established-patient preventive medicine visits?|99391 is in the preventive visit series.
-Which setting code identifies an ambulatory surgical center?|POS 24 represents an ASC.
-#New patient|Established patient|Screening|Preventive care|Exclusion
-A person has never received professional services from this specialty or group. Which patient status applies?|No prior qualifying visit makes this a new patient.
-A patient saw the same physician last year. Which status applies today?|A qualifying visit within three years establishes the patient.
-Which activity looks for disease in someone without symptoms?|Screening looks for disease before symptoms appear.
-What broad category includes services aimed at reducing future health risks?|Preventive care focuses on reducing health risks.
-What policy term describes a service specifically left out of coverage?|An exclusion identifies a noncovered benefit.
-#CARC|RARC|EOB|ERA|EFT
-Which code type states why a claim payment was adjusted?|Claim adjustment reason codes explain adjustments.
-Which code type supplies additional remittance remarks?|Remark codes add detail to the adjustment reason.
-Which document would a patient usually review to understand a processed claim?|The EOB summarizes benefits for the member.
-Which electronic advice can be imported to post claim payments?|The ERA contains electronic remittance detail.
-Which transaction actually moves funds rather than explaining a payment?|Electronic funds transfer moves the money.
-#Primary payer|Secondary payer|Tertiary payer|Coordination of benefits|Birthday rule
-Which insurer normally processes a claim first when several plans apply?|The primary payer adjudicates first.
-Which payer typically needs the primary EOB before deciding its share?|The secondary payer considers the first payer's decision.
-Which payer considers the first two plans' payment decisions?|The tertiary payer is third in sequence.
-What process determines the payment order of multiple plans?|COB coordinates the responsibilities of insurers.
-Which common rule compares parents' birth months and days for dependent coverage?|The birthday rule compares calendar birthdays.
-#Mother's plan|Father's plan|Longer active plan|Own employer plan|Primary EOB
-Under the birthday rule, Mom was born March 8 and Dad August 2. Which plan pays first?|March comes before August in the calendar year.
-Under the birthday rule, Mom was born May 20 and Dad May 3. Which plan pays first?|May 3 precedes May 20 regardless of birth year.
-Both parents have the same birthday. Which tie-breaker is listed in the notes?|The plan covering a parent longer generally pays first.
-An active employee also has coverage as a spouse's dependent. Which plan usually pays first?|Coverage as the employee generally precedes dependent coverage.
-What document shows the second insurer how the first insurer processed the bill?|The primary EOB details the first adjudication.
-#Copay|Coinsurance|Deductible|Premium|Out-of-pocket maximum
-A plan requires a fixed $25 for each office visit. What is this?|A copay is a fixed service payment.
-After meeting a threshold a patient owes 20% of allowed charges. What is this percentage called?|Coinsurance shares costs by percentage.
-What is the amount the patient must meet before specified plan benefits begin paying?|The deductible is the initial cost threshold.
-A member pays $300 each month even with no visits. What is that payment?|A premium pays for coverage independent of use.
-What annual limit caps qualifying member cost sharing for covered in-network care?|The out-of-pocket maximum limits qualifying patient costs.
-#Billed amount|Allowed amount|Contractual adjustment|Patient responsibility|Paid amount
-A clinic submits a charge of $500. What does the $500 represent?|The submitted charge is the billed amount.
-The insurer recognizes $340 as the negotiated total for a service. What is $340?|The allowed amount is the negotiated total.
-A contracted practice removes the excess above the negotiated rate. What is the removed amount?|The contractual adjustment reduces charges to the allowed amount.
-Which total combines applicable deductible, copay and coinsurance?|These components make up patient responsibility.
-Which term describes the insurer's actual contribution after patient cost sharing?|The paid amount is the insurer's share.
-#Underpayment|Overpayment|Zero payment|Appeal|Write-off
-The payer owes $150 under the contract but sends $120. What occurred?|The payment is $30 below the expected amount.
-The insurer sends the same full payment twice. What does the duplicate create?|The extra payment exceeds the amount owed.
-A claim is allowed but fully applied to the deductible. What is the payer payment outcome?|The deductible absorbs the entire allowed amount.
-The practice disputes a coverage decision with supporting documentation. What is the formal challenge?|An appeal requests a review of the decision.
-An approved uncollectible balance is removed from the books. What is this called?|A write-off removes the balance from receivables.
-#Adjuster|Subrogation|MedPay|Date of injury|Workers' compensation
-Who investigates the facts of a liability claim for an insurer?|An adjuster evaluates claims for the insurer.
-A health plan seeks recovery from a responsible third party after paying. What is this process?|Subrogation pursues recovery from the liable party.
-Which auto benefit can cover medical expenses regardless of fault?|MedPay provides medical payments coverage.
-An accident happened Monday and treatment began Tuesday. Which field records Monday?|The injury date records when the accident happened.
-A workplace illness leads to a claim under a job-related policy. Which coverage applies?|Workers' compensation addresses occupational illness.
-#$180|$500|$320|$205|$165
-Billed $500, allowed $320. What is the contractual adjustment?|Adjustment = $500 − $320 = $180.
-#$230|$780|$550|$255|$215
-Billed $780, allowed $550. What is the contractual adjustment?|Adjustment = $780 − $550 = $230.
-#$75|$450|$375|$100|$60
-Billed $450, allowed $375. What is the contractual adjustment?|Adjustment = $450 − $375 = $75.
-#$400|$1200|$800|$425|$385
-Billed $1200, allowed $800. What is the contractual adjustment?|Adjustment = $1200 − $800 = $400.
-#$120|$960|$840|$145|$105
-Billed $960, allowed $840. What is the contractual adjustment?|Adjustment = $960 − $840 = $120.
-#$275|$320|$45|$300|$260
-Allowed $320, patient owes $45. What does the insurer pay?|Payment = $320 − $45 = $275.
-#$530|$650|$120|$555|$515
-Allowed $650, patient owes $120. What does the insurer pay?|Payment = $650 − $120 = $530.
-#$400|$475|$75|$425|$385
-Allowed $475, patient owes $75. What does the insurer pay?|Payment = $475 − $75 = $400.
-#$660|$890|$230|$685|$645
-Allowed $890, patient owes $230. What does the insurer pay?|Payment = $890 − $230 = $660.
-#$200|$235|$35|$225|$185
-Allowed $235, patient owes $35. What does the insurer pay?|Payment = $235 − $35 = $200.
-#$50|$250|$20|$75|$35
-The deductible is met. What is 20% coinsurance on $250 allowed?|Coinsurance = $250 × 20% = $50.
-#$120|$480|$25|$145|$105
-The deductible is met. What is 25% coinsurance on $480 allowed?|Coinsurance = $480 × 25% = $120.
-#$75|$750|$10|$100|$60
-The deductible is met. What is 10% coinsurance on $750 allowed?|Coinsurance = $750 × 10% = $75.
-#$54|$360|$15|$79|$39
-The deductible is met. What is 15% coinsurance on $360 allowed?|Coinsurance = $360 × 15% = $54.
-#$252|$840|$30|$277|$237
-The deductible is met. What is 30% coinsurance on $840 allowed?|Coinsurance = $840 × 30% = $252.
-#$320|$500|$100|$345|$305
-Allowed $500, remaining deductible $100, then 20% coinsurance. What does the payer pay?|Payer share = ($500 − $100) × 80% = $320.
-#$540|$750|$150|$565|$525
-Allowed $750, remaining deductible $150, then 10% coinsurance. What does the payer pay?|Payer share = ($750 − $150) × 90% = $540.
-#$490|$900|$200|$515|$475
-Allowed $900, remaining deductible $200, then 30% coinsurance. What does the payer pay?|Payer share = ($900 − $200) × 70% = $490.
-#$240|$400|$80|$265|$225
-Allowed $400, remaining deductible $80, then 25% coinsurance. What does the payer pay?|Payer share = ($400 − $80) × 75% = $240.
-#$400|$680|$180|$425|$385
-Allowed $680, remaining deductible $180, then 20% coinsurance. What does the payer pay?|Payer share = ($680 − $180) × 80% = $400.`;
+const bank = [
+{"q":"In the three Ps of healthcare, which role does the person receiving treatment have?","opts":["Patient","Provider","Payer","Pharmacist"],"n":1,"why":"The patient is the person being treated."},
+{"q":"Which two are examples of healthcare providers?","opts":["Doctor","Hospital","Insurance company","Claims clearinghouse"],"n":2,"why":"Doctors and hospitals deliver care directly."},
+{"q":"An insurance company that pays a covered claim acts as the payer.","opts":["True","False"],"n":1,"why":"The payer evaluates the claim under the plan."},
+{"q":"A father agrees to be responsible for his daughter's medical bill. What is his role on her account?","opts":["Guarantor","Referring doctor","Claims examiner","Dependent"],"n":1,"why":"The guarantor is responsible for the account balance."},
+{"q":"A clinic wants to send electronic claims to several insurers through one service. Which service should it use?","opts":["Clearinghouse","Collection agency","Patient portal","Medical laboratory"],"n":1,"why":"A clearinghouse checks and forwards claim files."},
+{"q":"What do we call a person who is entitled to receive benefits under a health plan?","opts":["Beneficiary","Claims adjuster","Care coordinator","Billing agent"],"n":1,"why":"A beneficiary qualifies for covered services."},
+{"q":"A child covered through a parent's policy is always the policyholder.","opts":["False","True"],"n":1,"why":"A dependent obtains coverage through the policyholder."},
+{"q":"What do we call the person who holds a family insurance policy?","opts":["Subscriber","Dependent","Employer's accountant","Claims processor"],"n":1,"why":"The subscriber is the primary policyholder."},
+{"q":"Which two details describe a plan's benefits?","opts":["Covered services","Number of visits covered","Patient's address","Doctor's tax ID"],"n":2,"why":"Benefits describe which services the plan covers and any limits."},
+{"q":"What must a member pay regularly to keep insurance active?","opts":["Premium","Deductible","Copay","Late fee"],"n":1,"why":"Premiums pay for continued coverage."},
+{"q":"What does PCP stand for in a health plan?","opts":["Primary care provider","Patient care payment","Private claims processor","Personal coverage policy"],"n":1,"why":"A PCP is usually the patient's first contact for care."},
+{"q":"A specialist focuses on a particular area of medicine.","opts":["True","False"],"n":1,"why":"Specialists concentrate on a specific field."},
+{"q":"Dr. Lee requested a test and Dr. Shah performed it. Which role does Dr. Shah have for that test?","opts":["Rendering physician","Ordering physician","Referring physician","Insurance reviewer"],"n":1,"why":"Rendering means providing the billed care."},
+{"q":"Which two actions are typical of a PCP who coordinates care?","opts":["Assess a new concern","Refer a patient to a specialist","Issue an insurance policy","Set the insurer's premiums"],"n":2,"why":"A PCP evaluates concerns and coordinates referrals."},
+{"q":"Which physician oversees the work of another clinician?","opts":["Supervising physician","Admitting physician","Referring physician","Consulting physician"],"n":1,"why":"The supervising physician provides clinical oversight."},
+{"q":"Which department treats skin conditions?","opts":["Dermatology","Neurology","Cardiology","Radiology"],"n":1,"why":"Dermatology deals with the skin."},
+{"q":"Which two concerns fall under orthopedics?","opts":["A broken arm","A knee joint injury","A skin rash","An eye infection"],"n":2,"why":"Orthopedics focuses on bones and joints."},
+{"q":"Ophthalmology is the specialty that treats foot problems.","opts":["False","True"],"n":1,"why":"Ophthalmology is the medical specialty for eye care."},
+{"q":"Which specialty focuses on the feet and ankles?","opts":["Podiatry","Urology","Pediatrics","Ophthalmology"],"n":1,"why":"Podiatry deals with foot and ankle conditions."},
+{"q":"Which specialty focuses on the female reproductive system?","opts":["Gynecology","Oncology","Orthopedics","Dermatology"],"n":1,"why":"Gynecology focuses on reproductive health."},
+{"q":"What does RN mean on a staff badge?","opts":["Registered nurse","Resident nurse","Referral navigator","Regional nurse"],"n":1,"why":"RN stands for registered nurse."},
+{"q":"Which two credentials identify nursing roles?","opts":["RN","NP","PA","MD"],"n":2,"why":"RN means registered nurse and NP means nurse practitioner."},
+{"q":"In a list of clinical staff, PA stands for payment administrator.","opts":["False","True"],"n":1,"why":"PA here means physician assistant."},
+{"q":"Which doctor manages anesthesia during surgery?","opts":["Anesthesiologist","Pathologist","Radiologist","Pediatrician"],"n":1,"why":"Anesthesiologists manage anesthesia care."},
+{"q":"Which two tasks belong to the billing team?","opts":["Fix claim errors","Submit corrected claims","Diagnose an illness","Prescribe medication"],"n":2,"why":"Billing staff correct claim errors and send claims to payers."},
+{"q":"A hospital formally admits Nina for surgery. Where will she receive care during her admission?","opts":["Inpatient unit","Walk-in clinic","Retail pharmacy","Outpatient imaging center"],"n":1,"why":"Inpatient care follows a hospital admission."},
+{"q":"A patient can receive scheduled hospital care without being admitted as an inpatient.","opts":["True","False"],"n":1,"why":"The outpatient department treats patients without inpatient admission."},
+{"q":"Which hospital department is set up to handle medical emergencies?","opts":["Emergency department","Billing department","Records office","Physical therapy department"],"n":1,"why":"The emergency department is equipped for emergency care."},
+{"q":"Which two features describe an ambulatory surgical center?","opts":["Performs surgery","Usually discharges patients the same day","Provides long-term residential care","Requires an overnight admission"],"n":2,"why":"An ASC specializes in same-day surgery."},
+{"q":"Which setting fits a routine visit at a doctor's private practice?","opts":["Physician office","Hospital ward","Emergency room","Skilled nursing facility"],"n":1,"why":"Code 11 identifies an office visit setting."},
+{"q":"What does SNF stand for?","opts":["Skilled nursing facility","Specialist network fund","Senior nutrition facility","Standard nursing form"],"n":1,"why":"SNF stands for skilled nursing facility."},
+{"q":"Hospice care focuses on comfort and quality of life for people with terminal illness.","opts":["True","False"],"n":1,"why":"Hospice focuses on comfort and quality of life."},
+{"q":"Which two services could a home health team provide at a patient's residence?","opts":["A skilled nursing visit","A physical therapy visit","An inpatient hospital stay","An operating room procedure"],"n":2,"why":"Home health brings eligible skilled services to the patient's home."},
+{"q":"Where does a clinic send blood samples for analysis?","opts":["Diagnostic laboratory","Claims department","Hospital reception","Rehabilitation gym"],"n":1,"why":"Diagnostic laboratories perform specimen testing."},
+{"q":"Where does a patient usually pick up a filled prescription?","opts":["Pharmacy","Imaging center","Insurance office","Surgical center"],"n":1,"why":"Pharmacies fill medication prescriptions."},
+{"q":"Which two programs are government sponsored?","opts":["Medicare","Medicaid","A private employer plan","A personal auto policy"],"n":2,"why":"Medicare and Medicaid are public health coverage programs."},
+{"q":"All employer health plans are funded by the federal government.","opts":["False","True"],"n":1,"why":"Private insurers also offer commercial plans through employers."},
+{"q":"Which insurance is designed for an injury that occurs while doing your job?","opts":["Workers' compensation","Dental insurance","Travel insurance","Life insurance"],"n":1,"why":"Workers' compensation covers occupational harm."},
+{"q":"Which two events are examples of motor vehicle accidents?","opts":["A collision at an intersection","A car hitting a parked truck","A fall in the kitchen","An injury during a football match"],"n":2,"why":"Both collisions involve motor vehicles."},
+{"q":"What type of policy is Medigap?","opts":["Medicare supplement","Employee group policy","Vehicle liability policy","Prescription-only plan"],"n":1,"why":"Medigap supplements Original Medicare."},
+{"q":"Which date belongs in the DOS field for a clinic visit?","opts":["Date of service","The date the bill was printed","The date payment arrived","The policy renewal date"],"n":1,"why":"DOS refers to the service date."},
+{"q":"DOB on a registration form means date of billing.","opts":["False","True"],"n":1,"why":"DOB is the patient's birth date."},
+{"q":"Which number on an insurance card identifies the covered person?","opts":["Member ID","Provider NPI","Claim number","Check number"],"n":1,"why":"The insurer assigns a member identifier."},
+{"q":"Which two identifiers help a biller identify the covered member and the receiving insurance company?","opts":["Member ID","Payer ID","Office room number","Bank routing number"],"n":2,"why":"The member ID identifies the person and the payer ID identifies the insurer."},
+{"q":"Which number does a clinic assign to track a patient's billing account?","opts":["Patient account number","Employer tax ID","Procedure code","Authorization number"],"n":1,"why":"The practice assigns its own account number."},
+{"q":"Which annual period always starts on January 1?","opts":["Calendar year","Fiscal quarter","Policy month","Rolling 12-month period"],"n":1,"why":"A calendar year starts on January 1."},
+{"q":"A one-year insurance contract can begin in July.","opts":["True","False"],"n":1,"why":"A contract year follows the agreement anniversary."},
+{"q":"A PCP sends a patient to a cardiologist for an evaluation. What is this called?","opts":["Referral","Reimbursement","Claim adjustment","Appeal"],"n":1,"why":"A referral directs the patient to another provider."},
+{"q":"Which two details would you expect on a claim for a doctor's visit?","opts":["Date of service","Procedure code","Patient's favorite pharmacy","Doctor's work schedule"],"n":2,"why":"The claim identifies when care occurred and what service was provided."},
+{"q":"What should staff check to see if a patient's insurance was active on the visit date?","opts":["Eligibility","Provider specialty","Payment method","Claim filing deadline"],"n":1,"why":"Eligibility confirms enrollment for that date."},
+{"q":"A receptionist books a visit for Friday at 10 a.m. Which step is this?","opts":["Appointment scheduling","Charge entry","Payment posting","Claim review"],"n":1,"why":"Scheduling books the appointment."},
+{"q":"Which two checks help confirm insurance coverage before a visit?","opts":["Is the plan active?","Is the service covered?","Has the claim been paid?","Has the patient received a bill?"],"n":2,"why":"Verification checks enrollment and benefits before treatment."},
+{"q":"Updating a patient's address at check-in is part of registration.","opts":["True","False"],"n":1,"why":"Registration records the patient's current details."},
+{"q":"During which step does a doctor examine the patient?","opts":["Clinical encounter","Insurance verification","Claim submission","Appointment scheduling"],"n":1,"why":"The encounter is the clinical visit."},
+{"q":"Which two items does the payment posting team record?","opts":["Insurance payments","Patient payments","Future appointments","New diagnoses"],"n":2,"why":"Posting updates the account with payments from both sources."},
+{"q":"A doctor dictates a visit note. Which part of the revenue cycle does this support?","opts":["Documentation","Collections","Eligibility verification","Reconciliation"],"n":1,"why":"Documentation captures the clinical record."},
+{"q":"Coding means collecting a patient's outstanding balance.","opts":["False","True"],"n":1,"why":"Coding translates services and diagnoses into codes."},
+{"q":"The procedure codes are ready. Which step adds the service fees to the account?","opts":["Charge entry","Referral review","Patient registration","Payment reconciliation"],"n":1,"why":"Charge entry records the amounts to bill."},
+{"q":"Which team normally sends completed claims to the insurer?","opts":["Billing","Scheduling","Clinical nursing","Medical records"],"n":1,"why":"Billing sends claims for adjudication."},
+{"q":"Which two account problems should AR investigate?","opts":["A claim that remains unpaid","A payment below the expected amount","A missing exam room key","A request to change a visit time"],"n":2,"why":"AR follows outstanding and partially paid claims."},
+{"q":"Which agreement lets the insurer pay the provider directly?","opts":["Assignment of benefits","Release of information","Clinical consent","Payment plan"],"n":1,"why":"AOB directs insurance payment to the provider."},
+{"q":"A release of information can authorize a clinic to share specified records.","opts":["True","False"],"n":1,"why":"ROI authorizes disclosure of information."},
+{"q":"Which notice warns a Medicare patient in advance that a service may not be covered?","opts":["Advance beneficiary notice","Explanation of benefits","Discharge summary","Referral letter"],"n":1,"why":"An ABN gives advance notice of possible noncoverage."},
+{"q":"What does WOL stand for on the list of patient forms?","opts":["Waiver of liability","Written order list","Waiting on laboratory","Workplace obligation letter"],"n":1,"why":"WOL stands for waiver of liability."},
+{"q":"Which two forms serve different purposes when a patient agrees to care and permits records to be shared?","opts":["Consent to treatment","Release of information","Claim appeal","Remittance advice"],"n":2,"why":"One authorizes care and the other authorizes sharing information."},
+{"q":"Which item should a patient show to confirm the insurer's name and policy details?","opts":["Insurance card","Visit receipt","Prescription","Appointment reminder"],"n":1,"why":"The insurance card identifies coverage."},
+{"q":"A photo ID alone confirms that an insurance policy is active.","opts":["False","True"],"n":1,"why":"A photo ID verifies identity, while coverage requires an eligibility check."},
+{"q":"Which document summarizes a visit's diagnoses and services for the billing team?","opts":["Superbill","Bank statement","Premium invoice","Referral directory"],"n":1,"why":"A superbill collects visit details for billing."},
+{"q":"Which two items belong in a patient's electronic clinical record?","opts":["Visit notes","Test results","The clinic's rent invoice","Staff payroll totals"],"n":2,"why":"Clinical records document care and findings."},
+{"q":"What statement explains to a member how a claim was processed?","opts":["Explanation of benefits","Prior authorization","Provider contract","Medical history form"],"n":1,"why":"An EOB explains the payment decision."},
+{"q":"Coverage ended May 1. Staff check whether a May 10 visit was covered. What are they checking?","opts":["Eligibility","Tax status","Filing deadline","Patient identity"],"n":1,"why":"Eligibility is date-specific."},
+{"q":"A benefit check can reveal limits on the number of therapy visits.","opts":["True","False"],"n":1,"why":"Benefits describe covered services and limits."},
+{"q":"Which two questions help verify whether a visit will be in network?","opts":["Does this doctor participate in this plan?","Is this location covered by the network?","What is the patient's age?","How much did the doctor charge last year?"],"n":2,"why":"Network participation can depend on both the clinician and the location."},
+{"q":"An insurer requires approval before an MRI. What must the clinic request?","opts":["Prior authorization","Claim reversal","Payment receipt","Discharge report"],"n":1,"why":"Prior authorization is advance payer approval."},
+{"q":"Which plan rule tells you whether a PCP must send you to a specialist?","opts":["Referral requirement","Premium due date","Appeal deadline","Deductible amount"],"n":1,"why":"A referral requirement governs access through a PCP."},
+{"q":"Which code set describes procedures performed by a physician?","opts":["CPT","ICD-10-CM","ZIP codes","Payer IDs"],"n":1,"why":"CPT identifies medical procedures and services."},
+{"q":"ICD-10-CM codes identify the amount a patient paid.","opts":["False","True"],"n":1,"why":"ICD-10-CM classifies diagnoses."},
+{"q":"Which coding system commonly uses letters and numbers to identify medical equipment?","opts":["HCPCS Level II","CPT Category I","Place of service codes","Diagnosis pointers"],"n":1,"why":"HCPCS Level II includes equipment and supply codes."},
+{"q":"Which two details identify what was done and where it happened?","opts":["Procedure code","Place of service code","Member birth date","Amount already paid"],"n":2,"why":"The procedure identifies the service and POS identifies its location."},
+{"q":"Which national identifier is assigned to a healthcare provider?","opts":["NPI","SSN","Member ID","EOB"],"n":1,"why":"NPI means National Provider Identifier."},
+{"q":"Which paper form is used to bill a physician's professional services?","opts":["CMS-1500","UB-04","W-2","ABN"],"n":1,"why":"CMS-1500 is the professional claim form."},
+{"q":"Hospitals can use the UB-04 form for institutional claims.","opts":["True","False"],"n":1,"why":"UB-04 is the institutional claim form."},
+{"q":"Which two details can a practice find in an electronic remittance advice?","opts":["Payment amounts","Adjustment reasons","The next appointment time","The physician's shift hours"],"n":2,"why":"An ERA explains payments and adjustments by claim."},
+{"q":"Which method puts insurance funds directly into a practice's bank account?","opts":["EFT","Paper claim","Electronic remittance advice","Claim crossover"],"n":1,"why":"EFT moves money electronically."},
+{"q":"Which abbreviation appears on a member's Explanation of Benefits?","opts":["EOB","EHR","AOB","TFL"],"n":1,"why":"EOB is the member's benefit statement."},
+{"q":"What software checks a claim for errors before it is sent?","opts":["Claim scrubber","Appointment calendar","Patient portal","Payment terminal"],"n":1,"why":"A scrubber applies pre-billing edits."},
+{"q":"A clearinghouse decides the final amount covered under the patient's policy.","opts":["False","True"],"n":1,"why":"The payer adjudicates coverage after the clearinghouse routes the claim."},
+{"q":"Which two decisions are part of claim adjudication?","opts":["Whether a service is covered","How much the insurer owes","Which doctor is on duty","When the patient should arrive"],"n":2,"why":"Adjudication applies plan rules to determine coverage and payment."},
+{"q":"Who applies the insurer's remittance details to a patient's ledger?","opts":["Payment poster","Referral coordinator","Medical assistant","Clinical coder"],"n":1,"why":"The poster records remittance outcomes."},
+{"q":"Who follows up when a processed claim has an unexplained unpaid balance?","opts":["AR analyst","Receptionist","Hospital pharmacist","Lab technician"],"n":1,"why":"AR analyzes outstanding balances and follows up."},
+{"q":"A claim fails an electronic format check before processing. What is this called?","opts":["Rejection","Appeal","Refund","Contractual adjustment"],"n":1,"why":"A rejection prevents normal processing."},
+{"q":"An insurer can deny a claim after reviewing it.","opts":["True","False"],"n":1,"why":"A denial follows an adverse payment decision."},
+{"q":"Which two records help investigate a payer's decision to deny a claim?","opts":["The submitted claim","The payer's remittance advice","A staff time sheet","A supplier invoice"],"n":2,"why":"Compare what was billed with the payer's reason for denial."},
+{"q":"The biller fixes a rejected claim and sends it again. What is this step?","opts":["Resubmission","Enrollment","Charge capture","Refund"],"n":1,"why":"Resubmission returns the corrected claim for processing."},
+{"q":"What is the process of matching payments in the ledger with bank deposits?","opts":["Reconciliation","Preauthorization","Claim coding","Benefit verification"],"n":1,"why":"Reconciliation checks recorded totals against receipts."},
+{"q":"Which team follows up on a payment still owed by an insurance company?","opts":["Insurance AR","Patient collections","Front desk","Clinical team"],"n":1,"why":"Insurance AR follows payer balances."},
+{"q":"Patient AR is responsible only for collecting money from insurance companies.","opts":["False","True"],"n":1,"why":"Patient AR tracks amounts owed by the patient."},
+{"q":"Which two dates help determine whether an initial claim met a deadline measured from the visit?","opts":["Date of service","Date the payer received the claim","Date of birth","Date the patient paid a copay"],"n":2,"why":"Compare receipt of the claim with the filing window from the service date."},
+{"q":"What should a clinic file to challenge a denial it believes was incorrect?","opts":["Appeal","New insurance application","Payment receipt","Appointment request"],"n":1,"why":"An appeal challenges the payer's decision."},
+{"q":"A supervisor studies repeated denials to find a common cause. What is this called?","opts":["Trend analysis","Benefit assignment","Payment posting","Referral processing"],"n":1,"why":"Trend analysis identifies recurring problems."},
+{"q":"Which federal health program is commonly associated with turning 65?","opts":["Medicare","CHIP","TRICARE","Workers' compensation"],"n":1,"why":"Medicare is the federal program associated with older adults."},
+{"q":"Which two factors can affect a person's Medicaid eligibility?","opts":["Household income","State eligibility rules","Favorite pharmacy","Doctor's billing software"],"n":2,"why":"Medicaid uses financial criteria and state-specific eligibility rules."},
+{"q":"TRICARE provides coverage for eligible military families.","opts":["True","False"],"n":1,"why":"TRICARE provides military health coverage."},
+{"q":"Which VA program covers certain eligible family members of veterans?","opts":["CHAMPVA","Medicare Advantage","CHIP","Commercial auto insurance"],"n":1,"why":"CHAMPVA serves qualifying veteran family members."},
+{"q":"Which program can help children whose families earn too much for Medicaid?","opts":["CHIP","Medigap","Original Medicare","VA disability compensation"],"n":1,"why":"CHIP extends coverage to eligible children."},
+{"q":"Which Medicare part covers the facility bill for a covered inpatient hospital stay?","opts":["Part A","Part B","Part D","Medigap Plan G"],"n":1,"why":"Part A is hospital insurance."},
+{"q":"Which two services commonly fall under Medicare Part B?","opts":["Outpatient physician visits","Preventive screenings","Inpatient room charges","Monthly insurance premiums"],"n":2,"why":"Part B covers outpatient medical services and many screenings."},
+{"q":"Medicare Advantage is another name for Part D.","opts":["False","True"],"n":1,"why":"Part C provides Medicare through approved private plans."},
+{"q":"Which Medicare part focuses on outpatient prescription drugs?","opts":["Part D","Part A","Part B","A hospital supplement"],"n":1,"why":"Part D is Medicare drug coverage."},
+{"q":"What type of policy helps cover some of the costs left by Original Medicare?","opts":["Medigap","Drug-only plan","Medicare Advantage","Employer dental plan"],"n":1,"why":"Medigap supplements Original Medicare."},
+{"q":"Which two parts make up Original Medicare?","opts":["Part A","Part B","Part C","Part D"],"n":2,"why":"Original Medicare combines hospital and medical coverage."},
+{"q":"A member chooses a private plan that provides Medicare Part A and B benefits together. Which plan is it?","opts":["Medicare Advantage","Medigap","A standalone drug plan","CHAMPVA"],"n":1,"why":"Medicare Advantage plans can offer additional benefits."},
+{"q":"Someone with Original Medicare can add a separate Part D plan.","opts":["True","False"],"n":1,"why":"Part D plans provide prescription benefits."},
+{"q":"Which income-based public program may help an eligible person who already has Medicare?","opts":["Medicaid","TRICARE Prime","A commercial PPO","An employer plan"],"n":1,"why":"Medicaid can coordinate with Medicare for dual enrollees."},
+{"q":"Which policy is designed to supplement Original Medicare for one person at a time?","opts":["Medigap","Family dental plan","Group life insurance","Medicare Part C"],"n":1,"why":"Medigap policies cover one person at a time."},
+{"q":"Which two programs does a person have when described as dually eligible in these notes?","opts":["Medicare","Medicaid","A personal accident plan","An employer vision plan"],"n":2,"why":"Dual eligibility here means qualifying for Medicare and Medicaid."},
+{"q":"Medicare automatically forwards a processed claim to another insurer. What is this called?","opts":["Crossover","A write-off","An appeal","A new enrollment"],"n":1,"why":"A crossover transmits adjudicated claim details."},
+{"q":"Medicare must always pay first when a patient has another insurance plan.","opts":["False","True"],"n":1,"why":"MSP rules identify when Medicare is secondary."},
+{"q":"What does MAC stand for in Original Medicare claims processing?","opts":["Medicare Administrative Contractor","Member Access Card","Medical Authorization Code","Managed Allowance Contract"],"n":1,"why":"A MAC administers claims for its region."},
+{"q":"Which number does Medicare issue to identify a provider's enrollment?","opts":["PTAN","Member ID","CPT code","Social Security claim number"],"n":1,"why":"PTAN is assigned through Medicare enrollment."},
+{"q":"Which remark code tells a provider that claim information was sent to Medicaid?","opts":["MA07","MA18","CO-45","PR-1"],"n":1,"why":"MA07 identifies forwarding to a Medicaid agency."},
+{"q":"MA18 indicates that Medicare sent claim information to a supplemental insurer.","opts":["True","False"],"n":1,"why":"MA18 reports transmission to a supplemental insurer."},
+{"q":"Which two situations have their own Medicare Secondary Payer categories?","opts":["A work-related injury covered by workers' compensation","An accident covered by no-fault insurance","A lost membership card","A routine address change"],"n":2,"why":"Both situations can make another insurer responsible before Medicare."},
+{"q":"Which MSP code applies during the coordination period for end-stage renal disease?","opts":["MSP 13","MSP 12","MSP 15","MSP 43"],"n":1,"why":"Code 13 represents the ESRD coordination category."},
+{"q":"Which MSP code identifies workers' compensation?","opts":["MSP 15","MSP 16","MSP 41","MSP 47"],"n":1,"why":"Code 15 represents occupational injury coverage."},
+{"q":"Which MSP code identifies no-fault insurance?","opts":["MSP 14","MSP 13","MSP 15","MSP 16"],"n":1,"why":"Code 14 denotes no-fault coverage."},
+{"q":"MSP 41 is the code for a routine dental plan.","opts":["False","True"],"n":1,"why":"Code 41 identifies Black Lung benefits."},
+{"q":"Which MSP code applies to a disabled beneficiary with qualifying large group coverage?","opts":["MSP 43","MSP 12","MSP 41","MSP 14"],"n":1,"why":"Code 43 identifies the disability group-plan category."},
+{"q":"Which two descriptions match the MSP codes in the notes?","opts":["12 means working aged with group coverage","47 means liability insurance","15 means prescription coverage","13 means workers' compensation"],"n":2,"why":"MSP 12 covers the working aged category and 47 identifies liability coverage."},
+{"q":"Which code represents the Public Health Service or another federal agency in the MSP list?","opts":["MSP 16","MSP 47","MSP 43","MSP 13"],"n":1,"why":"Code 16 is the federal agency category."},
+{"q":"Which plan usually requires a PCP to coordinate specialist referrals and limits routine out-of-network care?","opts":["HMO","PPO","Standalone drug plan","Medigap Plan F"],"n":1,"why":"HMOs generally coordinate care within their network."},
+{"q":"Which two features are common in a PPO?","opts":["Direct access to specialists","Higher costs outside the network","A ban on all specialist visits","Identical costs at every provider"],"n":2,"why":"PPOs usually offer flexible specialist access with higher out-of-network costs."},
+{"q":"A point-of-service plan can combine PCP referrals with an out-of-network option.","opts":["True","False"],"n":1,"why":"Point-of-service plans combine these features."},
+{"q":"What type of coverage is designed to help pay Original Medicare deductibles and coinsurance?","opts":["Medigap","An HMO referral","A Medicaid spend down","A standalone Part D policy"],"n":1,"why":"Medigap helps pay Original Medicare cost sharing."},
+{"q":"What does MCO stand for?","opts":["MCO","Medicare Claims Office","Medical Coding Order","Member Coverage Option"],"n":1,"why":"An MCO arranges care through contracted providers."},
+{"q":"Which Medicaid process lets certain applicants count medical expenses toward an income requirement?","opts":["Spend down","Open enrollment","Crossover","Coordination of benefits"],"n":1,"why":"A spend down applies qualifying expenses to eligibility."},
+{"q":"Retroactive eligibility means coverage can begin only after the application date.","opts":["False","True"],"n":1,"why":"Retroactive eligibility can apply to earlier dates."},
+{"q":"Which two features fit Medicaid managed care?","opts":["A state contracts with a health plan","The plan arranges a provider network","Members must be military veterans","Every member must buy Medigap"],"n":2,"why":"Managed care plans organize care through state contracts and provider networks."},
+{"q":"Which payment model pays a provider separately for each service performed?","opts":["Fee for service","Fixed monthly capitation","Annual salary","Bundled payment"],"n":1,"why":"Fee for service pays separately for each service."},
+{"q":"When another insurer is legally responsible, what role does Medicaid generally take?","opts":["Last payer","First payer","Only payer","Provider of care"],"n":1,"why":"Medicaid generally pays after other liable sources."},
+{"q":"Which TRICARE plan typically uses a primary care manager?","opts":["TRICARE Prime","Medicare Part B","TRICARE Select","CHIP"],"n":1,"why":"Prime uses coordinated primary care."},
+{"q":"Which two groups may qualify for TRICARE?","opts":["Active-duty service members","Eligible retired service members","All civilian office workers","Anyone who owns a car"],"n":2,"why":"Military service can qualify active-duty and retired personnel for TRICARE."},
+{"q":"The study notes divide the US TRICARE regions into East and West.","opts":["True","False"],"n":1,"why":"East and West are the two domestic regions discussed."},
+{"q":"Which program generally requires that a qualifying veteran's family member be ineligible for TRICARE?","opts":["CHAMPVA","Medicare Part A","A private dental plan","An employer HMO"],"n":1,"why":"CHAMPVA eligibility generally requires no TRICARE eligibility."},
+{"q":"Which US department administers CHAMPVA?","opts":["Veterans Affairs","Labor","Education","Transportation"],"n":1,"why":"The Department of Veterans Affairs administers CHAMPVA."},
+{"q":"A person buys private health coverage directly for themselves. What type of plan is it?","opts":["Individual plan","Employer group plan","Medicaid waiver","Military family plan"],"n":1,"why":"An individual policy is purchased outside employer group coverage."},
+{"q":"An employer group health plan is purchased separately by each employee on the individual market.","opts":["False","True"],"n":1,"why":"Employer-sponsored coverage is a group arrangement."},
+{"q":"Which BCBS plan issued the member's policy when they receive care in another state?","opts":["Home plan","Host plan","Local hospital plan","Secondary plan"],"n":1,"why":"The home plan holds the member's policy."},
+{"q":"Which two statements describe BCBS coverage when a member travels?","opts":["The home plan issued the coverage","The host plan serves the treatment area","The host plan is always Medicare","The home plan changes with each trip"],"n":2,"why":"The home plan holds the policy and the host plan operates locally."},
+{"q":"In the BCBS notes, what does FEP stand for?","opts":["Federal Employee Program","Family Eligibility Policy","Federal Enrollment Period","Fee Evaluation Process"],"n":1,"why":"FEP is the Federal Employee Program."},
+{"q":"Where on the CMS-1500 do you enter the insured person's ID number?","opts":["Block 1a","Block 1","Block 2","Block 6"],"n":1,"why":"Field 1a identifies the insured member."},
+{"q":"Which two details belong in Blocks 2 and 3 of the CMS-1500?","opts":["Patient's name","Patient's date of birth","Billing provider's phone number","Amount paid"],"n":2,"why":"Block 2 identifies the patient and Block 3 records birth date and sex."},
+{"q":"Block 3 on the CMS-1500 includes the patient's sex.","opts":["True","False"],"n":1,"why":"Field 3 contains both demographic items."},
+{"q":"A child receives care under her father's policy. Where does the father's name go as the insured person?","opts":["Block 4","Block 2","Block 5","Block 9"],"n":1,"why":"Field 4 identifies the policyholder."},
+{"q":"Where do you mark that the patient is the insured person's child?","opts":["Block 6","Block 1a","Block 3","Block 11"],"n":1,"why":"Field 6 records the relationship."},
+{"q":"Which CMS-1500 field asks for the patient's address?","opts":["Block 5","Block 4","Block 7","Block 10"],"n":1,"why":"Field 5 contains the patient address."},
+{"q":"Block 7 on the CMS-1500 is used for the doctor's office address.","opts":["False","True"],"n":1,"why":"Field 7 contains the policyholder address."},
+{"q":"Which two entries help identify additional insurance on a CMS-1500?","opts":["The other insured person's name","Whether another health plan exists","The treating doctor's signature","Total units billed"],"n":2,"why":"Blocks 9 and 11d help identify other insurance."},
+{"q":"Where should a biller enter the insured person's policy group number?","opts":["Block 11","Block 9","Block 17","Block 21"],"n":1,"why":"Field 11 records the group or FECA number."},
+{"q":"A patient has a second health plan. Which two details should the biller confirm before sending the claim?","opts":["Which plan pays first","The second plan’s policy details","The doctor’s appointment schedule","The cost of a replacement card"],"n":2,"why":"The biller needs the coverage details and payer order to bill both plans correctly."},
+{"q":"Which block records the patient's authorization to release information needed for the claim?","opts":["Block 12","Block 13","Block 21","Block 31"],"n":1,"why":"Field 12 authorizes release of necessary information."},
+{"q":"The insured person's signature in Block 13 can authorize payment directly to the provider.","opts":["True","False"],"n":1,"why":"Field 13 records assignment of payment."},
+{"q":"Which two details identify a referring physician in Blocks 17 and 17b?","opts":["Physician's name","Physician's NPI","Patient's copay","Hospital discharge date"],"n":2,"why":"Block 17 names the referring professional and 17b gives the NPI."},
+{"q":"Where does a biller list diagnoses on a CMS-1500?","opts":["Block 21","Block 17","Block 23","Block 28"],"n":1,"why":"Field 21 contains the diagnoses referenced by service lines."},
+{"q":"The insurer approved an MRI before the visit. Where does the approval number go?","opts":["Block 23","Block 11d","Block 22","Block 26"],"n":1,"why":"Field 23 contains the authorization number."},
+{"q":"Which service-line field records when a procedure was performed?","opts":["24A","24B","24D","24G"],"n":1,"why":"24A records service dates."},
+{"q":"Field 24B records the number of units billed.","opts":["False","True"],"n":1,"why":"24B identifies the care setting."},
+{"q":"Which two items can appear in field 24D?","opts":["Procedure code","Procedure modifier","Patient's address","Amount already paid"],"n":2,"why":"Field 24D describes the procedure and any applicable modifiers."},
+{"q":"Which field connects a service line to a diagnosis listed in Block 21?","opts":["24E","24A","24F","24J"],"n":1,"why":"24E contains the diagnosis pointer."},
+{"q":"Where do you enter the dollar charge for one service line?","opts":["24F","24C","24G","24J"],"n":1,"why":"24F holds the billed line charge."},
+{"q":"A service was performed three times. Which field records the number of units?","opts":["24G","24A","24D","24E"],"n":1,"why":"24G records the service quantity."},
+{"q":"A rendering provider's NPI can be entered in field 24J.","opts":["True","False"],"n":1,"why":"24J contains the rendering provider identifier."},
+{"q":"Which two items belong in Blocks 25 and 26?","opts":["Federal tax ID","Patient account number","Procedure modifier","Date of surgery"],"n":2,"why":"Block 25 records the tax ID and Block 26 records the patient account."},
+{"q":"A clinic wants its internal account number on the claim. Which field should it use?","opts":["Block 26","Block 1a","Block 23","Block 27"],"n":1,"why":"Field 26 links the claim to the practice account."},
+{"q":"Which block contains the sum of all service-line charges?","opts":["Block 28","Block 24F","Block 29","Block 33"],"n":1,"why":"Field 28 contains the total charge."},
+{"q":"What place of service code should a biller use for a visit in a doctor's office?","opts":["POS 11","POS 21","POS 22","POS 24"],"n":1,"why":"POS 11 denotes an office."},
+{"q":"Which two codes describe outpatient hospital departments?","opts":["POS 19","POS 22","POS 11","POS 21"],"n":2,"why":"POS 19 is off campus and POS 22 is on campus."},
+{"q":"POS 21 describes a hospital emergency room.","opts":["False","True"],"n":1,"why":"POS 21 is inpatient hospital."},
+{"q":"Which code identifies an outpatient hospital department on the main campus?","opts":["POS 22","POS 19","POS 23","POS 24"],"n":1,"why":"POS 22 is on-campus outpatient hospital."},
+{"q":"A patient receives care in the hospital emergency room. Which code identifies that setting?","opts":["POS 23","POS 11","POS 19","POS 21"],"n":1,"why":"POS 23 denotes the emergency room."},
+{"q":"Which CPT section includes the code range 00100–01999?","opts":["Anesthesia","Surgery","Radiology","Medicine"],"n":1,"why":"The anesthesia section includes the 00100 series."},
+{"q":"Which two are main sections of the CPT code book?","opts":["Surgery","Radiology","Insurance enrollment","Claims collection"],"n":2,"why":"CPT groups procedures into sections including surgery and radiology."},
+{"q":"Many CPT codes for diagnostic imaging are in the 70000 series.","opts":["True","False"],"n":1,"why":"Radiology groups diagnostic imaging procedures."},
+{"q":"Which CPT section contains many 80000-series blood test codes?","opts":["Pathology and laboratory","Anesthesia","Evaluation and management","Surgery"],"n":1,"why":"Laboratory testing falls under pathology and laboratory."},
+{"q":"Which CPT category includes office visit code 99213?","opts":["Evaluation and management","Pathology","Radiology","Anesthesia"],"n":1,"why":"99213 is an E/M office visit code."},
+{"q":"Which code identifies a patient's first Medicare annual wellness visit?","opts":["G0438","G0439","90460","99391"],"n":1,"why":"G0438 identifies the first annual wellness visit."},
+{"q":"G0439 is used for the first Medicare annual wellness visit.","opts":["False","True"],"n":1,"why":"G0439 is used for subsequent annual wellness visits."},
+{"q":"Which two services are examples of preventive care?","opts":["Routine vaccination","Screening a person without symptoms","Repairing a broken bone","Treating an infected wound"],"n":2,"why":"Vaccines help prevent disease and screening can detect it early."},
+{"q":"Which of these codes represents a preventive visit for an established infant patient?","opts":["99391","G0438","90460","99213"],"n":1,"why":"99391 is in the preventive visit series."},
+{"q":"Which place of service code identifies a freestanding ambulatory surgical center?","opts":["POS 24","POS 22","POS 11","POS 23"],"n":1,"why":"POS 24 represents an ASC."},
+{"q":"A patient has never seen a clinician at this practice or any other location in the group. How is the patient classified for an office visit?","opts":["New patient","Established patient","Returning patient","Follow-up patient"],"n":1,"why":"No prior qualifying visit makes this a new patient."},
+{"q":"A patient who saw the same doctor for an office visit last year is generally an established patient.","opts":["True","False"],"n":1,"why":"A qualifying visit within three years establishes the patient."},
+{"q":"Which two examples involve screening people without symptoms?","opts":["A routine screening mammogram","A routine colorectal cancer screening test","An X-ray after an injury","A test to investigate severe pain"],"n":2,"why":"Screening looks for disease before symptoms appear."},
+{"q":"Which two services are examples of preventive care at a routine visit?","opts":["Checking blood pressure in a patient without symptoms","Counseling about reducing health risks","Repairing a cut","Treating a sprained ankle"],"n":2,"why":"Routine checks and counseling help identify or reduce risks before illness develops."},
+{"q":"A policy explicitly leaves a particular service out of coverage. What is that called?","opts":["Exclusion","Referral","Deductible","Payment limit"],"n":1,"why":"An exclusion identifies a noncovered benefit."},
+{"q":"Which abbreviation identifies a code that gives the reason for a claim adjustment?","opts":["CARC","RARC","EFT","NPI"],"n":1,"why":"Claim adjustment reason codes explain adjustments."},
+{"q":"A RARC transfers payment into a provider's bank account.","opts":["False","True"],"n":1,"why":"Remark codes add detail to the adjustment reason."},
+{"q":"Which two amounts might a member see on an EOB?","opts":["The insurer's payment","The patient's share","The clinic's rent","The doctor's annual salary"],"n":2,"why":"An EOB shows how the cost was split between insurer and member."},
+{"q":"Which electronic document tells a practice how to apply an insurance payment to individual claims?","opts":["ERA","Electronic prescription","Appointment reminder","Prior authorization request"],"n":1,"why":"The ERA contains electronic remittance detail."},
+{"q":"Which transaction moves the money into the provider's bank account?","opts":["EFT","ERA","CARC","EOB"],"n":1,"why":"Electronic funds transfer moves the money."},
+{"q":"Which plan processes a claim first when a patient has multiple health plans?","opts":["Primary payer","Secondary payer","Tertiary payer","Supplemental payer"],"n":1,"why":"The primary payer adjudicates first."},
+{"q":"Which two details from a primary EOB help the next insurer process a claim?","opts":["Amount paid by the first plan","Remaining patient responsibility","Future appointment time","Patient's job title"],"n":2,"why":"The next payer uses the first plan's payment and remaining balance."},
+{"q":"A tertiary plan considers the decisions of the first two payers.","opts":["True","False"],"n":1,"why":"The tertiary payer is third in sequence."},
+{"q":"What process determines the order in which multiple insurers pay?","opts":["Coordination of benefits","Prior authorization","Benefit assignment","Claim reconciliation"],"n":1,"why":"COB coordinates the responsibilities of insurers."},
+{"q":"Which rule compares the birthdays of parents who both cover their child?","opts":["Birthday rule","Timely filing rule","Network rule","Claim appeal rule"],"n":1,"why":"The birthday rule compares calendar birthdays."},
+{"q":"Under the birthday rule, Mom's birthday is March 8 and Dad's is August 2. Which plan pays first for their child?","opts":["Mother's plan","Father's plan","Whichever plan has a higher premium","Whichever plan has a lower deductible"],"n":1,"why":"March comes before August in the calendar year."},
+{"q":"Under the birthday rule, the older parent's plan always pays first.","opts":["False","True"],"n":1,"why":"The rule compares month and day, regardless of birth year."},
+{"q":"Which two details are compared first under the birthday rule?","opts":["Birth month","Day of the month","Birth year","Parent's salary"],"n":2,"why":"The earlier month and day in the calendar year usually determine priority."},
+{"q":"Sam is covered as an employee at work and as a dependent on his spouse's plan. Which usually pays first?","opts":["Own employer plan","Spouse's plan","Plan with the larger network","Plan with the lowest premium"],"n":1,"why":"Coverage as the employee generally precedes dependent coverage."},
+{"q":"What should the biller use to show the secondary insurer how the first plan processed a claim?","opts":["Primary EOB","Appointment slip","Premium receipt","Referral note"],"n":1,"why":"The primary EOB details the first adjudication."},
+{"q":"A plan charges a flat $25 for an office visit. What is the $25 called?","opts":["Copay","Coinsurance","Premium","Annual deductible"],"n":1,"why":"A copay is a fixed service payment."},
+{"q":"A patient's 20% share of an allowed charge is an example of coinsurance.","opts":["True","False"],"n":1,"why":"Coinsurance shares costs by percentage."},
+{"q":"Which two charges can be part of the patient's responsibility for a covered visit?","opts":["Deductible","Copay","Contractual discount","Insurer's payment"],"n":2,"why":"Deductibles and copays are forms of patient cost sharing."},
+{"q":"Which charge keeps coverage active even during a month with no visits?","opts":["Premium","Visit fee","Coinsurance","Late charge"],"n":1,"why":"A premium pays for coverage independent of use."},
+{"q":"What limits a member's qualifying annual costs for covered in-network care?","opts":["Out-of-pocket maximum","Monthly premium","Billed charge","Annual benefit estimate"],"n":1,"why":"The out-of-pocket maximum limits qualifying patient costs."},
+{"q":"A clinic charges $500 before the insurance discount. What does that original $500 represent?","opts":["Billed amount","Allowed amount","Plan payment","Patient balance"],"n":1,"why":"The submitted charge is the billed amount."},
+{"q":"The allowed amount always equals the provider's original charge.","opts":["False","True"],"n":1,"why":"The insurer can recognize a lower negotiated amount."},
+{"q":"Which two amounts do you subtract to find the contractual adjustment on a covered in-network claim?","opts":["Billed amount","Allowed amount","Monthly premium","Patient's annual income"],"n":2,"why":"Subtract the allowed amount from the billed charge."},
+{"q":"What do we call the total amount the patient owes after insurance processing?","opts":["Patient responsibility","Provider discount","Claim payment","Insurance premium"],"n":1,"why":"These components make up patient responsibility."},
+{"q":"The payer sends $130 to a provider for a claim. What does the $130 represent?","opts":["Paid amount","Total billed charge","Deductible","Contractual write-off"],"n":1,"why":"The paid amount is the insurer's share."},
+{"q":"A contract calls for a $150 insurance payment, but the payer sends $120. What happened?","opts":["Underpayment","Duplicate payment","Overpayment","Full payment"],"n":1,"why":"The payment is $30 below the expected amount."},
+{"q":"Paying the full amount of the same claim twice creates an overpayment.","opts":["True","False"],"n":1,"why":"The extra payment exceeds the amount owed."},
+{"q":"Which two statements can be true when the entire allowed amount goes toward the deductible?","opts":["The insurer pays $0","The claim was processed as covered","The claim must have been rejected","The patient owes nothing because the insurer paid nothing"],"n":2,"why":"A covered claim can leave the full allowed amount to the patient."},
+{"q":"The clinic disagrees with a denial and submits evidence requesting another review. What does it file?","opts":["Appeal","New enrollment","Refund","Payment plan"],"n":1,"why":"An appeal requests a review of the decision."},
+{"q":"What is the accounting term for removing an approved uncollectible balance?","opts":["Write-off","Deposit","Resubmission","Reimbursement"],"n":1,"why":"A write-off removes the balance from receivables."},
+{"q":"Who investigates an accident claim on behalf of a liability insurer?","opts":["Adjuster","Medical coder","Patient guarantor","Receptionist"],"n":1,"why":"An adjuster evaluates claims for the insurer."},
+{"q":"Subrogation means a practice is writing off an unpaid balance.","opts":["False","True"],"n":1,"why":"Subrogation pursues recovery from the liable party."},
+{"q":"Which two expenses can medical payments coverage under an auto policy help pay after a covered accident?","opts":["An injured driver's medical bills","An injured passenger's medical bills","Car paint repairs","A replacement windshield"],"n":2,"why":"MedPay covers eligible medical expenses for injured occupants."},
+{"q":"A person is hurt on Monday and visits a clinic Tuesday. Which field should show Monday?","opts":["Date of injury","Date of service","Date of billing","Date of payment"],"n":1,"why":"The injury date records when the accident happened."},
+{"q":"Which coverage is intended for an illness caused by workplace exposure?","opts":["Workers' compensation","Motor vehicle insurance","Dental insurance","Home insurance"],"n":1,"why":"Workers' compensation addresses occupational illness."},
+{"q":"The clinic bills $500. The plan allows $320. How much is the contractual adjustment?","opts":["$180","$320","$500","$820"],"n":1,"why":"Adjustment = $500 − $320 = $180."},
+{"q":"A $780 charge with a $550 allowance leaves a $230 contractual adjustment.","opts":["True","False"],"n":1,"why":"Adjustment = $780 − $550 = $230."},
+{"q":"A clinic bills $450. The insurer allows $375. Which two statements are correct?","opts":["The adjustment is $75","The allowed amount is $375","The adjustment is $375","The patient must pay $450"],"n":2,"why":"The discount is $450 − $375 = $75 before cost sharing."},
+{"q":"A hospital bills $1,200 and accepts $800 under its contract. How much must it adjust off?","opts":["$400","$200","$800","$1,000"],"n":1,"why":"Adjustment = $1200 − $800 = $400."},
+{"q":"A provider charges $960 and the plan allows $840. What is the discount?","opts":["$120","$60","$140","$240"],"n":1,"why":"Adjustment = $960 − $840 = $120."},
+{"q":"The allowed amount is $320 and the patient owes $45. How much does the insurer pay?","opts":["$275","$245","$320","$365"],"n":1,"why":"Payment = $320 − $45 = $275."},
+{"q":"If the allowed amount is $650 and the patient owes $120, the insurer pays $770.","opts":["False","True"],"n":1,"why":"Payment = $650 − $120 = $530."},
+{"q":"A plan allows $475. The patient owes $75. Which two amounts add up to the allowance?","opts":["Patient pays $75","Plan pays $400","Plan pays $475","Patient pays $400"],"n":2,"why":"The patient's $75 and the plan's $400 add up to $475."},
+{"q":"A service has an allowed amount of $890. The patient owes $230. What is the insurer's share?","opts":["$660","$560","$760","$1,120"],"n":1,"why":"Payment = $890 − $230 = $660."},
+{"q":"A plan allows $235 and assigns $35 to the patient. What does the plan pay?","opts":["$200","$170","$215","$270"],"n":1,"why":"Payment = $235 − $35 = $200."},
+{"q":"The deductible is met. What is 20% coinsurance on an allowed amount of $250?","opts":["$50","$25","$125","$200"],"n":1,"why":"Coinsurance = $250 × 20% = $50."},
+{"q":"With no other cost sharing, a patient who owes 25% of $480 pays $120.","opts":["True","False"],"n":1,"why":"Coinsurance = $480 × 25% = $120."},
+{"q":"A patient owes 10% of $750 with no other charges. Which two amounts are correct?","opts":["Patient pays $75","Insurer pays $675","Patient pays $150","Insurer pays $750"],"n":2,"why":"The patient pays $75 and the insurer pays the remaining $675."},
+{"q":"The deductible is met. What is the patient's 15% share of $360?","opts":["$54","$36","$45","$306"],"n":1,"why":"Coinsurance = $360 × 15% = $54."},
+{"q":"The only patient cost is 30% coinsurance. How much does the patient owe on $840?","opts":["$252","$84","$210","$588"],"n":1,"why":"Coinsurance = $840 × 30% = $252."},
+{"q":"A plan allows $500. The patient pays a $100 deductible and 20% of the rest. How much does the plan pay?","opts":["$320","$80","$180","$400"],"n":1,"why":"Payer share = ($500 − $100) × 80% = $320."},
+{"q":"On a $750 allowance, a $150 deductible followed by 10% coinsurance leaves the insurer owing $600.","opts":["False","True"],"n":1,"why":"Payer share = ($750 − $150) × 90% = $540."},
+{"q":"A plan allows $900. The patient pays a $200 deductible and 30% of the rest. Which two statements are correct?","opts":["Coinsurance is $210","The plan pays $490","Coinsurance is $270","The plan pays $700"],"n":2,"why":"After the deductible, $700 is split into $210 coinsurance and $490 plan payment."},
+{"q":"The allowed amount is $400. After an $80 deductible, the patient owes 25% of the rest. How much does the insurer pay?","opts":["$240","$80","$160","$300"],"n":1,"why":"Payer share = ($400 − $80) × 75% = $240."},
+{"q":"The plan allows $680. The patient owes a $180 deductible plus 20% of the remaining amount. What does the insurer pay?","opts":["$400","$100","$280","$500"],"n":1,"why":"Payer share = ($680 − $180) × 80% = $400."}
+];
