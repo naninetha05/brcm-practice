@@ -74,10 +74,11 @@ function openLevel(i){
    let ids
    do { ids=shuffle(Array.from({length:50},(_,j)=>l*50+j)) }
    while(prev && ids.some((id,k)=>id===prev.ids[k]))
-   state[l]={ids,answers:{},best:prev?.best||0}
+   state[l]={edition:2,ids,answers:{},best:prev?.best||0}
  }
  s=state[l]
- items=s.ids.map(id=>bank[id])
+ const questions=l<2 && !s.edition ? previousQuestions : bank
+ items=s.ids.map(id=>questions[id])
  if(!s.order)s.order=items.map(v=>v.opts.length===2?(v.opts[0]==='True'?[0,1]:[1,0]):shuffle([0,1,2,3]))
  filter=false;save();render()
  if(Object.values(s.answers).some(a=>a.length))jump(blank())
@@ -102,6 +103,7 @@ function question(v,i){
 function render(){
  const d=s.submitted,n=score()
  app.innerHTML=`<button class="plain back" onclick="home()">← All levels</button><div class="title between"><h2>Level ${l+1}</h2>${d?'':'<button class="secondary" onclick="retry()">Start over ↻</button>'}</div>`+
+ (l<2 && !s.edition && !d ? '<p class="instructions">You are finishing a saved quiz. Choose Start over for the new easier questions.</p>' : '')+
  (d?`<section class="summary ${n>=45?'good':'bad'}"><div><h2>${n>=45?'Passed':'Failed'} · ${2*n}%</h2>${n} correct · ${50-n} wrong · Best ${2*s.best}%</div><div class="row">${n<50?'<button class="secondary" onclick="filter=!filter;render()">'+(filter?'Show all':'Review mistakes')+'</button>':''}<button class="secondary" onclick="retry()">Try again</button>${l<4&&n>=45?'<button class="main" onclick="openLevel(l+1)">Next level →</button>':''}</div></section>`:'')+
  '<div class="mobile between" id="mobile"></div><div class="layout"><div>'+items.map(question).join('')+'<button class="main wide" onclick="'+(d?'scrollTo(0,0)':'finish()')+'">'+(d?'Back to results':'Submit answers →')+'</button></div><aside id="panel"></aside></div>'
  update();scrollTo(0,0)
