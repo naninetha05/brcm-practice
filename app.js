@@ -74,7 +74,7 @@ function openLevel(i){
    let ids
    do { ids=shuffle(Array.from({length:50},(_,j)=>l*50+j)) }
    while(prev && ids.some((id,k)=>id===prev.ids[k]))
-   state[l]={edition:3,ids,answers:{},best:prev?.best||0}
+   state[l]={edition:4,ids,answers:{},best:prev?.best||0}
  }
  s=state[l]
  updateDraft(s,l)
