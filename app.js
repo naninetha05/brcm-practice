@@ -776,7 +776,7 @@ day1Bank.push(...[
    "A different diagnosis",
    "The insurance premium"
   ],
-  "why": "Your notes explain that modifiers provide additional information without changing the base CPT code."
+  "why": "Modifiers provide additional information without changing the base CPT code."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -787,18 +787,18 @@ day1Bank.push(...[
    "24A",
    "21"
   ],
-  "why": "Your notes identify Block 24D for modifiers."
+  "why": "Modifiers are entered in item 24D of the CMS-1500 form."
  },
  {
   "topic": "Modifiers (MOD)",
-  "q": "Which two categories of modifiers are listed in the training notes?",
+  "q": "What are the two categories of modifiers?",
   "opts": [
    "Payment and informational modifiers",
    "Primary and secondary modifiers",
    "Inpatient and outpatient modifiers",
    "Patient and provider modifiers"
   ],
-  "why": "The notes distinguish payment modifiers and informational modifiers."
+  "why": "Payment modifiers and informational modifiers are the two categories."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -823,7 +823,8 @@ day1Bank.push(...[
    "Part C only",
    "Part D"
   ],
-  "why": "Part A is hospital insurance and principally covers inpatient hospital care. | Study reference: handwritten notes p. 6–8."
+  "why": "Part A is hospital insurance and principally covers inpatient hospital care.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare — Parts A, B, C and D",
@@ -834,7 +835,8 @@ day1Bank.push(...[
    "Part D",
    "Medigap"
   ],
-  "why": "Part B covers medical services such as outpatient physician visits. | Study reference: handwritten notes p. 6–8."
+  "why": "Part B covers medical services such as outpatient physician visits.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare — Parts A, B, C and D",
@@ -845,7 +847,8 @@ day1Bank.push(...[
    "Part B",
    "Part D"
   ],
-  "why": "Part C is Medicare Advantage. | Study reference: handwritten notes p. 6–8."
+  "why": "Part C is Medicare Advantage.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare — Parts A, B, C and D",
@@ -856,7 +859,8 @@ day1Bank.push(...[
    "Part B",
    "Part C only"
   ],
-  "why": "Part D is Medicare prescription drug coverage. | Study reference: handwritten notes p. 6–8."
+  "why": "Part D is Medicare prescription drug coverage.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare — Parts A, B, C and D",
@@ -867,7 +871,8 @@ day1Bank.push(...[
    "Part B and Part C",
    "Part C and Part D"
   ],
-  "why": "Original Medicare includes Parts A and B. | Study reference: handwritten notes p. 6–8."
+  "why": "Original Medicare includes Parts A and B.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare — Parts A, B, C and D",
@@ -878,7 +883,8 @@ day1Bank.push(...[
    "It always includes every drug benefit",
    "It replaces Medicaid eligibility"
   ],
-  "why": "Medicare Advantage includes A and B benefits and usually drug coverage; not every plan includes Part D. | Study reference: handwritten notes p. 6–8."
+  "why": "Medicare Advantage includes A and B benefits and usually drug coverage; not every plan includes Part D.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare — Parts A, B, C and D",
@@ -889,7 +895,8 @@ day1Bank.push(...[
    "It is exclusively employer-provided insurance",
    "It is a workers' compensation policy"
   ],
-  "why": "Medicare is federally administered and coverage is individual. Supplemental topic: Day2-II, pp. 10 and 13. | Study reference: handwritten notes p. 6–8."
+  "why": "Medicare is federally administered and coverage is individual.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare — Parts A, B, C and D",
@@ -900,7 +907,8 @@ day1Bank.push(...[
    "50",
    "70"
   ],
-  "why": "Most people qualify at age 65; certain disabilities, ESRD or ALS may allow earlier eligibility. Supplemental official reference: Medicare.gov. | Study reference: handwritten notes p. 6–8."
+  "why": "Most people qualify at age 65; certain disabilities, ESRD or ALS may allow earlier eligibility. Supplemental official reference: Medicare.gov.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -911,7 +919,8 @@ day1Bank.push(...[
    "Charge entry",
    "Prior authorization"
   ],
-  "why": "Crossover transfers processed claim data to another payer for its review. | Study reference: handwritten notes p. 6–8."
+  "why": "Crossover transfers processed claim data to another payer for its review.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -922,7 +931,8 @@ day1Bank.push(...[
    "CO-45",
    "PR-1"
   ],
-  "why": "X12 identifies MA07 as the Medicaid forwarding alert; the handwritten crossover notation is unclear. | Study reference: handwritten notes p. 6–8."
+  "why": "X12 identifies MA07 as the Medicaid forwarding alert.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -933,7 +943,8 @@ day1Bank.push(...[
    "CO-29",
    "PR-2"
   ],
-  "why": "X12 identifies MA18 as the supplemental insurer forwarding alert. | Study reference: handwritten notes p. 6–8."
+  "why": "X12 identifies MA18 as the supplemental insurer forwarding alert.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -944,7 +955,8 @@ day1Bank.push(...[
    "Medicaid spend down",
    "Private insurance enrollment"
   ],
-  "why": "Dual eligibility means eligibility for both Medicare and Medicaid. | Study reference: handwritten notes p. 6–8."
+  "why": "Dual eligibility means eligibility for both Medicare and Medicaid.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -955,7 +967,8 @@ day1Bank.push(...[
    "Primary Transaction Account Number",
    "Provider Tax Assessment Number"
   ],
-  "why": "PTAN is an identifier assigned to an enrolled Medicare provider or supplier. | Study reference: handwritten notes p. 6–8."
+  "why": "PTAN is an identifier assigned to an enrolled Medicare provider or supplier.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -966,7 +979,8 @@ day1Bank.push(...[
    "Medicaid Account Coordinator",
    "Managed Advantage Coverage"
   ],
-  "why": "A MAC administers Medicare fee-for-service claims and related functions in its jurisdiction. | Study reference: handwritten notes p. 6–8."
+  "why": "A MAC administers Medicare fee-for-service claims and related functions in its jurisdiction.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -977,7 +991,8 @@ day1Bank.push(...[
    "Diagnostic Medical Eligibility",
    "Deferred Medical Expense"
   ],
-  "why": "DME means durable medical equipment, such as covered equipment for ongoing medical use. | Study reference: handwritten notes p. 6–8."
+  "why": "DME means durable medical equipment, such as covered equipment for ongoing medical use.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Medicare terminology",
@@ -988,7 +1003,8 @@ day1Bank.push(...[
    "Fee-Free Supplement",
    "Final Financial Statement"
   ],
-  "why": "Fee-for-service is a reimbursement method based on services delivered. | Study reference: handwritten notes p. 6–8."
+  "why": "Fee-for-service is a reimbursement method based on services delivered.",
+  "studySource": "Study reference: handwritten notes p. 6–8."
  },
  {
   "topic": "Timely filing and fee schedule",
@@ -999,7 +1015,8 @@ day1Bank.push(...[
    "The time allotted for an appointment",
    "The policy renewal date"
   ],
-  "why": "A timely filing limit is the payer's claim submission deadline. | Study reference: handwritten notes p. 7."
+  "why": "A timely filing limit is the payer's claim submission deadline.",
+  "studySource": "Study reference: handwritten notes p. 7."
  },
  {
   "topic": "Timely filing and fee schedule",
@@ -1010,7 +1027,8 @@ day1Bank.push(...[
    "PR-1",
    "MA18"
   ],
-  "why": "CARC 29 means the filing time limit expired; CO indicates contractual obligation when used with that reason. | Study reference: handwritten notes p. 7."
+  "why": "CARC 29 means the filing time limit expired; CO indicates contractual obligation when used with that reason.",
+  "studySource": "Study reference: handwritten notes p. 7."
  },
  {
   "topic": "Timely filing and fee schedule",
@@ -1021,7 +1039,8 @@ day1Bank.push(...[
    "A universal 30-day deadline",
    "The date the patient pays"
   ],
-  "why": "Filing limits vary. The 90- and 120-day periods in the notes are examples, not universal rules. | Study reference: handwritten notes p. 7."
+  "why": "Filing limits vary by payer. The 90- and 120-day periods are examples, not universal rules.",
+  "studySource": "Study reference: handwritten notes p. 7."
  },
  {
   "topic": "Timely filing and fee schedule",
@@ -1032,7 +1051,8 @@ day1Bank.push(...[
    "A record of staff salaries",
    "A list of member IDs"
   ],
-  "why": "Fee schedules establish reimbursement rates for services. | Study reference: handwritten notes p. 7."
+  "why": "Fee schedules establish reimbursement rates for services.",
+  "studySource": "Study reference: handwritten notes p. 7."
  },
  {
   "topic": "Timely filing and fee schedule",
@@ -1043,7 +1063,8 @@ day1Bank.push(...[
    "MA07",
    "PR-3"
   ],
-  "why": "CARC 45 concerns charges above a fee arrangement; CO-45 represents a contractual adjustment when applicable. | Study reference: handwritten notes p. 7."
+  "why": "CARC 45 concerns charges above a fee arrangement; CO-45 represents a contractual adjustment when applicable.",
+  "studySource": "Study reference: handwritten notes p. 7."
  },
  {
   "topic": "In-network and out-of-network",
@@ -1054,7 +1075,8 @@ day1Bank.push(...[
    "The provider always works in a hospital",
    "The patient has already paid"
   ],
-  "why": "An in-network provider has an agreement with the plan. | Study reference: handwritten notes p. 8."
+  "why": "An in-network provider has an agreement with the plan.",
+  "studySource": "Study reference: handwritten notes p. 8."
  },
  {
   "topic": "In-network and out-of-network",
@@ -1065,7 +1087,8 @@ day1Bank.push(...[
    "The provider cannot submit claims",
    "The provider has no patients"
   ],
-  "why": "Out-of-network status means the provider is not contracted with the particular plan. | Study reference: handwritten notes p. 8."
+  "why": "Out-of-network status means the provider is not contracted with the particular plan.",
+  "studySource": "Study reference: handwritten notes p. 8."
  },
  {
   "topic": "In-network and out-of-network",
@@ -1076,7 +1099,8 @@ day1Bank.push(...[
    "The payer never reviews the claim",
    "All deductibles are automatically waived"
   ],
-  "why": "Negotiated rates and network benefits can reduce patient costs. | Study reference: handwritten notes p. 8."
+  "why": "Negotiated rates and network benefits can reduce patient costs.",
+  "studySource": "Study reference: handwritten notes p. 8."
  },
  {
   "topic": "In-network and out-of-network",
@@ -1087,7 +1111,8 @@ day1Bank.push(...[
    "A claim's contractual adjustment in every case",
    "A provider's license renewal fee"
   ],
-  "why": "Network participation does not eliminate applicable patient cost sharing. | Study reference: handwritten notes p. 8."
+  "why": "Network participation does not eliminate applicable patient cost sharing.",
+  "studySource": "Study reference: handwritten notes p. 8."
  },
  {
   "topic": "In-network and out-of-network",
@@ -1098,7 +1123,8 @@ day1Bank.push(...[
    "The provider becomes in-network automatically",
    "All claims must be paid in full"
   ],
-  "why": "Out-of-network benefits and balance-billing protections vary; check the plan and applicable rules. | Study reference: handwritten notes p. 8."
+  "why": "Out-of-network benefits and balance-billing protections vary; check the plan and applicable rules.",
+  "studySource": "Study reference: handwritten notes p. 8."
  },
  {
   "topic": "Managed care plans",
@@ -1109,7 +1135,8 @@ day1Bank.push(...[
    "Health Management Option",
    "Home Medical Organization"
   ],
-  "why": "HMO is Health Maintenance Organization. | Study reference: handwritten notes p. 9."
+  "why": "HMO is Health Maintenance Organization.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Managed care plans",
@@ -1120,7 +1147,8 @@ day1Bank.push(...[
    "Primary Policy Option",
    "Professional Provider Order"
   ],
-  "why": "PPO is Preferred Provider Organization. | Study reference: handwritten notes p. 9."
+  "why": "PPO is Preferred Provider Organization.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Managed care plans",
@@ -1131,7 +1159,8 @@ day1Bank.push(...[
    "Provider Office System",
    "Place of Service code"
   ],
-  "why": "Here POS means a Point of Service insurance plan, not the billing location code. | Study reference: handwritten notes p. 9."
+  "why": "Here POS means a Point of Service insurance plan, not the billing location code.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medigap",
@@ -1142,7 +1171,8 @@ day1Bank.push(...[
    "The Medicaid eligibility office exclusively",
    "A clearinghouse"
   ],
-  "why": "Medigap policies are sold by private insurers. | Study reference: handwritten notes p. 9."
+  "why": "Medigap policies are sold by private insurers.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medigap",
@@ -1153,7 +1183,8 @@ day1Bank.push(...[
    "To provide every service excluded by Medicare",
    "To replace workers' compensation"
   ],
-  "why": "Medigap supplements Original Medicare cost sharing; it does not cover every excluded service. | Study reference: handwritten notes p. 9."
+  "why": "Medigap supplements Original Medicare cost sharing; it does not cover every excluded service.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medigap",
@@ -1164,7 +1195,8 @@ day1Bank.push(...[
    "Yes, but only for Part D drugs",
    "No, because Medigap never pays any cost sharing"
   ],
-  "why": "Medigap benefits differ by plan. Supplemental detail: Day2-II, p. 14 and Medicare.gov. | Study reference: handwritten notes p. 9."
+  "why": "Medigap benefits differ by plan. See Medicare.gov for plan-specific benefits.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medicare Secondary Payer (MSP)",
@@ -1175,7 +1207,8 @@ day1Bank.push(...[
    "Medicaid Supplement Plan",
    "Monthly Service Premium"
   ],
-  "why": "MSP rules determine circumstances in which another payer pays before Medicare. | Study reference: handwritten notes p. 9."
+  "why": "MSP rules determine circumstances in which another payer pays before Medicare.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medicare Secondary Payer (MSP)",
@@ -1186,7 +1219,8 @@ day1Bank.push(...[
    "15",
    "47"
   ],
-  "why": "MSP value code 12 identifies working-aged group coverage. | Study reference: handwritten notes p. 9."
+  "why": "MSP value code 12 identifies working-aged group coverage.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medicare Secondary Payer (MSP)",
@@ -1197,7 +1231,8 @@ day1Bank.push(...[
    "14",
    "43"
   ],
-  "why": "MSP value code 13 is associated with ESRD coordination with employer group coverage. | Study reference: handwritten notes p. 9."
+  "why": "MSP value code 13 is associated with ESRD coordination with employer group coverage.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medicare Secondary Payer (MSP)",
@@ -1208,7 +1243,8 @@ day1Bank.push(...[
    "14 — disability; 15 — working aged",
    "14 — federal agency; 15 — liability"
   ],
-  "why": "Codes 14 and 15 identify no-fault coverage and workers' compensation respectively. | Study reference: handwritten notes p. 9."
+  "why": "Codes 14 and 15 identify no-fault coverage and workers' compensation respectively.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medicare Secondary Payer (MSP)",
@@ -1219,7 +1255,8 @@ day1Bank.push(...[
    "16 — no-fault; 47 — disability",
    "16 — workers' compensation; 47 — Black Lung"
   ],
-  "why": "CMS identifies 16 as federal agency and 47 as liability coverage. | Study reference: handwritten notes p. 9."
+  "why": "CMS identifies 16 as federal agency and 47 as liability coverage.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medicare Secondary Payer (MSP)",
@@ -1230,7 +1267,8 @@ day1Bank.push(...[
    "41 — liability; 42 — disability; 43 — workers' compensation",
    "41 — federal agency; 42 — no-fault; 43 — liability"
   ],
-  "why": "CMS confirms these code categories; specific eligibility conditions apply. | Study reference: handwritten notes p. 9."
+  "why": "CMS confirms these code categories; specific eligibility conditions apply.",
+  "studySource": "Study reference: handwritten notes p. 9."
  },
  {
   "topic": "Medicaid (MCD)",
@@ -1241,7 +1279,8 @@ day1Bank.push(...[
    "The patient regardless of coverage",
    "The provider's bank"
   ],
-  "why": "Medicaid is generally payer of last resort; applicable exceptions exist. | Study reference: handwritten notes p. 10."
+  "why": "Medicaid is generally payer of last resort; applicable exceptions exist.",
+  "studySource": "Study reference: handwritten notes p. 10."
  },
  {
   "topic": "Medicaid (MCD)",
@@ -1252,7 +1291,8 @@ day1Bank.push(...[
    "A program only for military personnel",
    "A federal program exclusively for people over 65"
   ],
-  "why": "Medicaid is a joint federal-state program. Supplemental detail: Day2-II, p. 14 and Medicaid.gov. | Study reference: handwritten notes p. 10."
+  "why": "Medicaid is a joint federal-state program. See Medicaid.gov for program details.",
+  "studySource": "Study reference: handwritten notes p. 10."
  },
  {
   "topic": "Medicaid (MCD)",
@@ -1263,7 +1303,8 @@ day1Bank.push(...[
    "Medigap enrollment",
    "Claim adjudication"
   ],
-  "why": "Spend down may establish eligibility in applicable state programs when qualifying expenses meet the required amount. | Study reference: handwritten notes p. 10."
+  "why": "Spend down may establish eligibility in applicable state programs when qualifying expenses meet the required amount.",
+  "studySource": "Study reference: handwritten notes p. 10."
  },
  {
   "topic": "Medicaid (MCD)",
@@ -1274,7 +1315,8 @@ day1Bank.push(...[
    "Coverage only starts after the patient's next visit",
    "A new Medicare Part C plan is created"
   ],
-  "why": "Retroactive eligibility concerns earlier service dates, subject to applicable eligibility and program rules. | Study reference: handwritten notes p. 10."
+  "why": "Retroactive eligibility concerns earlier service dates, subject to applicable eligibility and program rules.",
+  "studySource": "Study reference: handwritten notes p. 10."
  },
  {
   "topic": "Medicaid (MCD)",
@@ -1285,7 +1327,8 @@ day1Bank.push(...[
    "Medicare Monthly Coverage",
    "Managed Medicare Crossover"
   ],
-  "why": "MMC refers to Medicaid Managed Care. | Study reference: handwritten notes p. 10."
+  "why": "MMC refers to Medicaid Managed Care.",
+  "studySource": "Study reference: handwritten notes p. 10."
  },
  {
   "topic": "SCHIP / CHIP",
@@ -1296,7 +1339,8 @@ day1Bank.push(...[
    "State Claim Handling Insurance Plan",
    "Senior Citizens Health Insurance Program"
   ],
-  "why": "SCHIP is the historical name for the Children's Health Insurance Program (CHIP). | Study reference: handwritten notes p. 10."
+  "why": "SCHIP is the historical name for the Children's Health Insurance Program (CHIP).",
+  "studySource": "Study reference: handwritten notes p. 10."
  },
  {
   "topic": "SCHIP / CHIP",
@@ -1307,7 +1351,8 @@ day1Bank.push(...[
    "Only active-duty military members",
    "Only injured employees"
   ],
-  "why": "CHIP helps eligible children whose families fall within the applicable income and coverage criteria. | Study reference: handwritten notes p. 10."
+  "why": "CHIP helps eligible children whose families fall within the applicable income and coverage criteria.",
+  "studySource": "Study reference: handwritten notes p. 10."
  },
  {
   "topic": "TRICARE",
@@ -1318,18 +1363,20 @@ day1Bank.push(...[
    "Only patients with private employer coverage",
    "All children regardless of eligibility"
   ],
-  "why": "TRICARE is the military health program for eligible beneficiaries. | Study reference: handwritten notes p. 11."
+  "why": "TRICARE is the military health program for eligible beneficiaries.",
+  "studySource": "Study reference: handwritten notes p. 11."
  },
  {
   "topic": "TRICARE",
-  "q": "Which pair of TRICARE regions is listed in your training material?",
+  "q": "Which two regions make up the TRICARE regional structure in the United States?",
   "opts": [
    "East and West",
    "North and South",
    "Central and Pacific",
    "Urban and Rural"
   ],
-  "why": "The notes list East and West. TRICARE Standard and Extra are historical plans replaced by Select in 2018. | Study reference: handwritten notes p. 11."
+  "why": "The TRICARE regional structure in the United States is East and West. TRICARE Standard and Extra are historical plans replaced by Select in 2018.",
+  "studySource": "Study reference: handwritten notes p. 11."
  },
  {
   "topic": "CHAMPVA",
@@ -1340,7 +1387,8 @@ day1Bank.push(...[
    "Civilian Hospital and Managed Payment for Veterans",
    "Commercial Health and Medical Plan for Veterans"
   ],
-  "why": "CHAMPVA is a VA health benefits program. | Study reference: handwritten notes p. 11."
+  "why": "CHAMPVA is a VA health benefits program.",
+  "studySource": "Study reference: handwritten notes p. 11."
  },
  {
   "topic": "CHAMPVA",
@@ -1351,7 +1399,8 @@ day1Bank.push(...[
    "Every person with an employer policy",
    "Every Medicare beneficiary automatically"
   ],
-  "why": "CHAMPVA is for qualifying family members and survivors who meet VA requirements, including applicable TRICARE exclusions. | Study reference: handwritten notes p. 11."
+  "why": "CHAMPVA is for qualifying family members and survivors who meet VA requirements, including applicable TRICARE exclusions.",
+  "studySource": "Study reference: handwritten notes p. 11."
  },
  {
   "topic": "CHAMPVA",
@@ -1362,7 +1411,8 @@ day1Bank.push(...[
    "Both must pay first",
    "Neither can pay"
   ],
-  "why": "CHAMPVA generally pays after other ordinary insurance, but exceptions include Medicaid; it is not always secondary. | Study reference: handwritten notes p. 11."
+  "why": "CHAMPVA generally pays after other ordinary insurance, but exceptions include Medicaid; it is not always secondary.",
+  "studySource": "Study reference: handwritten notes p. 11."
  }
 ]);
 const day2Part2Start=day1Bank.length;
@@ -1376,7 +1426,8 @@ day1Bank.push(...[
    "Waiver of Coverage",
    "Weekly Contribution"
   ],
-  "why": "WC is the abbreviation for workers' compensation. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "WC is the abbreviation for workers' compensation.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Workers' Compensation (WC)",
@@ -1387,7 +1438,8 @@ day1Bank.push(...[
    "Medigap",
    "Ordinary auto collision coverage"
   ],
-  "why": "Workers' compensation is intended for covered occupational injuries and diseases. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "Workers' compensation is intended for covered occupational injuries and diseases.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Workers' Compensation (WC)",
@@ -1398,7 +1450,8 @@ day1Bank.push(...[
    "Personal dental insurance",
    "Individual life insurance"
   ],
-  "why": "A work-related injury may be covered under the employer's workers' compensation arrangements. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "A work-related injury may be covered under the employer's workers' compensation arrangements.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Workers' Compensation (WC)",
@@ -1409,7 +1462,8 @@ day1Bank.push(...[
    "Medicare Part D exclusively",
    "Homeowners' property coverage"
   ],
-  "why": "Occupational diseases may qualify under workers' compensation rules. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "Occupational diseases may qualify under workers' compensation rules.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Workers' Compensation (WC)",
@@ -1420,7 +1474,8 @@ day1Bank.push(...[
    "A covered illness caused by workplace exposure",
    "A covered occupational disease"
   ],
-  "why": "Workers' compensation is tied to employment-related conditions, not unrelated routine medical care. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "Workers' compensation is tied to employment-related conditions, not unrelated routine medical care.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Workers' Compensation (WC)",
@@ -1431,7 +1486,8 @@ day1Bank.push(...[
    "Refund of every insurance premium",
    "Payment for unrelated vehicle repairs"
   ],
-  "why": "Workers' compensation programs can provide wage replacement and other benefits under applicable rules. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "Workers' compensation programs can provide wage replacement and other benefits under applicable rules.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Workers' Compensation (WC)",
@@ -1442,7 +1498,8 @@ day1Bank.push(...[
    "Medigap automatically",
    "The patient automatically"
   ],
-  "why": "Under CMS Medicare Secondary Payer rules, workers' compensation is primary for covered job-related treatment. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "Under CMS Medicare Secondary Payer rules, workers' compensation is primary for covered job-related treatment.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Workers' Compensation (WC)",
@@ -1453,7 +1510,8 @@ day1Bank.push(...[
    "Treat it as an accepted claim without checking",
    "Change the injury to a non-work-related condition"
   ],
-  "why": "An occupational injury does not by itself establish that a particular claim has been accepted. This is a practice scenario, not a quoted training rule. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+  "why": "An occupational injury does not by itself establish that a particular claim has been accepted. This is a practice scenario, not a quoted training rule.",
+  "studySource": "Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
  },
  {
   "topic": "Adjuster",
@@ -1464,7 +1522,8 @@ day1Bank.push(...[
    "Performing medical treatment",
    "Scheduling patient appointments"
   ],
-  "why": "An adjuster assesses a claim and its potential payment or settlement under the insurance policy. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+  "why": "An adjuster assesses a claim and its potential payment or settlement under the insurance policy.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
  },
  {
   "topic": "Adjuster",
@@ -1475,7 +1534,8 @@ day1Bank.push(...[
    "Medical coder",
    "Patient's employer in every case"
   ],
-  "why": "Evaluating a reported insured loss is an adjuster's responsibility. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+  "why": "Evaluating a reported insured loss is an adjuster's responsibility.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
  },
  {
   "topic": "Adjuster",
@@ -1486,7 +1546,8 @@ day1Bank.push(...[
    "The patient's pharmacist",
    "An unrelated insurance sales agent"
   ],
-  "why": "An assigned adjuster or claims department can be the relevant contact for the claim. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+  "why": "An assigned adjuster or claims department can be the relevant contact for the claim.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
  },
  {
   "topic": "Adjuster",
@@ -1497,7 +1558,8 @@ day1Bank.push(...[
    "To change the original accident date",
    "To guarantee every charge is paid"
   ],
-  "why": "An adjuster evaluates claim information; a request for records is not a payment guarantee. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+  "why": "An adjuster evaluates claim information; a request for records is not a payment guarantee.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
  },
  {
   "topic": "Adjuster",
@@ -1508,7 +1570,8 @@ day1Bank.push(...[
    "Reviewing the extent of a loss",
    "Evaluating payment under policy terms"
   ],
-  "why": "Prescribing medication is a clinical activity, not an adjuster's claim evaluation function. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+  "why": "Prescribing medication is a clinical activity, not an adjuster's claim evaluation function.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
  },
  {
   "topic": "Adjuster",
@@ -1519,7 +1582,8 @@ day1Bank.push(...[
    "An adjuster schedules visits; a poster determines legal liability",
    "Both issue insurance policies"
   ],
-  "why": "Their functions differ: claim evaluation versus recording payment information in the billing system. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+  "why": "Their functions differ: claim evaluation versus recording payment information in the billing system.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1530,7 +1594,8 @@ day1Bank.push(...[
    "Date of Invoice",
    "Date of Investigation"
   ],
-  "why": "Your handwritten notes define DOI as Date of Injury. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "DOI stands for Date of Injury.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1541,7 +1606,8 @@ day1Bank.push(...[
    "Date of Listing",
    "Date of Ledger"
   ],
-  "why": "Your handwritten notes define DOL as Date of Loss. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "DOL stands for Date of Loss.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1552,7 +1618,8 @@ day1Bank.push(...[
    "The claim submission date",
    "The payment posting date"
   ],
-  "why": "In this example the injury occurred on June 4; the treatment date is separate. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "In this example the injury occurred on June 4; the treatment date is separate.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1563,7 +1630,8 @@ day1Bank.push(...[
    "The policy renewal date",
    "The check issue date"
   ],
-  "why": "The loss occurred on July 8, not on the date the insurer was notified. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "The loss occurred on July 8, not on the date the insurer was notified.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1574,7 +1642,8 @@ day1Bank.push(...[
    "The date of claim adjudication",
    "The date of premium payment"
   ],
-  "why": "The accident date records when the incident occurred, even if follow-up occurs later. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "The accident date records when the incident occurred, even if follow-up occurs later.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1585,7 +1654,8 @@ day1Bank.push(...[
    "DOI is the date the insurer sends payment",
    "Date of service is always the accident date"
   ],
-  "why": "Injury dates and service dates represent different events. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "Injury dates and service dates represent different events.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1596,7 +1666,8 @@ day1Bank.push(...[
    "Invent a date to complete the claim",
    "Use the date of birth instead"
   ],
-  "why": "A billing representative should not invent missing claim details. This is an applied data-accuracy scenario. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "A billing representative should not invent missing claim details. This is an applied data-accuracy scenario.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "DOI, DOL and injury/accident dates",
@@ -1607,7 +1678,8 @@ day1Bank.push(...[
    "It replaces the member's identity",
    "It eliminates the need for all other claim information"
   ],
-  "why": "Accurate dates help distinguish incidents and support claim verification; they do not establish coverage alone. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+  "why": "Accurate dates help distinguish incidents and support claim verification; they do not establish coverage alone.",
+  "studySource": "Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
  },
  {
   "topic": "Managed Care Organization (MCO)",
@@ -1618,7 +1690,8 @@ day1Bank.push(...[
    "Member Coverage Option",
    "Medicare Crossover Order"
   ],
-  "why": "MCO is Managed Care Organization. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+  "why": "MCO is Managed Care Organization.",
+  "studySource": "Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
  },
  {
   "topic": "Managed Care Organization (MCO)",
@@ -1629,7 +1702,8 @@ day1Bank.push(...[
    "Determining a driver's legal fault",
    "Printing patient payment receipts only"
   ],
-  "why": "Managed care organizations arrange covered services and manage healthcare delivery. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+  "why": "Managed care organizations arrange covered services and manage healthcare delivery.",
+  "studySource": "Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
  },
  {
   "topic": "Managed Care Organization (MCO)",
@@ -1640,7 +1714,8 @@ day1Bank.push(...[
    "An employee reporting a workplace injury",
    "A patient recording an accident date"
   ],
-  "why": "Provider networks are a common component of managed care arrangements. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+  "why": "Provider networks are a common component of managed care arrangements.",
+  "studySource": "Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
  },
  {
   "topic": "Managed Care Organization (MCO)",
@@ -1651,7 +1726,8 @@ day1Bank.push(...[
    "Only the provider's preferred payment method",
    "The auto accident date regardless of the service"
   ],
-  "why": "Coverage and utilization requirements depend on the plan. This is an applied insurance-verification example. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+  "why": "Coverage and utilization requirements depend on the plan. This is an applied insurance-verification example.",
+  "studySource": "Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
  },
  {
   "topic": "Managed Care Organization (MCO)",
@@ -1662,7 +1738,8 @@ day1Bank.push(...[
    "An MCO is a type of accident date",
    "An adjuster is always the member's PCP"
   ],
-  "why": "The terms refer to different organizational and claims functions. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+  "why": "The terms refer to different organizational and claims functions.",
+  "studySource": "Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
  },
  {
   "topic": "Subrogation",
@@ -1673,7 +1750,8 @@ day1Bank.push(...[
    "Collecting a regular insurance premium",
    "Changing an appointment date"
   ],
-  "why": "Subrogation is a mechanism by which an insurer may recover money from a legally responsible party after paying a loss. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+  "why": "Subrogation is a mechanism by which an insurer may recover money from a legally responsible party after paying a loss.",
+  "studySource": "Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
  },
  {
   "topic": "Subrogation",
@@ -1684,7 +1762,8 @@ day1Bank.push(...[
    "Charge entry",
    "Appointment scheduling"
   ],
-  "why": "The payer's attempt to recover its payment from the responsible party is subrogation. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+  "why": "The payer's attempt to recover its payment from the responsible party is subrogation.",
+  "studySource": "Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
  },
  {
   "topic": "Subrogation",
@@ -1695,7 +1774,8 @@ day1Bank.push(...[
    "A new medical diagnosis",
    "A provider's entire unrelated revenue"
   ],
-  "why": "Subrogation concerns recovery of covered amounts paid, subject to applicable rights and rules. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+  "why": "Subrogation concerns recovery of covered amounts paid, subject to applicable rights and rules.",
+  "studySource": "Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
  },
  {
   "topic": "Subrogation",
@@ -1706,7 +1786,8 @@ day1Bank.push(...[
    "The clinician solely because treatment was delivered",
    "The appointment scheduler"
   ],
-  "why": "Recovery is directed toward a responsible party when the insurer has applicable recovery rights. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+  "why": "Recovery is directed toward a responsible party when the insurer has applicable recovery rights.",
+  "studySource": "Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
  },
  {
   "topic": "Subrogation",
@@ -1717,7 +1798,8 @@ day1Bank.push(...[
    "A payer exercising an applicable right of recovery after payment",
    "An insurer pursuing a liable third party for covered payments"
   ],
-  "why": "Paying a premium maintains coverage; it is not recovery of a paid loss. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+  "why": "Paying a premium maintains coverage; it is not recovery of a paid loss.",
+  "studySource": "Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
  },
  {
   "topic": "Subrogation",
@@ -1728,7 +1810,8 @@ day1Bank.push(...[
    "Subrogation means no claim can ever be paid",
    "An initial payment automatically proves that a third party is liable"
   ],
-  "why": "An insurer may pay a covered loss before separately exercising recovery rights. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+  "why": "An insurer may pay a covered loss before separately exercising recovery rights.",
+  "studySource": "Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
  },
  {
   "topic": "MedPay",
@@ -1739,7 +1822,8 @@ day1Bank.push(...[
    "Medical Payroll",
    "Member Premium Pay"
   ],
-  "why": "MedPay is medical payments coverage, commonly discussed with auto insurance. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+  "why": "MedPay is medical payments coverage, commonly discussed with auto insurance.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
  },
  {
   "topic": "MedPay",
@@ -1750,7 +1834,8 @@ day1Bank.push(...[
    "A replacement car battery",
    "An unrelated monthly insurance premium"
   ],
-  "why": "Auto medical payments coverage can help with covered accident-related medical expenses. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+  "why": "Auto medical payments coverage can help with covered accident-related medical expenses.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
  },
  {
   "topic": "MedPay",
@@ -1761,7 +1846,8 @@ day1Bank.push(...[
    "Yes, it pays only when a doctor is at fault",
    "No, because it covers every medical expense without limits"
   ],
-  "why": "MedPay is generally no-fault medical coverage, subject to policy terms and limits. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+  "why": "MedPay is generally no-fault medical coverage, subject to policy terms and limits.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
  },
  {
   "topic": "MedPay",
@@ -1772,7 +1858,8 @@ day1Bank.push(...[
    "Comprehensive vehicle property coverage",
    "Roadside assistance"
   ],
-  "why": "MedPay can cover qualifying medical expenses for covered vehicle occupants. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+  "why": "MedPay can cover qualifying medical expenses for covered vehicle occupants.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
  },
  {
   "topic": "MedPay",
@@ -1783,7 +1870,8 @@ day1Bank.push(...[
    "$11,000",
    "$0 automatically"
   ],
-  "why": "A policy limit caps the amount payable under that coverage. This is an illustrative calculation. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+  "why": "A policy limit caps the amount payable under that coverage. This is an illustrative calculation.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
  },
  {
   "topic": "MedPay",
@@ -1794,7 +1882,8 @@ day1Bank.push(...[
    "Medigap in every case",
    "Both are always primary at the same time"
   ],
-  "why": "CMS treats MedPay as no-fault coverage that can be primary to Medicare for applicable accident-related services. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+  "why": "CMS treats MedPay as no-fault coverage that can be primary to Medicare for applicable accident-related services.",
+  "studySource": "Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
  },
  {
   "topic": "AA, MVA and auto liability",
@@ -1805,7 +1894,8 @@ day1Bank.push(...[
    "Account Adjustment",
    "Advance Authorization"
   ],
-  "why": "In this accident context AA means Automobile Accident, not the payment-posting abbreviation for Allowed Amount. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+  "why": "In this accident context AA means Automobile Accident, not the payment-posting abbreviation for Allowed Amount.",
+  "studySource": "Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
  },
  {
   "topic": "AA, MVA and auto liability",
@@ -1816,7 +1906,8 @@ day1Bank.push(...[
    "Member Validation Agreement",
    "Medicare Visit Approval"
   ],
-  "why": "Your notes define MVA as Motor Vehicle Accident. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+  "why": "MVA stands for Motor Vehicle Accident.",
+  "studySource": "Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
  },
  {
   "topic": "AA, MVA and auto liability",
@@ -1827,7 +1918,8 @@ day1Bank.push(...[
    "A provider's payroll insurance",
    "A vehicle maintenance contract"
   ],
-  "why": "Auto coverage may include accident-related medical benefits; coverage must be verified. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+  "why": "Auto coverage may include accident-related medical benefits; coverage must be verified.",
+  "studySource": "Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
  },
  {
   "topic": "AA, MVA and auto liability",
@@ -1838,7 +1930,8 @@ day1Bank.push(...[
    "A member pays a premium",
    "A provider posts an insurance remittance"
   ],
-  "why": "MVA refers to an accident involving a motor vehicle. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+  "why": "MVA refers to an accident involving a motor vehicle.",
+  "studySource": "Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
  },
  {
   "topic": "AA, MVA and auto liability",
@@ -1849,7 +1942,8 @@ day1Bank.push(...[
    "MedPay always requires another driver to be at fault",
    "Bodily injury liability is a government health insurance program"
   ],
-  "why": "Liability and no-fault medical payments are different forms of coverage. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+  "why": "Liability and no-fault medical payments are different forms of coverage.",
+  "studySource": "Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
  },
  {
   "topic": "Commercial insurance and payer categories",
@@ -1860,7 +1954,8 @@ day1Bank.push(...[
    "Patient, physician and coder",
    "Premium, deductible and copay"
   ],
-  "why": "These are the three categories shown in the payer classification activity. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+  "why": "These are the three categories shown in the payer classification activity.",
+  "studySource": "Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
  },
  {
   "topic": "Commercial insurance and payer categories",
@@ -1871,18 +1966,20 @@ day1Bank.push(...[
    "Aetna and Humana commercial plans",
    "CHAMPVA and SCHIP"
   ],
-  "why": "The exercise groups auto insurance and workers' compensation under liability insurance. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+  "why": "The exercise groups auto insurance and workers' compensation under liability insurance.",
+  "studySource": "Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
  },
  {
   "topic": "Commercial insurance and payer categories",
-  "q": "Which pair is listed as commercial payer examples in your training activity?",
+  "q": "Which pair consists of commercial health insurance companies?",
   "opts": [
    "Aetna and Humana",
    "Medicare and Medicaid",
    "TRICARE and CHAMPVA",
    "Workers' compensation and auto insurance"
   ],
-  "why": "The activity presents Aetna and Humana as commercial insurer examples; insurers may also administer government program products. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+  "why": "The activity presents Aetna and Humana as commercial insurer examples; insurers may also administer government program products.",
+  "studySource": "Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
  },
  {
   "topic": "Commercial insurance and payer categories",
@@ -1893,7 +1990,8 @@ day1Bank.push(...[
    "SCHIP",
    "Medicare"
   ],
-  "why": "The payer activity includes BCBS / AmeriHealth among commercial insurance examples. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+  "why": "The payer activity includes BCBS / AmeriHealth among commercial insurance examples.",
+  "studySource": "Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
  },
  {
   "topic": "Commercial insurance and payer categories",
@@ -1904,7 +2002,8 @@ day1Bank.push(...[
    "Auto MedPay",
    "Government military health benefit"
   ],
-  "why": "An employer group health plan provides health coverage through employment; this is a supplemental plan-type definition. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+  "why": "An employer group health plan provides health coverage through employment; this is a supplemental plan-type definition.",
+  "studySource": "Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
  },
  {
   "topic": "Commercial insurance and payer categories",
@@ -1915,21 +2014,23 @@ day1Bank.push(...[
    "Workers' compensation policy",
    "Auto bodily injury liability coverage"
   ],
-  "why": "An individual plan is coverage obtained directly rather than through an employer group; this is a supplemental plan-type definition. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+  "why": "An individual plan is coverage obtained directly rather than through an employer group; this is a supplemental plan-type definition.",
+  "studySource": "Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
  }
 ]);
 const day3Part1Start=day1Bank.length;
 day1Bank.push(...[
  {
   "topic": "Patient types and COB",
-  "q": "Which two patient types are listed in your Day 3 notes?",
+  "q": "What are the two patient types used in medical billing?",
   "opts": [
    "New and established patients",
    "Primary and secondary patients",
    "Inpatient and payer",
    "Beneficiary and insurer"
   ],
-  "why": "The notes list new and established patients. | Study basis: handwritten notes pp. 13."
+  "why": "Patient types are new and established.",
+  "studySource": "Study basis: handwritten notes pp. 13."
  },
  {
   "topic": "Patient types and COB",
@@ -1940,7 +2041,8 @@ day1Bank.push(...[
    "Contract of Benefits",
    "Claim Order Balance"
   ],
-  "why": "COB determines the coordination of benefits when more than one insurance plan is involved. | Study basis: handwritten notes pp. 13."
+  "why": "COB determines the coordination of benefits when more than one insurance plan is involved.",
+  "studySource": "Study basis: handwritten notes pp. 13."
  },
  {
   "topic": "Patient types and COB",
@@ -1951,7 +2053,8 @@ day1Bank.push(...[
    "Change the diagnosis",
    "Replace the date of service"
   ],
-  "why": "COB helps establish which plan processes the claim first and how benefits coordinate. | Study basis: handwritten notes pp. 13."
+  "why": "COB helps establish which plan processes the claim first and how benefits coordinate.",
+  "studySource": "Study basis: handwritten notes pp. 13."
  },
  {
   "topic": "Patient types and COB",
@@ -1962,7 +2065,8 @@ day1Bank.push(...[
    "Tertiary insurance",
    "Any plan chosen by the patient"
   ],
-  "why": "Primary insurance is first in the established payer order. | Study basis: handwritten notes pp. 13."
+  "why": "Primary insurance is first in the established payer order.",
+  "studySource": "Study basis: handwritten notes pp. 13."
  },
  {
   "topic": "Patient types and COB",
@@ -1973,7 +2077,8 @@ day1Bank.push(...[
    "Primary insurance again",
    "The patient's employer automatically"
   ],
-  "why": "Secondary insurance follows the primary payer, subject to coverage rules. | Study basis: handwritten notes pp. 13."
+  "why": "Secondary insurance follows the primary payer, subject to coverage rules.",
+  "studySource": "Study basis: handwritten notes pp. 13."
  },
  {
   "topic": "Patient types and COB",
@@ -1984,18 +2089,20 @@ day1Bank.push(...[
    "Secondary insurance",
    "A fourth insurance policy"
   ],
-  "why": "Tertiary insurance is the third payer in the coordination order. | Study basis: handwritten notes pp. 13."
+  "why": "Tertiary insurance is the third payer in the coordination order.",
+  "studySource": "Study basis: handwritten notes pp. 13."
  },
  {
   "topic": "Patient types and COB",
-  "q": "Which sequence correctly represents the three payer priorities in the notes?",
+  "q": "What is the correct order of the three payer priorities?",
   "opts": [
    "Primary, secondary, tertiary",
    "Tertiary, primary, secondary",
    "Secondary, tertiary, primary",
    "Primary, tertiary, secondary"
   ],
-  "why": "The notes list primary, secondary and tertiary in that order. | Study basis: handwritten notes pp. 13."
+  "why": "The order is primary, secondary and tertiary, subject to applicable coordination of benefits rules.",
+  "studySource": "Study basis: handwritten notes pp. 13."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2006,7 +2113,8 @@ day1Bank.push(...[
    "Estimate of Balance",
    "End of Benefits"
   ],
-  "why": "An EOB explains the payer's claim processing and benefit decision. | Study basis: handwritten notes pp. 13–14."
+  "why": "An EOB explains the payer's claim processing and benefit decision.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2017,7 +2125,8 @@ day1Bank.push(...[
    "Estimated Reimbursement Amount",
    "Eligibility Review Advice"
   ],
-  "why": "ERA is the electronic remittance sent to providers with claim processing information. | Study basis: handwritten notes pp. 13–14."
+  "why": "ERA is the electronic remittance sent to providers with claim processing information.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2028,7 +2137,8 @@ day1Bank.push(...[
    "CPT — payment group code",
    "POS — adjustment reason"
   ],
-  "why": "CARCs explain the reasons for differences between billed and processed amounts. | Study basis: handwritten notes pp. 13–14."
+  "why": "CARCs explain the reasons for differences between billed and processed amounts.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2039,7 +2149,8 @@ day1Bank.push(...[
    "ICD — diagnosis classification",
    "PTAN — provider identification"
   ],
-  "why": "RARCs can supplement the adjustment reason with additional information. | Study basis: handwritten notes pp. 13–14."
+  "why": "RARCs can supplement the adjustment reason with additional information.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2050,7 +2161,8 @@ day1Bank.push(...[
    "Filing time expired",
    "Benefit maximum reached"
   ],
-  "why": "CARC 16 relates to missing information or billing/submission errors; consult the accompanying remark code for details. | Study basis: handwritten notes pp. 13–14."
+  "why": "CARC 16 relates to missing information or billing/submission errors; consult the accompanying remark code for details.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2061,7 +2173,8 @@ day1Bank.push(...[
    "PR-2",
    "CO-29"
   ],
-  "why": "CARC 119 identifies the applicable benefit maximum being reached. | Study basis: handwritten notes pp. 13–14."
+  "why": "CARC 119 identifies the applicable benefit maximum being reached.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2072,7 +2185,8 @@ day1Bank.push(...[
    "Coordination order",
    "Cash outstanding"
   ],
-  "why": "CO assigns an adjustment to the provider under the applicable contractual or regulatory obligation. | Study basis: handwritten notes pp. 13–14."
+  "why": "CO assigns an adjustment to the provider under the applicable contractual or regulatory obligation.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "EOB, ERA and adjustment codes",
@@ -2083,7 +2197,8 @@ day1Bank.push(...[
    "PR-1 denial, PR-2 write-off, PR-3 premium",
    "PR-1 coinsurance, PR-2 copay, PR-3 deductible"
   ],
-  "why": "The standardized CARCs 1, 2 and 3 identify deductible, coinsurance and copayment respectively; PR indicates patient responsibility. | Study basis: handwritten notes pp. 13–14."
+  "why": "The standardized CARCs 1, 2 and 3 identify deductible, coinsurance and copayment respectively; PR indicates patient responsibility.",
+  "studySource": "Study basis: handwritten notes pp. 13–14."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2094,7 +2209,8 @@ day1Bank.push(...[
    "Benefits Authorization",
    "Bank Amount"
   ],
-  "why": "BA is the provider's charge for the service. | Study basis: handwritten notes pp. 14–16."
+  "why": "BA is the provider's charge for the service.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2105,7 +2221,8 @@ day1Bank.push(...[
    "The amount always deposited by the insurer",
    "The amount charged for every unrelated visit"
   ],
-  "why": "The allowed amount is the amount recognized for the service; it is not necessarily the actual payer payment. | Study basis: handwritten notes pp. 14–16."
+  "why": "The allowed amount is the amount recognized for the service; it is not necessarily the actual payer payment.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2116,7 +2233,8 @@ day1Bank.push(...[
    "The full patient deductible",
    "The amount of a provider's fee reduction"
   ],
-  "why": "PA is the actual payer payment in the notes. | Study basis: handwritten notes pp. 14–16."
+  "why": "PA is the actual amount paid by the payer.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2127,7 +2245,8 @@ day1Bank.push(...[
    "A second payment from the insurer",
    "A new charge for the same service"
   ],
-  "why": "For the simple contracted claim examples, CA is the difference between billed and allowed amounts. | Study basis: handwritten notes pp. 14–16."
+  "why": "For the simple contracted claim examples, CA is the difference between billed and allowed amounts.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2138,7 +2257,8 @@ day1Bank.push(...[
    "Contractual adjustment",
    "Premium refund"
   ],
-  "why": "Copay is a fixed cost-sharing amount. | Study basis: handwritten notes pp. 14–16."
+  "why": "Copay is a fixed cost-sharing amount.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2149,7 +2269,8 @@ day1Bank.push(...[
    "Contractual write-off",
    "Electronic remittance"
   ],
-  "why": "Coinsurance is percentage-based cost sharing. | Study basis: handwritten notes pp. 14–16."
+  "why": "Coinsurance is percentage-based cost sharing.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2160,18 +2281,20 @@ day1Bank.push(...[
    "A discount owed by the provider on every claim",
    "The insurer's final payment"
   ],
-  "why": "A deductible must be met for services subject to it, according to the plan. | Study basis: handwritten notes pp. 14–16."
+  "why": "A deductible must be met for services subject to it, according to the plan.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
-  "q": "Which four deductible categories are written in the notes?",
+  "q": "Which option lists four common deductible categories?",
   "opts": [
    "In-network, out-of-network, individual and family",
    "Primary, secondary, tertiary and federal",
    "Copay, coinsurance, premium and billed amount",
    "New, established, inpatient and outpatient"
   ],
-  "why": "Page 16 lists these four deductible categories. | Study basis: handwritten notes pp. 14–16."
+  "why": "Deductibles may be categorized as in-network, out-of-network, individual or family.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2182,7 +2305,8 @@ day1Bank.push(...[
    "Insurer's administrative costs",
    "The full billed charge on every claim"
   ],
-  "why": "The notes identify deductible, copay and coinsurance as out-of-pocket costs. | Study basis: handwritten notes pp. 14–16."
+  "why": "Deductibles, copays and coinsurance are common out-of-pocket costs.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "Payment amounts and cost sharing",
@@ -2193,7 +2317,8 @@ day1Bank.push(...[
    "The date a claim is submitted",
    "The amount always owed by the patient"
   ],
-  "why": "A contracted rate reflects an applicable agreement; in-network providers typically have such arrangements. | Study basis: handwritten notes pp. 14–16."
+  "why": "A contracted rate reflects an applicable agreement; in-network providers typically have such arrangements.",
+  "studySource": "Study basis: handwritten notes pp. 14–16."
  },
  {
   "topic": "EFT, zero pay, denial, appeal and write-off",
@@ -2204,18 +2329,20 @@ day1Bank.push(...[
    "EOB — Explanation of Benefits",
    "COB — Coordination of Benefits"
   ],
-  "why": "EFT transfers money electronically; ERA communicates payment and adjustment information. | Study basis: handwritten notes pp. 16."
+  "why": "EFT transfers money electronically; ERA communicates payment and adjustment information.",
+  "studySource": "Study basis: handwritten notes pp. 16."
  },
  {
   "topic": "EFT, zero pay, denial, appeal and write-off",
-  "q": "What does zero pay mean in the handwritten payment posting examples?",
+  "q": "What does zero pay mean in payment posting?",
   "opts": [
    "The payer paid zero dollars",
    "The billed amount must be zero",
    "The patient has no responsibility in every case",
    "The claim must be deleted"
   ],
-  "why": "Zero pay means there is no payer payment; the reason needs to be reviewed. | Study basis: handwritten notes pp. 16."
+  "why": "Zero pay means there is no payer payment; the reason needs to be reviewed.",
+  "studySource": "Study basis: handwritten notes pp. 16."
  },
  {
   "topic": "EFT, zero pay, denial, appeal and write-off",
@@ -2226,7 +2353,8 @@ day1Bank.push(...[
    "A denial always means a full payer payment",
    "A deductible always means the claim was rejected"
   ],
-  "why": "A covered claim can have zero insurer payment because its allowed amount is allocated to deductible. | Study basis: handwritten notes pp. 16."
+  "why": "A covered claim can have zero insurer payment because its allowed amount is allocated to deductible.",
+  "studySource": "Study basis: handwritten notes pp. 16."
  },
  {
   "topic": "EFT, zero pay, denial, appeal and write-off",
@@ -2237,7 +2365,8 @@ day1Bank.push(...[
    "Increasing the original charge without review",
    "Transferring funds to the provider"
   ],
-  "why": "An appeal asks the payer to reconsider a claim determination. | Study basis: handwritten notes pp. 16."
+  "why": "An appeal asks the payer to reconsider a claim determination.",
+  "studySource": "Study basis: handwritten notes pp. 16."
  },
  {
   "topic": "EFT, zero pay, denial, appeal and write-off",
@@ -2248,7 +2377,8 @@ day1Bank.push(...[
    "The number of other patients treated",
    "The provider's next appointment time"
   ],
-  "why": "Your notes say appeals have a time period; the actual requirements vary by payer. | Study basis: handwritten notes pp. 16."
+  "why": "Appeals have deadlines and requirements that vary by payer.",
+  "studySource": "Study basis: handwritten notes pp. 16."
  },
  {
   "topic": "EFT, zero pay, denial, appeal and write-off",
@@ -2259,7 +2389,8 @@ day1Bank.push(...[
    "The amount of cash received",
    "A patient appointment confirmation"
   ],
-  "why": "A write-off removes a balance under the applicable adjustment rules; it is not an automatic action for every unpaid claim. | Study basis: handwritten notes pp. 16."
+  "why": "A write-off removes a balance under the applicable adjustment rules; it is not an automatic action for every unpaid claim.",
+  "studySource": "Study basis: handwritten notes pp. 16."
  },
  {
   "topic": "EFT, zero pay, denial, appeal and write-off",
@@ -2270,7 +2401,8 @@ day1Bank.push(...[
    "A full insurance payment",
    "A patient premium"
   ],
-  "why": "CARC 29 identifies expired filing time; a zero payment with this reason differs from zero pay due to a deductible. | Study basis: handwritten notes pp. 16."
+  "why": "CARC 29 identifies expired filing time; a zero payment with this reason differs from zero pay due to a deductible.",
+  "studySource": "Study basis: handwritten notes pp. 16."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2281,7 +2413,8 @@ day1Bank.push(...[
    "PA + PR",
    "BA + AA"
   ],
-  "why": "CA = billed amount minus allowed amount. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "CA = billed amount minus allowed amount.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2292,7 +2425,8 @@ day1Bank.push(...[
    "PA − PR",
    "CA − BA"
   ],
-  "why": "AA = BA − CA. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "AA = BA − CA.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2303,7 +2437,8 @@ day1Bank.push(...[
    "PA − PR",
    "CA − AA"
   ],
-  "why": "BA = AA + CA. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "BA = AA + CA.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2314,7 +2449,8 @@ day1Bank.push(...[
    "BA + CA",
    "CA − PR"
   ],
-  "why": "AA = PA + PR under the stated simplified assumptions. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "AA = PA + PR under the stated simplified assumptions.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2325,7 +2461,8 @@ day1Bank.push(...[
    "AA + PR + PA",
    "BA + AA + CA"
   ],
-  "why": "BA = PA + PR + CA. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "BA = PA + PR + CA.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2336,7 +2473,8 @@ day1Bank.push(...[
    "CA + PA",
    "AA + PA"
   ],
-  "why": "PR = AA − PA in a simple covered claim; do not use blindly for denied claims. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "PR = AA − PA in a simple covered claim; do not use blindly for denied claims.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2347,7 +2485,8 @@ day1Bank.push(...[
    "BA − PR",
    "CA − PR"
   ],
-  "why": "PA = AA − PR in the simple worksheet. The last handwritten line is unclear; this follows algebraically from AA = PA + PR. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "PA = AA − PR for a simple covered claim with no other adjustments, because AA = PA + PR.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2358,7 +2497,8 @@ day1Bank.push(...[
    "$1,050",
    "$250"
   ],
-  "why": "CA = 600 − 450 = 150. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "CA = 600 − 450 = 150.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2369,7 +2509,8 @@ day1Bank.push(...[
    "$460",
    "$260"
   ],
-  "why": "AA = 800 − 260 = 540. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "AA = 800 − 260 = 540.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2380,7 +2521,8 @@ day1Bank.push(...[
    "$370",
    "$130"
   ],
-  "why": "BA = 370 + 130 = 500. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "BA = 370 + 130 = 500.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2391,7 +2533,8 @@ day1Bank.push(...[
    "$45",
    "$450"
   ],
-  "why": "PR = 450 × 20% = 90. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "PR = 450 × 20% = 90.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2402,7 +2545,8 @@ day1Bank.push(...[
    "$90",
    "$450"
   ],
-  "why": "PA = 450 − 90 = 360. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "PA = 450 − 90 = 360.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2413,7 +2557,8 @@ day1Bank.push(...[
    "$200",
    "$0"
   ],
-  "why": "The remittance assigns the $300 allowed amount to the patient deductible; CA is $200. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "The remittance assigns the $300 allowed amount to the patient deductible; CA is $200.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2424,7 +2569,8 @@ day1Bank.push(...[
    "$250",
    "$560"
   ],
-  "why": "PR = 700 − 560 = 140. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "PR = 700 − 560 = 140.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2435,7 +2581,8 @@ day1Bank.push(...[
    "$430",
    "$200"
   ],
-  "why": "BA = 280 + 70 + 150 = 500. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "BA = 280 + 70 + 150 = 500.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2446,7 +2593,8 @@ day1Bank.push(...[
    "$180",
    "$60"
   ],
-  "why": "PR = 40 + 20 = 60; PA = 200 − 60 = 140. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "PR = 40 + 20 = 60; PA = 200 − 60 = 140.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2457,7 +2605,8 @@ day1Bank.push(...[
    "CA $120 and PR $400",
    "CA $600 and PR $520"
   ],
-  "why": "CA = 1,000 − 600 = 400; PR = 600 − 480 = 120. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "CA = 1,000 − 600 = 400; PR = 600 − 480 = 120.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  },
  {
   "topic": "EOB formulas and calculations",
@@ -2468,7 +2617,8 @@ day1Bank.push(...[
    "Yes, automatically assign a $700 copay",
    "No, because the insurer must always pay $700"
   ],
-  "why": "The simplified EOB equations do not assign financial responsibility on a denial. Use the remittance and applicable rules. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+  "why": "The simplified EOB equations do not assign financial responsibility on a denial. Use the remittance and applicable rules.",
+  "studySource": "Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  }
 ]);
 const day3Part2ExtraStart=day1Bank.length;
@@ -2482,7 +2632,8 @@ day1Bank.push(...[
    "Four",
    "Five"
   ],
-  "why": "The handwritten notes define POS as a two-digit code. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "A POS code contains two digits.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2493,7 +2644,8 @@ day1Bank.push(...[
    "The amount paid by insurance",
    "The type of health insurance policy"
   ],
-  "why": "POS identifies the service setting rather than the diagnosis or payment. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS identifies the service setting rather than the diagnosis or payment.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2504,7 +2656,8 @@ day1Bank.push(...[
    "Inpatient hospital",
    "Emergency room"
   ],
-  "why": "POS 11 is Office. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS 11 is Office.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2515,7 +2668,8 @@ day1Bank.push(...[
    "Ambulatory surgical center",
    "On-campus outpatient hospital"
   ],
-  "why": "POS 12 identifies a patient's home. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS 12 identifies a patient's home.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2526,7 +2680,8 @@ day1Bank.push(...[
    "Emergency room",
    "Home"
   ],
-  "why": "POS 21 is the inpatient hospital setting. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS 21 is the inpatient hospital setting.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2537,7 +2692,8 @@ day1Bank.push(...[
    "Independent ambulatory surgical center",
    "Physician's office"
   ],
-  "why": "POS 22 identifies an outpatient department on a hospital's main campus. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS 22 identifies an outpatient department on a hospital's main campus.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2548,7 +2704,8 @@ day1Bank.push(...[
    "Freestanding ambulatory surgical center",
    "Patient's home"
   ],
-  "why": "POS 23 is the hospital emergency room. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS 23 is the hospital emergency room.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2559,7 +2716,8 @@ day1Bank.push(...[
    "Inpatient hospital",
    "Physician's office"
   ],
-  "why": "POS 24 identifies a freestanding ambulatory surgical center. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS 24 identifies a freestanding ambulatory surgical center.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2570,7 +2728,8 @@ day1Bank.push(...[
    "22",
    "23"
   ],
-  "why": "The documented setting is a physician's office, represented by POS 11. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "The documented setting is a physician's office, represented by POS 11.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2581,7 +2740,8 @@ day1Bank.push(...[
    "21",
    "24"
   ],
-  "why": "A service in the patient's private residence matches POS 12. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "A service in the patient's private residence matches POS 12.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2592,7 +2752,8 @@ day1Bank.push(...[
    "23",
    "11"
   ],
-  "why": "The setting and inpatient status identify POS 21. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "The setting and inpatient status identify POS 21.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2603,7 +2764,8 @@ day1Bank.push(...[
    "24",
    "12"
   ],
-  "why": "An on-campus outpatient hospital department is POS 22. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "An on-campus outpatient hospital department is POS 22.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2614,7 +2776,8 @@ day1Bank.push(...[
    "22",
    "24"
   ],
-  "why": "A hospital emergency department is identified by POS 23. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "A hospital emergency department is identified by POS 23.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2625,7 +2788,8 @@ day1Bank.push(...[
    "21",
    "11"
   ],
-  "why": "A freestanding ASC is POS 24. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "A freestanding ASC is POS 24.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2636,7 +2800,8 @@ day1Bank.push(...[
    "Inpatient 23; on-campus outpatient 24",
    "Inpatient 11; on-campus outpatient 12"
   ],
-  "why": "The notes distinguish these two hospital settings using POS 21 and 22. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "POS 21 identifies inpatient hospital; POS 22 identifies on-campus outpatient hospital.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2647,18 +2812,20 @@ day1Bank.push(...[
    "Hospital outpatient 21; ASC 23",
    "Hospital outpatient 12; ASC 11"
   ],
-  "why": "The site matters even when both encounters are outpatient procedures. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "The site matters even when both encounters are outpatient procedures.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
-  "q": "Which pair correctly identifies the two nonhospital settings in the handwritten POS list?",
+  "q": "Which pair correctly matches the POS codes for office and home?",
   "opts": [
    "Office 11 and home 12",
    "Office 12 and home 11",
    "Office 21 and home 22",
    "Office 23 and home 24"
   ],
-  "why": "Office and home are coded 11 and 12 respectively. | Study basis: handwritten BRCM (1), p. 18."
+  "why": "Office and home are coded 11 and 12 respectively.",
+  "studySource": "Study basis: handwritten BRCM (1), p. 18."
  },
  {
   "topic": "Place of Service (POS)",
@@ -2695,14 +2862,15 @@ day1Bank.push(...[
  },
  {
   "topic": "Modifiers (MOD)",
-  "q": "Which modifier category in your notes is associated with how a service is reimbursed?",
+  "q": "Which modifier category is associated with how a service is reimbursed?",
   "opts": [
    "Payment modifier",
    "Place of service code",
    "Diagnosis pointer",
    "Patient identifier"
   ],
-  "why": "Payment modifiers may affect reimbursement under applicable payer rules. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "Payment modifiers may affect reimbursement under applicable payer rules.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2713,7 +2881,8 @@ day1Bank.push(...[
    "Diagnosis code",
    "Payer identifier"
   ],
-  "why": "Informational modifiers convey additional details about a service. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "Informational modifiers convey additional details about a service.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2724,7 +2893,8 @@ day1Bank.push(...[
    "A new insurance premium",
    "The billed amount alone"
   ],
-  "why": "A modifier adds qualifying information to the procedure code without replacing the base code. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "A modifier adds qualifying information to the procedure code without replacing the base code.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2735,7 +2905,8 @@ day1Bank.push(...[
    "Both identify the patient's insurance member ID",
    "Both replace the base procedure code"
   ],
-  "why": "POS and modifiers convey different information on the claim. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "POS and modifiers convey different information on the claim.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2746,7 +2917,8 @@ day1Bank.push(...[
    "Both in 24F",
    "Both in item 21"
   ],
-  "why": "CMS-1500 uses item 24B for POS and item 24D for procedure codes and modifiers. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "CMS-1500 uses item 24B for POS and item 24D for procedure codes and modifiers.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2757,7 +2929,8 @@ day1Bank.push(...[
    "Yes, modifiers cancel all coverage exclusions",
    "No, because modifiers can never affect payments"
   ],
-  "why": "An appropriate modifier communicates information; adjudication still depends on the claim and payer rules. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "An appropriate modifier communicates information; adjudication still depends on the claim and payer rules.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2768,7 +2941,8 @@ day1Bank.push(...[
    "A randomly selected modifier",
    "The patient's name alone"
   ],
-  "why": "Supplemental practice: modifier selection must be supported by the service documentation and applicable rules. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "Supplemental practice: modifier selection must be supported by the service documentation and applicable rules.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2779,7 +2953,8 @@ day1Bank.push(...[
    "The meaning of every diagnosis code",
    "The patient's insurance member ID automatically"
   ],
-  "why": "Payment modifiers can affect the applicable reimbursement without replacing the underlying procedure code. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "Payment modifiers can affect the applicable reimbursement without replacing the underlying procedure code.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2790,7 +2965,8 @@ day1Bank.push(...[
    "Change the patient's diagnosis without documentation",
    "Remove all modifiers regardless of their purpose"
   ],
-  "why": "Supplemental practice: verify the actual error before making a supported correction. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "Supplemental practice: verify the actual error before making a supported correction.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2900,7 +3076,8 @@ day1Bank.push(...[
    "It is replaced by the patient's diagnosis",
    "It becomes the insurance claim number"
   ],
-  "why": "This applies the handwritten principle that a modifier adds information without changing the base code. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "A modifier adds information without changing the base procedure code.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  },
  {
   "topic": "Modifiers (MOD)",
@@ -2911,7 +3088,8 @@ day1Bank.push(...[
    "Payment modifiers must replace the base CPT code",
    "Modifiers exist only for inpatient claims"
   ],
-  "why": "The two categories in the handwritten notes describe functions; actual coding and reimbursement rules depend on context. | Study basis: handwritten MOD notes; applied examples where relevant."
+  "why": "Payment and informational modifiers serve different functions; actual coding and reimbursement rules depend on context.",
+  "studySource": "Study basis: handwritten MOD notes; applied examples where relevant."
  }
 ]);
 // Starred revision assessment: selected questions across all five modules, plus CMS-1500 note details.
@@ -2925,7 +3103,7 @@ day1Bank.push(...[
    "12",
    "6"
   ],
-  "why": "Your starred handwritten note on page 5 lists 33 numbered blocks, some with subfields."
+  "why": "The CMS-1500 has 33 numbered blocks, some with subfields."
  },
  {
   "topic": "CMS-1500",
@@ -2936,7 +3114,7 @@ day1Bank.push(...[
    "33",
    "24"
   ],
-  "why": "Your starred note on page 5 lists six CPT/service lines on the paper CMS-1500 form."
+  "why": "The paper CMS-1500 has six procedure/service lines."
  },
  {
   "topic": "CMS-1500",
@@ -2947,7 +3125,7 @@ day1Bank.push(...[
    "33",
    "24"
   ],
-  "why": "Your starred note on page 5 lists twelve DX codes; the form accommodates up to twelve diagnosis entries."
+  "why": "Item 21 of the CMS-1500 accommodates up to twelve diagnosis entries."
  }
 ]);
 const dayModules=[
