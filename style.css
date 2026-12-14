@@ -176,3 +176,6 @@ form{margin-top:22px}.eyebrow{font-size:10px}
  #standing th{font-size:10px;letter-spacing:-.2px}
  #standing th:nth-child(3){width:23%}
 }
+
+#standing .prior-score{display:block;font-size:12px;font-weight:500;letter-spacing:normal;color:inherit;margin-top:3px}
+#standing .score-note{font-size:14px;line-height:1.5;color:#435276;margin:16px 0 0}

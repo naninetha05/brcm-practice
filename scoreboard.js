@@ -128,6 +128,18 @@ function drawStandings(rows){
   for(const val of [medals[i]||i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%']){
    tr.insertCell().textContent=val
   }
+  if(row.source==='earlier'){
+   const tag=document.createElement('small')
+   tag.className='prior-score'
+   tag.textContent='Earlier quiz'
+   tr.cells[1].appendChild(tag)
+  }
+ }
+ if(rows.some(r=>r.source==='earlier')){
+  const note=document.createElement('p')
+  note.className='score-note'
+  note.textContent='Earlier quiz scores stay visible until the player syncs a six-folder result. To bring in a saved score, sign in on the browser where you earned it.'
+  target.appendChild(note)
  }
 }
 async function showBoard(){
