@@ -7,7 +7,7 @@ function welcome(){
  scrollTo(0,0)
 }
 
-let session,version,profile,timer,dirty=false,writing=null
+let reviews={},session,version,profile,timer,dirty=false,writing=null
 async function api(path,data){
  const res=await fetch(endpoint.replace('/scores','/'+path),{method:'POST',body:JSON.stringify(data),credentials:'omit',signal:AbortSignal.timeout(20000),keepalive:true})
  const result=await res.json()
@@ -22,6 +22,7 @@ async function enter(mode,name,password){
  try{result=await api(mode,data)}catch(e){return e.message.replace(/Username/g,'Name').replace(/username/g,'name')}
  if(!result.session)return 'Login unavailable. Try again.'
  session=result.session;version=result.version;user=result.name
+ reviews=result.reviews||{}
  state=result.snapshot.state;profile={answers:result.snapshot.answers}
  home();loadSavedScores();return ''
 }
@@ -59,7 +60,7 @@ window.addEventListener('online',()=>{syncScores();if(board.open)showBoard()})
 window.addEventListener('pagehide',()=>syncScores())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncScores()})
 function home(){
- const passed=dayModules.filter((m,i)=>m.ids.length&&(day1Load(i)?.best||0)>=Math.ceil(m.ids.length*.9)).length
+ const passed=dayModules.filter((m,i)=>m.ids.length&&Math.max(day1Load(i)?.best||0,reviews[m.key]?.correct||0)>=Math.ceil(m.ids.length*.9)).length
  app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose a day and part. Score at least 90% to pass.</p></div><div class="medal">${passed}/${dayModules.length}<small>passed</small></div></div>
  <div class="deck">`+dayModules.map((m,i)=>`<button class="folder c${i%5}" onclick="day1Open(${i})" aria-label="${m.label}: ${m.title}"><span class="tab" aria-hidden="true"></span><strong style="font-size:clamp(20px,2.8vw,32px);text-align:center">${m.label}</strong><small style="text-align:center;margin-top:8px">${m.title}</small><small style="margin-top:6px">${m.ids.length?m.ids.length+' MCQs':'Coming soon'}</small></button>`).join('')+`</div><p class="instructions">Your latest submitted score for each folder counts toward the public scoreboard. Unfinished assessments stay on this browser.</p>`
  $('who').textContent=user
@@ -2957,7 +2958,7 @@ const dayModules=[
  {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:'5-v2',ids:[...day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i),...Array.from({length:40},(_,i)=>day3Part2ExtraStart+i)]},
  {label:'Strat IMP',title:'Star-marked topics: Day 1 to Day 3 Part II',key:'star-imp-v2',ids:[43,250,251,252,60,61,62,63,68,71,72,79,80,81,82,90,92,98,100,108,154,111,118,124,125,128,132,137,143,166,169,170,171,172,179,181,185,187,188,190,202,208,210,224,225,226,54,56,57,58]}
 ];
-let day1State,day1OnlyWrong=false,dayPart=0;
+let reviewingDraft=false,day1State,day1OnlyWrong=false,dayPart=0;
 function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+dayModules[i].key}
 function day1Valid(x,ids){return !!(x&&Array.isArray(x.ids)&&x.ids.length===ids.length&&new Set(x.ids).size===ids.length&&x.ids.every(id=>ids.includes(id))&&Array.isArray(x.order)&&x.order.length===ids.length&&x.order.every(a=>Array.isArray(a)&&a.length===4&&new Set(a).size===4&&a.every(j=>Number.isInteger(j)&&j>=0&&j<4))&&x.answers&&typeof x.answers==='object'&&Number.isFinite(x.best)&&x.best>=0&&x.best<=ids.length)}
 function day1Load(i=dayPart){
@@ -2984,7 +2985,7 @@ function day1Load(i=dayPart){
  const upgrade=old=>{
   if(!old)return null
   const j=old.ids.indexOf(9)
-  if(j<0)return old
+  if(j<0||old.submitted)return old
   const migrated={...old,ids:old.ids.map(id=>id===9?250:id),order:old.order.map(a=>a.slice()),answers:{...old.answers},submitted:false}
   delete migrated.answers[j]
   migrated.order[j]=shuffle([0,1,2,3])
@@ -3013,12 +3014,32 @@ function day1Load(i=dayPart){
 }
 function day1Save(){try{localStorage.setItem(day1Key(),JSON.stringify(day1State));return true}catch{return false}}
 function day1New(best=0){const ids=shuffle(dayModules[dayPart].ids.slice());return {ids,order:ids.map(()=>shuffle([0,1,2,3])),answers:{},submitted:false,best}}
-function day1Open(i=0){
+function previousReview(i){
+ const m=dayModules[i],r=reviews[m.key]
+ if(!r)return null
+ const sheet=r.sheet
+ if(sheet&&day1Valid({...sheet,best:r.correct},m.ids)&&fullAnswers({...sheet,submitted:true})){
+  return {...sheet,answers:{...sheet.answers},best:r.correct,submitted:true,privateReview:true}
+ }
+ // A perfect total proves every answer was correct. Do not invent an
+ // individual selection for any non-perfect result or save this as an attempt.
+ if(r.correct!==m.ids.length)return null
+ return {ids:m.ids.slice(),order:m.ids.map(()=>shuffle([0,1,2,3])),
+  answers:Object.fromEntries(m.ids.map((_,j)=>[j,0])),submitted:true,
+  best:r.correct,answerKey:true,privateReview:true}
+}
+function day1Open(i=0,review=false){
  if(!dayModules[i])return
  dayPart=i
  const m=dayModules[i]
  if(!m.ids.length){app.innerHTML=`<button class="plain back" onclick="home()">← All days</button><div class="title"><h2>${m.label}</h2><p>${m.title}</p></div><section class="summary"><div><h3>Coming soon</h3><p>The question bank for this part has not been added yet.</p></div><button class="secondary" onclick="home()">Back to all days</button></section>`;scrollTo(0,0);return}
- day1State=day1Load()||day1New();day1OnlyWrong=false;day1Save();day1Render()
+ const local=day1Load(),saved=previousReview(i)
+ const blank=!local||(!local.submitted&&!local.retry&&!Object.keys(local.answers).length)
+ const changedQuestion=i===0&&local&&!local.submitted&&!local.retry&&local.best===50&&Object.keys(local.answers).length===49&&local.answers[local.ids.indexOf(250)]===undefined
+ reviewingDraft=!!(review&&local&&!local.submitted&&!changedQuestion)
+ day1State=saved&&(review||blank||changedQuestion)?saved:local||day1New()
+ day1OnlyWrong=false
+ day1Render()
 }
 function day1Score(){return day1State.ids.filter((_,i)=>day1State.answers[i]===0).length}
 function day1Answered(){return day1State.ids.filter((_,i)=>Number.isInteger(day1State.answers[i])).length}
@@ -3033,6 +3054,16 @@ function day1Jump(i){$(i<0?'daypanel':'dayq'+i)?.scrollIntoView({block:'start'})
 function day1Render(){
  const d=day1State.submitted,n=day1Score(),total=day1State.ids.length,pass=day1Pass(),m=dayModules[dayPart]
  app.innerHTML=`<button class="plain back" onclick="home()">← All days</button><div class="title between"><div><h2>${m.label}</h2><p>${m.title} · ${total} MCQs</p></div>${d?'':'<button class="secondary" onclick="day1Retry()">Start over ↻</button>'}</div>${d?`<section class="summary ${n>=pass?'good':'bad'}"><div><h2>${n>=pass?'Passed':'Failed'} · ${day1Percent(n,total)}%</h2>${n} correct · ${total-n} wrong · Best ${day1Percent(day1State.best,total)}%</div><div class="row">${n<total?`<button class="secondary" onclick="day1OnlyWrong=!day1OnlyWrong;day1Render()">${day1OnlyWrong?'Show all':'Review mistakes'}</button>`:''}<button class="secondary" onclick="day1Retry()">Try again</button></div></section>`:''}<div class="mobile between" id="daymobile"></div><div class="layout"><div>${day1State.ids.map(day1Question).join('')}<button class="main wide" onclick="${d?'scrollTo(0,0)':'day1Finish()'}">${d?'Back to results':'Submit answers →'}</button></div><aside id="daypanel"></aside></div>`
+ if(day1State.answerKey){
+  document.querySelector('.summary').insertAdjacentHTML('afterend','<p class="instructions">Answer key from your saved perfect score. The original question order was unavailable.</p>')
+ }
+ if(!d&&reviews[m.key]){
+  const r=reviews[m.key],link=previousReview(dayPart)?'<button class="secondary" onclick="day1Open(dayPart,true)">Review submission</button>':''
+  document.querySelector('.title').insertAdjacentHTML('afterend','<p class="instructions">Last submission: '+r.correct+'/50 '+link+'</p>')
+ }
+ if(reviewingDraft){
+  document.querySelector('.summary .row').innerHTML='<button class="secondary" onclick="day1Open(dayPart)">Resume draft</button>'
+ }
  day1Update();scrollTo(0,0)
 }
 function day1Update(){
@@ -3048,9 +3079,10 @@ function day1Finish(){
  day1State.submitted=true
  day1State.best=Math.max(day1State.best,day1Score())
  day1State.submission={id:crypto.randomUUID(),time:Date.now()}
+ reviews[dayModules[dayPart].key]={correct:day1Score(),sheet:{ids:day1State.ids,order:day1State.order,answers:day1State.answers}}
  const saved=day1Save()
  recordSubmission()
  day1Render()
  if(!saved)app.insertAdjacentHTML('afterbegin','<p class="instructions" role="status">This browser could not save your review. Check the score sync status above.</p>')
 }
-function day1Retry(){if(!day1State.submitted&&day1Answered()>0&&!confirm('Clear your current answers for this part and shuffle the questions?'))return;day1State=day1New(day1State.best);day1OnlyWrong=false;day1Save();day1Render()}
+function day1Retry(){if(!day1State.submitted&&day1Answered()>0&&!confirm('Clear your current answers for this part and shuffle the questions?'))return;day1State=day1New(day1State.best);day1State.retry=true;day1OnlyWrong=false;day1Save();day1Render()}

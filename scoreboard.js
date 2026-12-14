@@ -47,7 +47,7 @@ function loadSavedScores(){
   const answers=fullAnswers(saved)
   if(!answers)return
   if(saved.submission){
-   const e={kind:'submit',module:key,answers,...saved.submission}
+   const e={kind:'submit',module:key,answers,ids:saved.ids,order:saved.order,...saved.submission}
    if(validSubmission(e))pendingScores.set(e.id,e)
   }else if(!imports.has(key)&&i===0&&saved.ids.includes(250)){
    // The revised Day 1 question was introduced after the six-folder release.
@@ -72,7 +72,7 @@ function loadSavedScores(){
 
 function recordSubmission(){
  const e={kind:'submit',module:String(dayModules[dayPart].key),
-  answers:fullAnswers(day1State),...day1State.submission}
+  answers:fullAnswers(day1State),ids:day1State.ids,order:day1State.order,...day1State.submission}
  if(!validSubmission(e)){statusText('Incomplete assessment. Score not sent.');return}
  pendingScores.set(e.id,e)
  try{localStorage.setItem(pendingPrefix()+e.id,JSON.stringify(e))}
