@@ -59,10 +59,7 @@ window.addEventListener('online',syncScores)
 window.addEventListener('pagehide',syncScores)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncScores()})
 function home(){
- const passed=levels.filter((_,i)=>state[i]?.best>=45).length
- app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose any level. You need 45 of 50 to pass.</p></div><div class="medal">${passed}/5<small>passed</small></div></div>
- <div class="deck">`+levels.map((number,i)=>`<button class="folder c${i}" onclick="openLevel(${i})" aria-label="Level ${number}"><span class="tab" aria-hidden="true"></span><strong>${number}</strong></button>`).join('')+`</div>
-<p class="instructions">Your nickname and score appear on the public leaderboard after you submit a level. Each level has 50 questions. A new attempt shuffles the same questions. Unfinished attempts resume where you left off.</p>`
+ app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Day-wise practice modules are not available yet.</p></div></div>`
  $('who').textContent=user
  scrollTo(0,0)
 }
