@@ -174,6 +174,16 @@ function rankNewBoard(rows){
   return {name:r.name,correct,attempted,completed:scores.length}
  }).filter(r=>r.completed>0).sort((a,b)=>b.correct-a.correct||b.correct/b.attempted-a.correct/a.attempted||a.name.localeCompare(b.name))
 }
+// Display-only aliases; never used for authentication or saved score keys.
+function leaderboardDisplayName(name){
+ const original=String(name??'')
+ const match=original.trim().toLowerCase().match(/^([^@]+)@gmail\.com$/)
+ if(!match)return original
+ const local=match[1].split('+')[0].replace(/[._-]/g,'')
+ if(local==='sravanimadrapu')return 'Sravani'
+ if(/^al[ae]nthakumari\d*$/.test(local))return 'Alantha'
+ return original
+}
 function showBoard(){
  if(!board.open)board.showModal()
  $('boardTitle').textContent='Leaderboard'
@@ -185,7 +195,7 @@ function showBoard(){
    const tr=standing.querySelector('tbody').insertRow()
    tr.className=i<3?'rank-'+(i+1):''
    const ranks=['🥇 1','🥈 2','🥉 3']
-   for(const val of [ranks[i]||i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
+   for(const val of [ranks[i]||i+1,leaderboardDisplayName(row.name),row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
   }
  }catch{standing.textContent='Browser storage is unavailable. New scores cannot be loaded on this device.'}
 }
@@ -201,7 +211,7 @@ async function showLegacyBoard(){
   standing.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Player</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody></tbody></table>':'No archived scores.'
   for(const [i,row] of rows.slice(0,25).entries()){
    const tr=standing.querySelector('tbody').insertRow()
-   tr.className=i<3?'rank-'+(i+1):'';for(const val of [i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
+   tr.className=i<3?'rank-'+(i+1):'';for(const val of [i+1,leaderboardDisplayName(row.name),row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
   }
   if(dirty)standing.insertAdjacentHTML('afterbegin','<p>Your latest answers are waiting to sync.</p>')
  }catch{standing.innerHTML='Scores are unavailable right now. <button class="plain" onclick="showLegacyBoard()">Retry</button>'}
