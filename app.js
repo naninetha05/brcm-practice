@@ -1383,10 +1383,563 @@ day1Bank.push(...[
   "why": "CHAMPVA generally pays after other ordinary insurance, but exceptions include Medicaid; it is not always secondary. | Study reference: handwritten notes p. 11."
  }
 ]);
+const day2Part2Start=day1Bank.length;
+day1Bank.push(...[
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "What does WC stand for in liability insurance?",
+  "opts": [
+   "Workers' Compensation",
+   "Written Consent",
+   "Waiver of Coverage",
+   "Weekly Contribution"
+  ],
+  "why": "WC is the abbreviation for workers' compensation. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "Which type of coverage addresses qualifying injuries or illnesses arising from employment?",
+  "opts": [
+   "Workers' compensation",
+   "Medicare Part D",
+   "Medigap",
+   "Ordinary auto collision coverage"
+  ],
+  "why": "Workers' compensation is intended for covered occupational injuries and diseases. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "A warehouse employee fractures an arm while performing assigned duties. Which coverage should be investigated first for the work injury?",
+  "opts": [
+   "Workers' compensation",
+   "Medicare supplement",
+   "Personal dental insurance",
+   "Individual life insurance"
+  ],
+  "why": "A work-related injury may be covered under the employer's workers' compensation arrangements. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "An employee develops an occupational disease after prolonged workplace exposure. Which insurance may cover this condition?",
+  "opts": [
+   "Workers' compensation",
+   "Auto medical payments coverage",
+   "Medicare Part D exclusively",
+   "Homeowners' property coverage"
+  ],
+  "why": "Occupational diseases may qualify under workers' compensation rules. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "Which of these is least likely to be a workers' compensation claim?",
+  "opts": [
+   "An unrelated routine checkup with no work-related condition",
+   "A covered injury from operating workplace equipment",
+   "A covered illness caused by workplace exposure",
+   "A covered occupational disease"
+  ],
+  "why": "Workers' compensation is tied to employment-related conditions, not unrelated routine medical care. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "Which benefit may accompany medical treatment for a qualifying work injury?",
+  "opts": [
+   "Wage replacement for eligible lost work time",
+   "Automatic lifetime salary without conditions",
+   "Refund of every insurance premium",
+   "Payment for unrelated vehicle repairs"
+  ],
+  "why": "Workers' compensation programs can provide wage replacement and other benefits under applicable rules. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "A Medicare beneficiary has an accepted workers' compensation claim for a job-related injury. Which payer normally has primary responsibility for covered treatment of that injury?",
+  "opts": [
+   "Workers' compensation",
+   "Medicare automatically",
+   "Medigap automatically",
+   "The patient automatically"
+  ],
+  "why": "Under CMS Medicare Secondary Payer rules, workers' compensation is primary for covered job-related treatment. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Workers' Compensation (WC)",
+  "q": "A worker's injury claim has not yet been accepted. What is the safest billing action?",
+  "opts": [
+   "Verify the claim status and applicable coverage before assuming payment",
+   "Assume workers' compensation will pay every charge",
+   "Treat it as an accepted claim without checking",
+   "Change the injury to a non-work-related condition"
+  ],
+  "why": "An occupational injury does not by itself establish that a particular claim has been accepted. This is a practice scenario, not a quoted training rule. | Study basis: BRCM (1), p. 12; MCQ p. 3; U.S. Department of Labor, Workers' Compensation (dol.gov/general/topic/workcomp)."
+ },
+ {
+  "topic": "Adjuster",
+  "q": "What is an insurance adjuster's main function?",
+  "opts": [
+   "Investigating and evaluating insurance claims",
+   "Assigning clinical diagnosis codes",
+   "Performing medical treatment",
+   "Scheduling patient appointments"
+  ],
+  "why": "An adjuster assesses a claim and its potential payment or settlement under the insurance policy. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+ },
+ {
+  "topic": "Adjuster",
+  "q": "Who would normally assess the reported circumstances and loss for an assigned auto insurance claim?",
+  "opts": [
+   "Claims adjuster",
+   "Primary care physician",
+   "Medical coder",
+   "Patient's employer in every case"
+  ],
+  "why": "Evaluating a reported insured loss is an adjuster's responsibility. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+ },
+ {
+  "topic": "Adjuster",
+  "q": "A representative needs an update on an assigned liability claim. Which contact is most directly relevant?",
+  "opts": [
+   "The assigned claims adjuster or insurer's claims department",
+   "The provider's clinical transcription team",
+   "The patient's pharmacist",
+   "An unrelated insurance sales agent"
+  ],
+  "why": "An assigned adjuster or claims department can be the relevant contact for the claim. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+ },
+ {
+  "topic": "Adjuster",
+  "q": "An adjuster requests records to assess a reported injury. What is the purpose of this review?",
+  "opts": [
+   "To evaluate the claim and the covered loss",
+   "To create a new diagnosis without a clinician",
+   "To change the original accident date",
+   "To guarantee every charge is paid"
+  ],
+  "why": "An adjuster evaluates claim information; a request for records is not a payment guarantee. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+ },
+ {
+  "topic": "Adjuster",
+  "q": "Which activity is outside the normal role of an insurance claims adjuster?",
+  "opts": [
+   "Prescribing medication to an injured patient",
+   "Investigating claim circumstances",
+   "Reviewing the extent of a loss",
+   "Evaluating payment under policy terms"
+  ],
+  "why": "Prescribing medication is a clinical activity, not an adjuster's claim evaluation function. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+ },
+ {
+  "topic": "Adjuster",
+  "q": "What is the distinction between an adjuster and a payment poster?",
+  "opts": [
+   "An adjuster evaluates the insurance claim; a poster records the payer's decision and payment",
+   "Both prescribe treatment",
+   "An adjuster schedules visits; a poster determines legal liability",
+   "Both issue insurance policies"
+  ],
+  "why": "Their functions differ: claim evaluation versus recording payment information in the billing system. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; NAIC Glossary."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "What does DOI stand for in the workers' compensation terminology?",
+  "opts": [
+   "Date of Injury",
+   "Date of Insurance",
+   "Date of Invoice",
+   "Date of Investigation"
+  ],
+  "why": "Your handwritten notes define DOI as Date of Injury. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "What does DOL stand for in the accident and liability terminology?",
+  "opts": [
+   "Date of Loss",
+   "Date of Liability",
+   "Date of Listing",
+   "Date of Ledger"
+  ],
+  "why": "Your handwritten notes define DOL as Date of Loss. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "A worker suffers a sudden injury on June 4 and receives treatment on June 6. What is the DOI for this incident?",
+  "opts": [
+   "June 4",
+   "June 6",
+   "The claim submission date",
+   "The payment posting date"
+  ],
+  "why": "In this example the injury occurred on June 4; the treatment date is separate. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "A vehicle collision causes a loss on July 8, and the insurer is notified on July 10. Which date is the DOL for this incident?",
+  "opts": [
+   "July 8",
+   "July 10",
+   "The policy renewal date",
+   "The check issue date"
+  ],
+  "why": "The loss occurred on July 8, not on the date the insurer was notified. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "A patient is injured in a car accident on August 12 and attends a follow-up visit on August 20. Which is the accident date?",
+  "opts": [
+   "August 12",
+   "August 20",
+   "The date of claim adjudication",
+   "The date of premium payment"
+  ],
+  "why": "The accident date records when the incident occurred, even if follow-up occurs later. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "Which distinction is correct for an injury claim with treatment on a later day?",
+  "opts": [
+   "DOI identifies when the injury occurred; date of service identifies when care was provided",
+   "DOI and date of service must always match",
+   "DOI is the date the insurer sends payment",
+   "Date of service is always the accident date"
+  ],
+  "why": "Injury dates and service dates represent different events. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "The patient's accident date is unclear in the records. What should the representative do?",
+  "opts": [
+   "Verify the actual incident date from appropriate documentation before entering it",
+   "Use the payment date as the accident date",
+   "Invent a date to complete the claim",
+   "Use the date of birth instead"
+  ],
+  "why": "A billing representative should not invent missing claim details. This is an applied data-accuracy scenario. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "DOI, DOL and injury/accident dates",
+  "q": "Why is it important to associate the correct injury or loss date with an accident claim?",
+  "opts": [
+   "It helps identify the relevant incident and coverage record",
+   "It establishes the final payment amount by itself",
+   "It replaces the member's identity",
+   "It eliminates the need for all other claim information"
+  ],
+  "why": "Accurate dates help distinguish incidents and support claim verification; they do not establish coverage alone. | Study basis: BRCM (1), p. 12; applied practice scenarios based on the date terminology."
+ },
+ {
+  "topic": "Managed Care Organization (MCO)",
+  "q": "What is the full form of MCO?",
+  "opts": [
+   "Managed Care Organization",
+   "Medical Claims Office",
+   "Member Coverage Option",
+   "Medicare Crossover Order"
+  ],
+  "why": "MCO is Managed Care Organization. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+ },
+ {
+  "topic": "Managed Care Organization (MCO)",
+  "q": "What is the general role of a managed care organization?",
+  "opts": [
+   "Organizing or managing delivery of covered healthcare services for enrolled members",
+   "Recording the date of a car accident",
+   "Determining a driver's legal fault",
+   "Printing patient payment receipts only"
+  ],
+  "why": "Managed care organizations arrange covered services and manage healthcare delivery. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+ },
+ {
+  "topic": "Managed Care Organization (MCO)",
+  "q": "Which example most clearly represents managed care?",
+  "opts": [
+   "An organization arranging covered services through a participating provider network",
+   "An auto adjuster inspecting a damaged car",
+   "An employee reporting a workplace injury",
+   "A patient recording an accident date"
+  ],
+  "why": "Provider networks are a common component of managed care arrangements. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+ },
+ {
+  "topic": "Managed Care Organization (MCO)",
+  "q": "A member belongs to a managed care plan. What should be checked before assuming a service is covered?",
+  "opts": [
+   "The applicable plan's benefits, network and authorization requirements",
+   "Only the member's date of birth",
+   "Only the provider's preferred payment method",
+   "The auto accident date regardless of the service"
+  ],
+  "why": "Coverage and utilization requirements depend on the plan. This is an applied insurance-verification example. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+ },
+ {
+  "topic": "Managed Care Organization (MCO)",
+  "q": "Which statement best distinguishes an MCO from an insurance adjuster?",
+  "opts": [
+   "An MCO manages covered healthcare delivery; an adjuster evaluates insurance claims",
+   "Both terms mean date of loss",
+   "An MCO is a type of accident date",
+   "An adjuster is always the member's PCP"
+  ],
+  "why": "The terms refer to different organizational and claims functions. | Study basis: BRCM (1), p. 12; Medicaid.gov, Managed Care and List of Commonly Used Acronyms."
+ },
+ {
+  "topic": "Subrogation",
+  "q": "What does subrogation mean in insurance?",
+  "opts": [
+   "Seeking recovery from a responsible third party after paying a covered loss",
+   "Entering a diagnosis code",
+   "Collecting a regular insurance premium",
+   "Changing an appointment date"
+  ],
+  "why": "Subrogation is a mechanism by which an insurer may recover money from a legally responsible party after paying a loss. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+ },
+ {
+  "topic": "Subrogation",
+  "q": "An insurer pays for a covered accident loss and then pursues the responsible third party for reimbursement. Which process is illustrated?",
+  "opts": [
+   "Subrogation",
+   "Eligibility verification",
+   "Charge entry",
+   "Appointment scheduling"
+  ],
+  "why": "The payer's attempt to recover its payment from the responsible party is subrogation. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+ },
+ {
+  "topic": "Subrogation",
+  "q": "What is generally being recovered in a subrogation action?",
+  "opts": [
+   "Money previously paid for a covered loss",
+   "A patient's date of birth",
+   "A new medical diagnosis",
+   "A provider's entire unrelated revenue"
+  ],
+  "why": "Subrogation concerns recovery of covered amounts paid, subject to applicable rights and rules. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+ },
+ {
+  "topic": "Subrogation",
+  "q": "Which party is usually the target of a subrogation recovery effort?",
+  "opts": [
+   "The legally responsible third party or its insurer",
+   "Any unrelated patient",
+   "The clinician solely because treatment was delivered",
+   "The appointment scheduler"
+  ],
+  "why": "Recovery is directed toward a responsible party when the insurer has applicable recovery rights. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+ },
+ {
+  "topic": "Subrogation",
+  "q": "Which activity is not subrogation?",
+  "opts": [
+   "A member paying their ordinary monthly health insurance premium",
+   "An insurer seeking reimbursement for an accident loss from a responsible party",
+   "A payer exercising an applicable right of recovery after payment",
+   "An insurer pursuing a liable third party for covered payments"
+  ],
+  "why": "Paying a premium maintains coverage; it is not recovery of a paid loss. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+ },
+ {
+  "topic": "Subrogation",
+  "q": "What is the difference between an initial insurance payment and subrogation?",
+  "opts": [
+   "An initial payment covers a loss; subrogation may recover that payment from a responsible party",
+   "Both terms refer only to booking a medical appointment",
+   "Subrogation means no claim can ever be paid",
+   "An initial payment automatically proves that a third party is liable"
+  ],
+  "why": "An insurer may pay a covered loss before separately exercising recovery rights. | Study basis: BRCM (1), p. 12; NAIC Glossary; California Department of Insurance, Automobile Insurance Terms."
+ },
+ {
+  "topic": "MedPay",
+  "q": "What does MedPay stand for?",
+  "opts": [
+   "Medical Payments Coverage",
+   "Medicare Payment Policy",
+   "Medical Payroll",
+   "Member Premium Pay"
+  ],
+  "why": "MedPay is medical payments coverage, commonly discussed with auto insurance. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "MedPay",
+  "q": "What kind of expense can auto MedPay help cover?",
+  "opts": [
+   "Covered medical expenses resulting from an automobile accident",
+   "Routine vehicle servicing",
+   "A replacement car battery",
+   "An unrelated monthly insurance premium"
+  ],
+  "why": "Auto medical payments coverage can help with covered accident-related medical expenses. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "MedPay",
+  "q": "Does auto MedPay generally require the covered person to establish that another driver caused the accident before eligible benefits can be paid?",
+  "opts": [
+   "No, it can pay covered expenses regardless of fault",
+   "Yes, it always requires a court judgment",
+   "Yes, it pays only when a doctor is at fault",
+   "No, because it covers every medical expense without limits"
+  ],
+  "why": "MedPay is generally no-fault medical coverage, subject to policy terms and limits. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "MedPay",
+  "q": "A covered passenger needs medical care after a car collision. Which auto policy benefit is specifically intended to help with those medical expenses regardless of fault?",
+  "opts": [
+   "MedPay",
+   "Collision coverage for vehicle damage",
+   "Comprehensive vehicle property coverage",
+   "Roadside assistance"
+  ],
+  "why": "MedPay can cover qualifying medical expenses for covered vehicle occupants. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "MedPay",
+  "q": "A policy has a $5,000 MedPay limit. Eligible accident medical expenses total $6,000 and no prior payments have used the limit. What is the most the policy can pay under that limit?",
+  "opts": [
+   "$5,000",
+   "$6,000",
+   "$11,000",
+   "$0 automatically"
+  ],
+  "why": "A policy limit caps the amount payable under that coverage. This is an illustrative calculation. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "MedPay",
+  "q": "A patient has auto MedPay and Medicare for the same covered accident-related treatment. Which coverage is generally primary under Medicare Secondary Payer rules?",
+  "opts": [
+   "Applicable auto MedPay coverage",
+   "Medicare in every case",
+   "Medigap in every case",
+   "Both are always primary at the same time"
+  ],
+  "why": "CMS treats MedPay as no-fault coverage that can be primary to Medicare for applicable accident-related services. | Study basis: BRCM (1), p. 12; California Department of Insurance, Automobile Insurance Terms; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "AA, MVA and auto liability",
+  "q": "What does AA stand for in your Day 2 Part II accident terminology?",
+  "opts": [
+   "Automobile Accident",
+   "Allowed Amount",
+   "Account Adjustment",
+   "Advance Authorization"
+  ],
+  "why": "In this accident context AA means Automobile Accident, not the payment-posting abbreviation for Allowed Amount. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "AA, MVA and auto liability",
+  "q": "What does MVA stand for?",
+  "opts": [
+   "Motor Vehicle Accident",
+   "Medical Verification Account",
+   "Member Validation Agreement",
+   "Medicare Visit Approval"
+  ],
+  "why": "Your notes define MVA as Motor Vehicle Accident. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "AA, MVA and auto liability",
+  "q": "A patient needs treatment after a motor vehicle collision. Which type of insurance should be investigated for the accident-related medical costs?",
+  "opts": [
+   "Applicable auto or motor vehicle insurance",
+   "A dental-only policy as the only option",
+   "A provider's payroll insurance",
+   "A vehicle maintenance contract"
+  ],
+  "why": "Auto coverage may include accident-related medical benefits; coverage must be verified. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "AA, MVA and auto liability",
+  "q": "Which event would be documented as an MVA rather than a routine medical visit?",
+  "opts": [
+   "A patient sustains injuries during a car collision",
+   "A patient attends an unrelated annual checkup",
+   "A member pays a premium",
+   "A provider posts an insurance remittance"
+  ],
+  "why": "MVA refers to an accident involving a motor vehicle. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "AA, MVA and auto liability",
+  "q": "Which statement distinguishes bodily injury liability coverage from MedPay?",
+  "opts": [
+   "Bodily injury liability addresses legal responsibility for injuries to others; MedPay may cover eligible medical expenses regardless of fault",
+   "Both always cover only vehicle repairs",
+   "MedPay always requires another driver to be at fault",
+   "Bodily injury liability is a government health insurance program"
+  ],
+  "why": "Liability and no-fault medical payments are different forms of coverage. | Study basis: BRCM (1), pp. 1 and 12; BRCM MCQ, p. 2; CMS liability/no-fault guidance."
+ },
+ {
+  "topic": "Commercial insurance and payer categories",
+  "q": "Which three payer categories are presented in your training?",
+  "opts": [
+   "Government or federal insurance, liability insurance and commercial insurance",
+   "Hospital, clinic and pharmacy",
+   "Patient, physician and coder",
+   "Premium, deductible and copay"
+  ],
+  "why": "These are the three categories shown in the payer classification activity. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+ },
+ {
+  "topic": "Commercial insurance and payer categories",
+  "q": "In the training's payer classification activity, which pair represents liability insurance examples?",
+  "opts": [
+   "Auto or motor vehicle insurance and workers' compensation",
+   "Medicare and Medicaid",
+   "Aetna and Humana commercial plans",
+   "CHAMPVA and SCHIP"
+  ],
+  "why": "The exercise groups auto insurance and workers' compensation under liability insurance. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+ },
+ {
+  "topic": "Commercial insurance and payer categories",
+  "q": "Which pair is listed as commercial payer examples in your training activity?",
+  "opts": [
+   "Aetna and Humana",
+   "Medicare and Medicaid",
+   "TRICARE and CHAMPVA",
+   "Workers' compensation and auto insurance"
+  ],
+  "why": "The activity presents Aetna and Humana as commercial insurer examples; insurers may also administer government program products. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+ },
+ {
+  "topic": "Commercial insurance and payer categories",
+  "q": "Which other commercial payer example appears in the training activity?",
+  "opts": [
+   "BCBS / AmeriHealth",
+   "CHAMPVA",
+   "SCHIP",
+   "Medicare"
+  ],
+  "why": "The payer activity includes BCBS / AmeriHealth among commercial insurance examples. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+ },
+ {
+  "topic": "Commercial insurance and payer categories",
+  "q": "A private employer offers ordinary health coverage to its employees and eligible families. What type of plan is this generally called?",
+  "opts": [
+   "Employer group health plan",
+   "Workers' compensation claim",
+   "Auto MedPay",
+   "Government military health benefit"
+  ],
+  "why": "An employer group health plan provides health coverage through employment; this is a supplemental plan-type definition. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+ },
+ {
+  "topic": "Commercial insurance and payer categories",
+  "q": "A person buys private health coverage directly for themselves rather than enrolling through their employer. Which plan type best fits?",
+  "opts": [
+   "Individual health insurance plan",
+   "Employer group health plan",
+   "Workers' compensation policy",
+   "Auto bodily injury liability coverage"
+  ],
+  "why": "An individual plan is coverage obtained directly rather than through an employer group; this is a supplemental plan-type definition. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
+ }
+]);
 const dayModules=[
  {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i)},
  {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:Array.from({length:50},(_,i)=>day2Part1Start+i)},
- {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:[]},
+ {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:Array.from({length:50},(_,i)=>day2Part2Start+i)},
  {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:[]},
  {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:5,ids:day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i)}
 ];
