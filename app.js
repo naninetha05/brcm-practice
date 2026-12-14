@@ -830,12 +830,565 @@ day1Bank.push(...[
   "why": "A modifier supplies additional information about the procedure without replacing the base CPT code."
  }
 ]);
+const day2Part1Start=day1Bank.length;
+day1Bank.push(...[
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "A patient is admitted to a hospital as an inpatient. Which part of Medicare principally covers the stay?",
+  "opts": [
+   "Part A",
+   "Part B",
+   "Part C only",
+   "Part D"
+  ],
+  "why": "Part A is hospital insurance and principally covers inpatient hospital care. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "Which part of Original Medicare generally covers outpatient physician services?",
+  "opts": [
+   "Part B",
+   "Part A",
+   "Part D",
+   "Medigap"
+  ],
+  "why": "Part B covers medical services such as outpatient physician visits. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "Medicare Advantage is another name for which part?",
+  "opts": [
+   "Part C",
+   "Part A",
+   "Part B",
+   "Part D"
+  ],
+  "why": "Part C is Medicare Advantage. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "Which part principally provides outpatient prescription drug coverage?",
+  "opts": [
+   "Part D",
+   "Part A",
+   "Part B",
+   "Part C only"
+  ],
+  "why": "Part D is Medicare prescription drug coverage. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "Which two parts form Original Medicare?",
+  "opts": [
+   "Part A and Part B",
+   "Part A and Part D",
+   "Part B and Part C",
+   "Part C and Part D"
+  ],
+  "why": "Original Medicare includes Parts A and B. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "Which statement about Medicare Advantage drug coverage is accurate?",
+  "opts": [
+   "It includes Parts A and B and usually Part D",
+   "It includes only Part D",
+   "It always includes every drug benefit",
+   "It replaces Medicaid eligibility"
+  ],
+  "why": "Medicare Advantage includes A and B benefits and usually drug coverage; not every plan includes Part D. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "Which statement describes Medicare enrollment?",
+  "opts": [
+   "It is a federal health insurance program with individual enrollment",
+   "It is a state-only family policy",
+   "It is exclusively employer-provided insurance",
+   "It is a workers' compensation policy"
+  ],
+  "why": "Medicare is federally administered and coverage is individual. Supplemental topic: Day2-II, pp. 10 and 13. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare — Parts A, B, C and D",
+  "q": "At what age do most people first become eligible for Medicare?",
+  "opts": [
+   "65",
+   "18",
+   "50",
+   "70"
+  ],
+  "why": "Most people qualify at age 65; certain disabilities, ESRD or ALS may allow earlier eligibility. Supplemental official reference: Medicare.gov. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "After Medicare processes a claim, it automatically sends claim information to another participating insurer. What is this called?",
+  "opts": [
+   "Medicare crossover",
+   "Claim rejection",
+   "Charge entry",
+   "Prior authorization"
+  ],
+  "why": "Crossover transfers processed claim data to another payer for its review. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "Which crossover remark code indicates that claim information has also been forwarded to Medicaid?",
+  "opts": [
+   "MA07",
+   "MA18",
+   "CO-45",
+   "PR-1"
+  ],
+  "why": "X12 identifies MA07 as the Medicaid forwarding alert; the handwritten crossover notation is unclear. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "Which remark code indicates that claim information is also being sent to the patient's supplemental insurer?",
+  "opts": [
+   "MA18",
+   "MA07",
+   "CO-29",
+   "PR-2"
+  ],
+  "why": "X12 identifies MA18 as the supplemental insurer forwarding alert. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "A patient qualifies for both Medicare and Medicaid. What is this called?",
+  "opts": [
+   "Dual eligibility",
+   "Medicare Advantage",
+   "Medicaid spend down",
+   "Private insurance enrollment"
+  ],
+  "why": "Dual eligibility means eligibility for both Medicare and Medicaid. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "What does PTAN stand for?",
+  "opts": [
+   "Provider Transaction Access Number",
+   "Patient Treatment Authorization Number",
+   "Primary Transaction Account Number",
+   "Provider Tax Assessment Number"
+  ],
+  "why": "PTAN is an identifier assigned to an enrolled Medicare provider or supplier. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "What does MAC stand for in Medicare claims processing?",
+  "opts": [
+   "Medicare Administrative Contractor",
+   "Medical Authorization Code",
+   "Medicaid Account Coordinator",
+   "Managed Advantage Coverage"
+  ],
+  "why": "A MAC administers Medicare fee-for-service claims and related functions in its jurisdiction. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "What does DME stand for?",
+  "opts": [
+   "Durable Medical Equipment",
+   "Direct Medical Enrollment",
+   "Diagnostic Medical Eligibility",
+   "Deferred Medical Expense"
+  ],
+  "why": "DME means durable medical equipment, such as covered equipment for ongoing medical use. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Medicare terminology",
+  "q": "What does FFS mean?",
+  "opts": [
+   "Fee-for-Service",
+   "Federal Filing System",
+   "Fee-Free Supplement",
+   "Final Financial Statement"
+  ],
+  "why": "Fee-for-service is a reimbursement method based on services delivered. | Study reference: handwritten notes p. 6–8."
+ },
+ {
+  "topic": "Timely filing and fee schedule",
+  "q": "What is the timely filing limit?",
+  "opts": [
+   "The deadline for submitting a claim",
+   "The amount payable to the patient",
+   "The time allotted for an appointment",
+   "The policy renewal date"
+  ],
+  "why": "A timely filing limit is the payer's claim submission deadline. | Study reference: handwritten notes p. 7."
+ },
+ {
+  "topic": "Timely filing and fee schedule",
+  "q": "A provider submits a claim after the applicable filing deadline. Which adjustment reason commonly identifies expired filing time?",
+  "opts": [
+   "CO-29",
+   "CO-45",
+   "PR-1",
+   "MA18"
+  ],
+  "why": "CARC 29 means the filing time limit expired; CO indicates contractual obligation when used with that reason. | Study reference: handwritten notes p. 7."
+ },
+ {
+  "topic": "Timely filing and fee schedule",
+  "q": "One payer allows 90 days and another allows 120 days to submit a claim. What should a biller follow?",
+  "opts": [
+   "The applicable payer's filing rule",
+   "The longer deadline for every payer",
+   "A universal 30-day deadline",
+   "The date the patient pays"
+  ],
+  "why": "Filing limits vary. The 90- and 120-day periods in the notes are examples, not universal rules. | Study reference: handwritten notes p. 7."
+ },
+ {
+  "topic": "Timely filing and fee schedule",
+  "q": "What is a fee schedule?",
+  "opts": [
+   "A list of payment or allowed rates for services",
+   "A list of patient appointment dates",
+   "A record of staff salaries",
+   "A list of member IDs"
+  ],
+  "why": "Fee schedules establish reimbursement rates for services. | Study reference: handwritten notes p. 7."
+ },
+ {
+  "topic": "Timely filing and fee schedule",
+  "q": "A contracted service is billed above the agreed allowed rate. Which reason code commonly identifies the excess?",
+  "opts": [
+   "CO-45",
+   "CO-29",
+   "MA07",
+   "PR-3"
+  ],
+  "why": "CARC 45 concerns charges above a fee arrangement; CO-45 represents a contractual adjustment when applicable. | Study reference: handwritten notes p. 7."
+ },
+ {
+  "topic": "In-network and out-of-network",
+  "q": "What makes a provider in-network for a health plan?",
+  "opts": [
+   "A participating contract with the plan",
+   "The provider treats only Medicare patients",
+   "The provider always works in a hospital",
+   "The patient has already paid"
+  ],
+  "why": "An in-network provider has an agreement with the plan. | Study reference: handwritten notes p. 8."
+ },
+ {
+  "topic": "In-network and out-of-network",
+  "q": "Which statement best describes an out-of-network provider?",
+  "opts": [
+   "The provider has no participating agreement with that plan",
+   "The provider has no medical license",
+   "The provider cannot submit claims",
+   "The provider has no patients"
+  ],
+  "why": "Out-of-network status means the provider is not contracted with the particular plan. | Study reference: handwritten notes p. 8."
+ },
+ {
+  "topic": "In-network and out-of-network",
+  "q": "Why may an in-network service cost a patient less?",
+  "opts": [
+   "The plan has negotiated rates with the provider",
+   "The service is always completely free",
+   "The payer never reviews the claim",
+   "All deductibles are automatically waived"
+  ],
+  "why": "Negotiated rates and network benefits can reduce patient costs. | Study reference: handwritten notes p. 8."
+ },
+ {
+  "topic": "In-network and out-of-network",
+  "q": "Which cost-sharing items may a patient owe even for an in-network covered service?",
+  "opts": [
+   "Deductible, copay or coinsurance",
+   "The insurer's administrative payroll",
+   "A claim's contractual adjustment in every case",
+   "A provider's license renewal fee"
+  ],
+  "why": "Network participation does not eliminate applicable patient cost sharing. | Study reference: handwritten notes p. 8."
+ },
+ {
+  "topic": "In-network and out-of-network",
+  "q": "What can happen when a patient chooses an out-of-network provider?",
+  "opts": [
+   "Higher patient costs or limited coverage, depending on plan and protections",
+   "All services become free",
+   "The provider becomes in-network automatically",
+   "All claims must be paid in full"
+  ],
+  "why": "Out-of-network benefits and balance-billing protections vary; check the plan and applicable rules. | Study reference: handwritten notes p. 8."
+ },
+ {
+  "topic": "Managed care plans",
+  "q": "What does HMO stand for?",
+  "opts": [
+   "Health Maintenance Organization",
+   "Hospital Medical Office",
+   "Health Management Option",
+   "Home Medical Organization"
+  ],
+  "why": "HMO is Health Maintenance Organization. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Managed care plans",
+  "q": "What does PPO stand for?",
+  "opts": [
+   "Preferred Provider Organization",
+   "Patient Payment Office",
+   "Primary Policy Option",
+   "Professional Provider Order"
+  ],
+  "why": "PPO is Preferred Provider Organization. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Managed care plans",
+  "q": "In the managed care plan list, what does POS stand for?",
+  "opts": [
+   "Point of Service",
+   "Payment of Services",
+   "Provider Office System",
+   "Place of Service code"
+  ],
+  "why": "Here POS means a Point of Service insurance plan, not the billing location code. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medigap",
+  "q": "Who sells Medicare Supplement Insurance (Medigap)?",
+  "opts": [
+   "Private insurance companies",
+   "Hospital registration teams",
+   "The Medicaid eligibility office exclusively",
+   "A clearinghouse"
+  ],
+  "why": "Medigap policies are sold by private insurers. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medigap",
+  "q": "What is the main purpose of Medigap?",
+  "opts": [
+   "To help pay certain out-of-pocket costs for services covered by Original Medicare",
+   "To replace Medicare with Medicaid",
+   "To provide every service excluded by Medicare",
+   "To replace workers' compensation"
+  ],
+  "why": "Medigap supplements Original Medicare cost sharing; it does not cover every excluded service. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medigap",
+  "q": "Does every Medigap plan cover the Medicare deductible?",
+  "opts": [
+   "No, benefits depend on the specific plan",
+   "Yes, every plan covers all deductibles",
+   "Yes, but only for Part D drugs",
+   "No, because Medigap never pays any cost sharing"
+  ],
+  "why": "Medigap benefits differ by plan. Supplemental detail: Day2-II, p. 14 and Medicare.gov. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medicare Secondary Payer (MSP)",
+  "q": "What does MSP stand for?",
+  "opts": [
+   "Medicare Secondary Payer",
+   "Medical Service Provider",
+   "Medicaid Supplement Plan",
+   "Monthly Service Premium"
+  ],
+  "why": "MSP rules determine circumstances in which another payer pays before Medicare. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medicare Secondary Payer (MSP)",
+  "q": "Which MSP code identifies a working-aged beneficiary with applicable employer group health coverage?",
+  "opts": [
+   "12",
+   "13",
+   "15",
+   "47"
+  ],
+  "why": "MSP value code 12 identifies working-aged group coverage. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medicare Secondary Payer (MSP)",
+  "q": "Which MSP code identifies the applicable employer group coverage during the ESRD coordination period?",
+  "opts": [
+   "13",
+   "12",
+   "14",
+   "43"
+  ],
+  "why": "MSP value code 13 is associated with ESRD coordination with employer group coverage. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medicare Secondary Payer (MSP)",
+  "q": "Which pair correctly matches MSP codes with their categories?",
+  "opts": [
+   "14 — no-fault/auto; 15 — workers' compensation",
+   "14 — workers' compensation; 15 — ESRD",
+   "14 — disability; 15 — working aged",
+   "14 — federal agency; 15 — liability"
+  ],
+  "why": "Codes 14 and 15 identify no-fault coverage and workers' compensation respectively. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medicare Secondary Payer (MSP)",
+  "q": "Which pair of MSP codes is correctly matched?",
+  "opts": [
+   "16 — other federal agency; 47 — liability insurance",
+   "16 — working aged; 47 — ESRD",
+   "16 — no-fault; 47 — disability",
+   "16 — workers' compensation; 47 — Black Lung"
+  ],
+  "why": "CMS identifies 16 as federal agency and 47 as liability coverage. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medicare Secondary Payer (MSP)",
+  "q": "Which set of MSP code mappings is correct?",
+  "opts": [
+   "41 — Black Lung; 42 — Veterans Affairs; 43 — disability group coverage",
+   "41 — no-fault; 42 — ESRD; 43 — working aged",
+   "41 — liability; 42 — disability; 43 — workers' compensation",
+   "41 — federal agency; 42 — no-fault; 43 — liability"
+  ],
+  "why": "CMS confirms these code categories; specific eligibility conditions apply. | Study reference: handwritten notes p. 9."
+ },
+ {
+  "topic": "Medicaid (MCD)",
+  "q": "When another legally responsible insurer covers a Medicaid beneficiary's service, which payer generally pays first?",
+  "opts": [
+   "The other liable insurer",
+   "Medicaid in every case",
+   "The patient regardless of coverage",
+   "The provider's bank"
+  ],
+  "why": "Medicaid is generally payer of last resort; applicable exceptions exist. | Study reference: handwritten notes p. 10."
+ },
+ {
+  "topic": "Medicaid (MCD)",
+  "q": "Which statement describes Medicaid funding and administration?",
+  "opts": [
+   "Joint federal and state program following applicable state rules",
+   "A privately funded plan with no state involvement",
+   "A program only for military personnel",
+   "A federal program exclusively for people over 65"
+  ],
+  "why": "Medicaid is a joint federal-state program. Supplemental detail: Day2-II, p. 14 and Medicaid.gov. | Study reference: handwritten notes p. 10."
+ },
+ {
+  "topic": "Medicaid (MCD)",
+  "q": "An eligible medically needy person has income above the state limit and incurs qualifying medical expenses to meet the limit. What is this process called?",
+  "opts": [
+   "Medicaid spend down",
+   "Medicare crossover",
+   "Medigap enrollment",
+   "Claim adjudication"
+  ],
+  "why": "Spend down may establish eligibility in applicable state programs when qualifying expenses meet the required amount. | Study reference: handwritten notes p. 10."
+ },
+ {
+  "topic": "Medicaid (MCD)",
+  "q": "What does retroactive Medicaid eligibility mean?",
+  "opts": [
+   "Coverage may apply to a prior period if the eligibility and state rules allow it",
+   "All earlier claims are automatically payable forever",
+   "Coverage only starts after the patient's next visit",
+   "A new Medicare Part C plan is created"
+  ],
+  "why": "Retroactive eligibility concerns earlier service dates, subject to applicable eligibility and program rules. | Study reference: handwritten notes p. 10."
+ },
+ {
+  "topic": "Medicaid (MCD)",
+  "q": "What does MMC mean in the Medicaid section?",
+  "opts": [
+   "Medicaid Managed Care",
+   "Medical Member Claim",
+   "Medicare Monthly Coverage",
+   "Managed Medicare Crossover"
+  ],
+  "why": "MMC refers to Medicaid Managed Care. | Study reference: handwritten notes p. 10."
+ },
+ {
+  "topic": "SCHIP / CHIP",
+  "q": "What does SCHIP stand for?",
+  "opts": [
+   "State Children's Health Insurance Program",
+   "Supplemental Care Hospital Insurance Policy",
+   "State Claim Handling Insurance Plan",
+   "Senior Citizens Health Insurance Program"
+  ],
+  "why": "SCHIP is the historical name for the Children's Health Insurance Program (CHIP). | Study reference: handwritten notes p. 10."
+ },
+ {
+  "topic": "SCHIP / CHIP",
+  "q": "Which group is CHIP mainly intended to cover?",
+  "opts": [
+   "Eligible children in families earning too much for Medicaid but unable to afford private coverage",
+   "Only people aged 65 and older",
+   "Only active-duty military members",
+   "Only injured employees"
+  ],
+  "why": "CHIP helps eligible children whose families fall within the applicable income and coverage criteria. | Study reference: handwritten notes p. 10."
+ },
+ {
+  "topic": "TRICARE",
+  "q": "Which group is TRICARE primarily designed to serve?",
+  "opts": [
+   "Eligible uniformed service members, retirees and their eligible families",
+   "All Medicaid beneficiaries",
+   "Only patients with private employer coverage",
+   "All children regardless of eligibility"
+  ],
+  "why": "TRICARE is the military health program for eligible beneficiaries. | Study reference: handwritten notes p. 11."
+ },
+ {
+  "topic": "TRICARE",
+  "q": "Which pair of TRICARE regions is listed in your training material?",
+  "opts": [
+   "East and West",
+   "North and South",
+   "Central and Pacific",
+   "Urban and Rural"
+  ],
+  "why": "The notes list East and West. TRICARE Standard and Extra are historical plans replaced by Select in 2018. | Study reference: handwritten notes p. 11."
+ },
+ {
+  "topic": "CHAMPVA",
+  "q": "What does CHAMPVA stand for?",
+  "opts": [
+   "Civilian Health and Medical Program of the Department of Veterans Affairs",
+   "Children's Health and Medical Program for Veterans",
+   "Civilian Hospital and Managed Payment for Veterans",
+   "Commercial Health and Medical Plan for Veterans"
+  ],
+  "why": "CHAMPVA is a VA health benefits program. | Study reference: handwritten notes p. 11."
+ },
+ {
+  "topic": "CHAMPVA",
+  "q": "Which person may qualify for CHAMPVA, subject to VA eligibility rules?",
+  "opts": [
+   "An eligible spouse or dependent child of a qualifying disabled or deceased veteran who is not eligible for TRICARE",
+   "Every active-duty service member automatically",
+   "Every person with an employer policy",
+   "Every Medicare beneficiary automatically"
+  ],
+  "why": "CHAMPVA is for qualifying family members and survivors who meet VA requirements, including applicable TRICARE exclusions. | Study reference: handwritten notes p. 11."
+ },
+ {
+  "topic": "CHAMPVA",
+  "q": "A CHAMPVA beneficiary also has an ordinary commercial health insurance policy. Which plan normally pays first?",
+  "opts": [
+   "Commercial insurance",
+   "CHAMPVA in every situation",
+   "Both must pay first",
+   "Neither can pay"
+  ],
+  "why": "CHAMPVA generally pays after other ordinary insurance, but exceptions include Medicaid; it is not always secondary. | Study reference: handwritten notes p. 11."
+ }
+]);
 const dayModules=[
  {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i)},
- {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:[]},
+ {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:Array.from({length:50},(_,i)=>day2Part1Start+i)},
  {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:[]},
  {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:[]},
- {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:5,ids:day1Bank.slice(day1OriginalCount).map((_,i)=>day1OriginalCount+i)}
+ {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:5,ids:day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i)}
 ];
 let day1State,day1OnlyWrong=false,dayPart=0;
 function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+dayModules[i].key}
