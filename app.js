@@ -59,7 +59,10 @@ window.addEventListener('online',syncScores)
 window.addEventListener('pagehide',syncScores)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncScores()})
 function home(){
- app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Day-wise practice modules are not available yet.</p></div></div>`
+ const p=day1Load()
+ app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Day 1 · Healthcare Basics &amp; RCM Cycle · 45 of 50 to pass.</p></div><div class="medal">${p?.best>=45?1:0}/1<small>passed</small></div></div>
+ <div class="deck"><button class="folder c0" onclick="day1Open()" aria-label="Day 1: Healthcare Basics and RCM Cycle, 50 questions"><span class="tab" aria-hidden="true"></span><strong style="font-size:clamp(28px,4vw,50px)">Day 1</strong><small>50 MCQs</small></button></div>
+ <p class="instructions">Day 1 practice progress is saved in this browser for your account name. The shared leaderboard continues to show legacy scores only. ${p?.submitted?'Best score: '+p.best*2+'%.':p?'Resume your unfinished attempt.':''}</p>`
  $('who').textContent=user
  scrollTo(0,0)
 }
@@ -161,3 +164,588 @@ async function showBoard(){
  }catch{standing.innerHTML='Scores are unavailable right now. <button class="plain" onclick="showBoard()">Retry</button>'}
 }
 
+
+// Day 1 independent practice; legacy question IDs and shared scores are unchanged.
+const day1Bank = [
+ {
+  "topic": "3Ps",
+  "q": "Which three groups form the foundation of US healthcare?",
+  "opts": [
+   "Patient, provider and payer",
+   "Patient, pharmacist and policy",
+   "Provider, premium and procedure",
+   "Payer, policy and posting"
+  ],
+  "why": "The three Ps are the patient receiving care, the provider delivering care and the payer processing covered claims."
+ },
+ {
+  "topic": "3Ps",
+  "q": "A person visits a clinic for treatment. Which of the 3Ps is this person?",
+  "opts": [
+   "Patient",
+   "Provider",
+   "Payer",
+   "Billing representative"
+  ],
+  "why": "The patient receives the healthcare service."
+ },
+ {
+  "topic": "3Ps",
+  "q": "An insurance company processes a claim submitted by a clinic. Which role does it perform?",
+  "opts": [
+   "Payer",
+   "Patient",
+   "Provider",
+   "Guarantor"
+  ],
+  "why": "The payer processes claims and determines benefits under the coverage."
+ },
+ {
+  "topic": "PCP, specialist and referral",
+  "q": "Who is usually the first point of contact for routine healthcare?",
+  "opts": [
+   "Primary care provider (PCP)",
+   "Claim adjuster",
+   "Payment poster",
+   "Clearinghouse representative"
+  ],
+  "why": "A PCP is generally the patient's first contact for medical care."
+ },
+ {
+  "topic": "PCP, specialist and referral",
+  "q": "A patient needs treatment from a doctor focused on a particular medical field. Who should provide that care?",
+  "opts": [
+   "Specialist",
+   "Payer",
+   "Guarantor",
+   "Biller"
+  ],
+  "why": "A specialist focuses on a particular medical area."
+ },
+ {
+  "topic": "PCP, specialist and referral",
+  "q": "What directs a patient from a PCP to a specialist when required by the plan?",
+  "opts": [
+   "Referral",
+   "EOB",
+   "Charge entry",
+   "Claim rejection"
+  ],
+  "why": "A referral directs the patient to another provider for care."
+ },
+ {
+  "topic": "RCM representative characteristics",
+  "q": "An employee takes responsibility for correcting their own work error. Which characteristic is demonstrated?",
+  "opts": [
+   "Ownership and accountability",
+   "Multitasking only",
+   "Avoidance",
+   "Claim adjudication"
+  ],
+  "why": "Ownership and accountability mean taking responsibility for the work and its outcome."
+ },
+ {
+  "topic": "RCM representative characteristics",
+  "q": "An employee compares claim details to find the reason for an error. Which characteristic is most relevant?",
+  "opts": [
+   "Analytical mindset",
+   "Appointment scheduling",
+   "Financial eligibility",
+   "Insurance enrollment"
+  ],
+  "why": "An analytical mindset helps a representative investigate problems systematically."
+ },
+ {
+  "topic": "RCM representative characteristics",
+  "q": "Which behavior demonstrates learnability?",
+  "opts": [
+   "Applying feedback to improve future work",
+   "Repeating a known mistake",
+   "Ignoring new instructions",
+   "Avoiding unfamiliar tasks"
+  ],
+  "why": "Learnability means being able to learn and apply new information."
+ },
+ {
+  "topic": "RCM representative characteristics",
+  "q": "Which pair of characteristics helps a representative explain issues clearly and pursue a target?",
+  "opts": [
+   "Communication and goal orientation",
+   "Avoidance and carelessness",
+   "Silence and procrastination",
+   "Confusion and indifference"
+  ],
+  "why": "Communication and goal orientation are both listed characteristics of RCM representatives."
+ },
+ {
+  "topic": "AR, billing and payment posting",
+  "q": "Which team investigates why a claim remains unpaid or partially paid?",
+  "opts": [
+   "Accounts Receivable (AR)",
+   "Appointment scheduling",
+   "Medical transcription",
+   "Front-end registration"
+  ],
+  "why": "AR investigates unpaid and underpaid claims and follows up as appropriate."
+ },
+ {
+  "topic": "AR, billing and payment posting",
+  "q": "A claim fails a pre-bill scrubber edit. Which team normally resolves this issue in the training workflow?",
+  "opts": [
+   "Billing",
+   "Payment posting",
+   "Appointment scheduling",
+   "Patient registration"
+  ],
+  "why": "Billing works on pre-bill edits and claim rejections."
+ },
+ {
+  "topic": "AR, billing and payment posting",
+  "q": "The payer rejects a claim before it can be processed. Which team handles the rejection in this workflow?",
+  "opts": [
+   "Billing",
+   "Medical transcription",
+   "Appointment scheduling",
+   "Payment posting"
+  ],
+  "why": "Billing reviews payer and clearinghouse rejections and corrects claim issues."
+ },
+ {
+  "topic": "AR, billing and payment posting",
+  "q": "Which activity belongs to the payment posting team?",
+  "opts": [
+   "Recording insurance payments, patient payments and denials",
+   "Assigning appointment dates",
+   "Writing clinical diagnoses",
+   "Creating insurance policies"
+  ],
+  "why": "Payment posting records payments and denials against patient accounts."
+ },
+ {
+  "topic": "AR, billing and payment posting",
+  "q": "What common goal connects AR, billing and payment posting?",
+  "opts": [
+   "Timely claim submission, reimbursement and payment reconciliation",
+   "Increasing appointment length",
+   "Replacing clinical documentation",
+   "Avoiding claim follow-up"
+  ],
+  "why": "These teams support accurate and timely reimbursement and reconciliation."
+ },
+ {
+  "topic": "Premiums and policies",
+  "q": "What is the regular amount paid to maintain health insurance coverage called?",
+  "opts": [
+   "Premium",
+   "Claim charge",
+   "Contractual adjustment",
+   "Remittance"
+  ],
+  "why": "A premium is the payment for maintaining insurance coverage; this is a general practice definition."
+ },
+ {
+  "topic": "Premiums and policies",
+  "q": "Which term describes the agreement that sets out insurance coverage?",
+  "opts": [
+   "Insurance policy",
+   "Appointment schedule",
+   "Superbill",
+   "Payment receipt"
+  ],
+  "why": "An insurance policy defines the coverage agreement; this is a general practice definition."
+ },
+ {
+  "topic": "Premiums and policies",
+  "q": "Which policy type covers one person rather than a family or employer group?",
+  "opts": [
+   "Individual policy",
+   "Family policy",
+   "Group policy",
+   "Claim form"
+  ],
+  "why": "An individual policy covers an individual; this is a general practice definition."
+ },
+ {
+  "topic": "Guarantor, beneficiary and dependent",
+  "q": "Who is financially responsible for a patient's bill when designated on the account?",
+  "opts": [
+   "Guarantor",
+   "Clearinghouse",
+   "Rendering provider",
+   "Coding representative"
+  ],
+  "why": "A guarantor is the person responsible for payment; this is a general practice definition."
+ },
+ {
+  "topic": "Guarantor, beneficiary and dependent",
+  "q": "What is a person entitled to receive insurance benefits called?",
+  "opts": [
+   "Beneficiary",
+   "Biller",
+   "Claim scrubber",
+   "Adjuster"
+  ],
+  "why": "A beneficiary is entitled to benefits; this is a general practice definition."
+ },
+ {
+  "topic": "Guarantor, beneficiary and dependent",
+  "q": "A child is covered under a parent's insurance policy. What is the child usually classified as?",
+  "opts": [
+   "Dependent",
+   "Payer",
+   "Policy administrator",
+   "Clearinghouse"
+  ],
+  "why": "A dependent is covered under another person's policy; this is a general practice definition."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which activity starts the nine-step RCM cycle?",
+  "opts": [
+   "Appointment scheduling",
+   "Charge entry",
+   "Payment posting",
+   "Accounts receivable"
+  ],
+  "why": "The first step is scheduling the appointment."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which step follows appointment scheduling in the training cycle?",
+  "opts": [
+   "Insurance verification",
+   "Payment posting",
+   "Billing",
+   "Accounts receivable"
+  ],
+  "why": "Insurance verification is step two."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What should the appointment scheduler confirm?",
+  "opts": [
+   "Demographics, insurance details and appointment type",
+   "Payment posting batch totals",
+   "Claim denial codes only",
+   "Provider remittance totals"
+  ],
+  "why": "The scheduler confirms patient details, insurance and the type of appointment."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What is the purpose of eligibility verification?",
+  "opts": [
+   "Checking whether the patient's insurance coverage is active",
+   "Determining the final claim payment",
+   "Entering the diagnosis code",
+   "Creating an EOB"
+  ],
+  "why": "Eligibility verification checks active coverage."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What is the purpose of benefits verification?",
+  "opts": [
+   "Checking whether the planned service is covered",
+   "Assigning a provider's diagnosis",
+   "Reconciling a bank deposit",
+   "Generating a superbill"
+  ],
+  "why": "Benefits verification checks coverage for the service."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Coverage is active, but the planned service is excluded. What could happen to the claim?",
+  "opts": [
+   "It may be denied as a noncovered service",
+   "It must be paid in full",
+   "It cannot be submitted as a claim",
+   "It automatically becomes a patient refund"
+  ],
+  "why": "Active coverage does not guarantee that every service is covered."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What else may the EVBV team check with the payer besides eligibility and benefits?",
+  "opts": [
+   "Authorization requirements",
+   "The provider's staff salaries",
+   "The patient's bank password",
+   "The coding team's attendance"
+  ],
+  "why": "The training workflow includes checking authorization with the payer."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "After insurance verification, what is the next step in the cycle?",
+  "opts": [
+   "Front-end registration",
+   "Coding",
+   "Charge entry",
+   "Accounts receivable"
+  ],
+  "why": "Front-end registration is step three."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which information is captured during front-end registration?",
+  "opts": [
+   "Patient name, date of birth and insurance member ID",
+   "Only the claim adjustment reason",
+   "Only the insurance payment amount",
+   "Only the medical coding batch number"
+  ],
+  "why": "Registration verifies demographics and insurance information."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What is the purpose of an Assignment of Benefits (AOB) form?",
+  "opts": [
+   "Authorizing benefits to be paid to the provider as applicable",
+   "Recording a procedure code",
+   "Scheduling a specialist's shift",
+   "Recording a bank deposit"
+  ],
+  "why": "AOB concerns assignment of insurance benefits to the provider."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which form concerns permission to release information?",
+  "opts": [
+   "ROI",
+   "AOB",
+   "UB-04",
+   "EOB"
+  ],
+  "why": "ROI stands for Release of Information."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which form is associated with advance notice of possible Medicare noncoverage?",
+  "opts": [
+   "ABN",
+   "ERA",
+   "CMS-1500",
+   "ROI"
+  ],
+  "why": "ABN is the Advance Beneficiary Notice of Noncoverage."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What does WOL stand for in the registration forms covered?",
+  "opts": [
+   "Waiver of Liability",
+   "Write-off Ledger",
+   "Work Order List",
+   "Weekly Output Log"
+  ],
+  "why": "The training identifies WOL as Waiver of Liability."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What payment may be collected during check-in or check-out?",
+  "opts": [
+   "Copay or over-the-counter payment",
+   "Payer remittance batch",
+   "Clearinghouse fee schedule",
+   "Provider payroll"
+  ],
+  "why": "Registration includes collecting patient payments when applicable."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "During the face-to-face encounter, what does the provider do?",
+  "opts": [
+   "Discusses the patient's condition and determines treatment",
+   "Posts the insurer's payment",
+   "Adjudicates the insurance claim",
+   "Processes the clearinghouse rejection"
+  ],
+  "why": "The encounter is the clinical interaction between provider and patient."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which document details the services the patient received and helps charge entry?",
+  "opts": [
+   "Superbill",
+   "Insurance policy",
+   "Bank statement",
+   "Appointment reminder"
+  ],
+  "why": "A superbill records service details for billing."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What does EHR stand for?",
+  "opts": [
+   "Electronic Health Record",
+   "Electronic Hospital Receipt",
+   "Eligibility Handling Report",
+   "External Health Reimbursement"
+  ],
+  "why": "EHR stores clinical documentation electronically."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What happens during the documentation step?",
+  "opts": [
+   "Clinical information from the encounter is recorded in the EHR",
+   "The payer issues an ERA",
+   "The AR team collects a denial",
+   "The patient purchases a policy"
+  ],
+  "why": "Documentation records the details of the services rendered."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What does a CPT code primarily describe?",
+  "opts": [
+   "A medical procedure or service",
+   "A patient's insurance premium",
+   "A claim payment date",
+   "A patient's address"
+  ],
+  "why": "CPT codes describe procedures and services."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What do ICD-10 diagnosis codes identify?",
+  "opts": [
+   "The patient's diagnosis or condition",
+   "The payer's payment method",
+   "The appointment type",
+   "The provider's salary"
+  ],
+  "why": "Diagnosis codes describe the patient's condition."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Once procedure and diagnosis codes are assigned, which team updates charges in the system?",
+  "opts": [
+   "Charge entry",
+   "Appointment scheduling",
+   "Insurance verification",
+   "Accounts receivable"
+  ],
+  "why": "Charge entry updates the billing system with charge and code information."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which step follows charge entry?",
+  "opts": [
+   "Billing",
+   "Front-end registration",
+   "Appointment scheduling",
+   "Documentation"
+  ],
+  "why": "Billing is step seven and follows charge entry."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which claim form is used for professional or physician claims?",
+  "opts": [
+   "CMS-1500 (HCFA-1500)",
+   "UB-04",
+   "ABN",
+   "ROI"
+  ],
+  "why": "CMS-1500 is the professional claim form."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which form is used for institutional or hospital facility claims?",
+  "opts": [
+   "UB-04",
+   "CMS-1500",
+   "AOB",
+   "ERA"
+  ],
+  "why": "UB-04 is the institutional claim form."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "In the electronic billing workflow shown in training, who checks claims before forwarding them to the payer?",
+  "opts": [
+   "Clearinghouse",
+   "Patient",
+   "Specialist",
+   "Guarantor"
+  ],
+  "why": "A clearinghouse helps process and check electronic claims before forwarding."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What is adjudication?",
+  "opts": [
+   "The payer's decision to pay, deny or partially pay a claim",
+   "Booking the patient's next visit",
+   "Entering clinical notes into the EHR",
+   "Collecting the patient's demographic details"
+  ],
+  "why": "Adjudication is the payer's claim processing and payment decision."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which document communicates the payer's claim decision and payment details?",
+  "opts": [
+   "EOB",
+   "AOB",
+   "Superbill",
+   "Referral"
+  ],
+  "why": "The Explanation of Benefits explains how the claim was processed."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "What is the electronic remittance used for communicating claim payment information?",
+  "opts": [
+   "ERA",
+   "ROI",
+   "ABN",
+   "EHR"
+  ],
+  "why": "ERA stands for Electronic Remittance Advice."
+ },
+ {
+  "topic": "RCM cycle",
+  "q": "Which step follows payment posting in the nine-step training cycle?",
+  "opts": [
+   "Accounts receivable",
+   "Insurance verification",
+   "Charge entry",
+   "Appointment scheduling"
+  ],
+  "why": "AR follows payment posting to address outstanding balances."
+ }
+];
+let day1State,day1OnlyWrong=false;
+function day1Key(){return 'brcm-day1-v1:'+user.toLowerCase()}
+function day1Load(){try{const x=JSON.parse(localStorage.getItem(day1Key())||'null');if(x&&x.ids?.length===50&&x.order?.length===50&&x.answers&&x.ids.every((id)=>Number.isInteger(id)&&id>=0&&id<50))return x}catch{}return null}
+function day1Save(){try{localStorage.setItem(day1Key(),JSON.stringify(day1State));return true}catch{return false}}
+function day1New(best=0){return {ids:shuffle(Array.from({length:50},(_,i)=>i)),order:Array.from({length:50},()=>shuffle([0,1,2,3])),answers:{},submitted:false,best}}
+function day1Open(){day1State=day1Load()||day1New();day1OnlyWrong=false;day1Save();day1Render()}
+function day1Score(){return day1State.ids.filter((_,i)=>day1State.answers[i]===0).length}
+function day1Answered(){return day1State.ids.filter((_,i)=>Number.isInteger(day1State.answers[i])).length}
+function day1Question(id,i){
+ const v=day1Bank[id],d=day1State.submitted,on=day1State.answers[i]
+ if(d&&day1OnlyWrong&&on===0)return ''
+ return `<section class="question c0" id="dayq${i}"><div class="between"><b>Q${String(i+1).padStart(2,'0')}</b><span class="kind">${v.topic}</span></div><h3 id="dayh${i}">${v.q}</h3><div class="choices" role="radiogroup" aria-labelledby="dayh${i}">${day1State.order[i].map(j=>`<label class="opt ${d?(j===0?'good':on===j?'bad':''):''}"><input type="radio" name="dayr${i}" value="${j}" onchange="day1Pick(${i},${j})" ${on===j?'checked':''} ${d?'disabled':''}><span>${v.opts[j]}</span>${d&&j===0?'<b>✓ Correct answer</b>':d&&on===j?'<b>✕ Incorrect</b>':''}</label>`).join('')}</div>${d?`<div class="hint"><strong>Why</strong> · ${v.why}</div>`:'<div class="hint" aria-live="polite"></div>'}</section>`
+}
+function day1Jump(i){$(i<0?'daypanel':'dayq'+i)?.scrollIntoView({block:'start'})}
+function day1Render(){
+ const d=day1State.submitted,n=day1Score()
+ app.innerHTML=`<button class="plain back" onclick="home()">← All days</button><div class="title between"><div><h2>Day 1</h2><p>Healthcare Basics &amp; RCM Cycle · 50 MCQs</p></div>${d?'':'<button class="secondary" onclick="day1Retry()">Start over ↻</button>'}</div>${d?`<section class="summary ${n>=45?'good':'bad'}"><div><h2>${n>=45?'Passed':'Failed'} · ${n*2}%</h2>${n} correct · ${50-n} wrong · Best ${day1State.best*2}%</div><div class="row">${n<50?`<button class="secondary" onclick="day1OnlyWrong=!day1OnlyWrong;day1Render()">${day1OnlyWrong?'Show all':'Review mistakes'}</button>`:''}<button class="secondary" onclick="day1Retry()">Try again</button></div></section>`:''}<div class="mobile between" id="daymobile"></div><div class="layout"><div>${day1State.ids.map(day1Question).join('')}<button class="main wide" onclick="${d?'scrollTo(0,0)':'day1Finish()'}">${d?'Back to results':'Submit answers →'}</button></div><aside id="daypanel"></aside></div>`
+ day1Update();scrollTo(0,0)
+}
+function day1Update(){
+ const d=day1State.submitted,n=day1Answered(),sc=day1Score()
+ $('daymobile').innerHTML=(d?sc*2+'% · Review':n+'/50 answered')+'<button class="secondary" onclick="day1Jump(-1)">Questions ↓</button>'
+ $('daypanel').innerHTML='<h3>'+(d?'Answer review':n+' of 50 answered')+'</h3>'+bar(d?sc:n)+'<div class="grid">'+day1State.ids.map((_,i)=>d&&day1OnlyWrong&&day1State.answers[i]===0?'':`<button class="${d?(day1State.answers[i]===0?'good':'bad'):Number.isInteger(day1State.answers[i])?'done':''}" onclick="day1Jump(${i})">${i+1}</button>`).join('')+'</div>'+(d?'<button class="secondary wide" onclick="scrollTo(0,0)">Back to results</button>':'<p>45 correct to pass. Answer all 50 questions before submitting.</p><button class="main wide" onclick="day1Finish()">Submit answers →</button>')
+}
+function day1Pick(i,j){if(day1State.submitted)return;day1State.answers[i]=j;const el=$('dayq'+i);el.classList.remove('missing');el.querySelector('.hint').textContent=day1Save()?'':'Browser storage unavailable; progress may not resume.';day1Update()}
+function day1Finish(){
+ const i=day1State.ids.findIndex((_,k)=>!Number.isInteger(day1State.answers[k]))
+ if(i>=0){const el=$('dayq'+i);el.classList.add('missing');el.querySelector('.hint').textContent='Choose an answer before submitting.';day1Jump(i);el.querySelector('input').focus({preventScroll:true});return}
+ day1State.submitted=true;day1State.best=Math.max(day1State.best,day1Score());day1Save();day1Render()
+}
+function day1Retry(){if(!day1State.submitted&&day1Answered()>0&&!confirm('Clear your current Day 1 answers and shuffle the questions?'))return;day1State=day1New(day1State.best);day1OnlyWrong=false;day1Save();day1Render()}
