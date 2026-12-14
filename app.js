@@ -2932,12 +2932,49 @@ day1Bank.push(...[
   "why": "The two categories in the handwritten notes describe functions; actual coding and reimbursement rules depend on context. | Study basis: handwritten MOD notes; applied examples where relevant."
  }
 ]);
+// Starred revision assessment: selected Day 1 through Day 2 Part II questions, plus CMS-1500 note details.
+day1Bank.push(...[
+ {
+  "topic": "CMS-1500",
+  "q": "How many numbered blocks are on the CMS-1500 professional claim form?",
+  "opts": [
+   "33",
+   "24",
+   "12",
+   "6"
+  ],
+  "why": "Your starred handwritten note on page 5 lists 33 numbered blocks, some with subfields."
+ },
+ {
+  "topic": "CMS-1500",
+  "q": "How many procedure/service lines can be entered on a single paper CMS-1500 form?",
+  "opts": [
+   "6",
+   "12",
+   "33",
+   "24"
+  ],
+  "why": "Your starred note on page 5 lists six CPT/service lines on the paper CMS-1500 form."
+ },
+ {
+  "topic": "CMS-1500",
+  "q": "How many diagnosis codes can be listed in item 21 of the current CMS-1500 form?",
+  "opts": [
+   "12",
+   "6",
+   "33",
+   "24"
+  ],
+  "why": "Your starred note on page 5 lists twelve DX codes; the form accommodates up to twelve diagnosis entries."
+ }
+]);
 const dayModules=[
  {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i)},
  {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:Array.from({length:50},(_,i)=>day2Part1Start+i)},
  {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:Array.from({length:50},(_,i)=>day2Part2Start+i)},
  {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:Array.from({length:50},(_,i)=>day3Part1Start+i)},
- {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:'5-v2',ids:[...day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i),...Array.from({length:40},(_,i)=>day3Part2ExtraStart+i)]}
+ {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:'5-v2',ids:[...day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i),...Array.from({length:40},(_,i)=>day3Part2ExtraStart+i)]},
+ {label:'Strat IMP',title:'Star-marked topics: Day 1 to Day 2 Part II',key:'star-imp-v1',ids:[43,154,60,61,62,63,65,68,71,72,76,77,79,80,81,82,84,85,89,90,92,94,95,98,99,100,101,104,105,107,108,109,110,111,112,118,120,124,125,126,128,132,133,137,138,143,145,250,251,252]}
 ];
 let day1State,day1OnlyWrong=false,dayPart=0;
 function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+dayModules[i].key}
