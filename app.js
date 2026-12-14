@@ -1936,11 +1936,564 @@ day1Bank.push(...[
   "why": "An individual plan is coverage obtained directly rather than through an employer group; this is a supplemental plan-type definition. | Study basis: BRCM (1), p. 1; Day2-II, pp. 4 and 7; HealthCare.gov group health plan glossary."
  }
 ]);
+const day3Part1Start=day1Bank.length;
+day1Bank.push(...[
+ {
+  "topic": "Patient types and COB",
+  "q": "Which two patient types are listed in your Day 3 notes?",
+  "opts": [
+   "New and established patients",
+   "Primary and secondary patients",
+   "Inpatient and payer",
+   "Beneficiary and insurer"
+  ],
+  "why": "The notes list new and established patients. | Study basis: handwritten notes pp. 13."
+ },
+ {
+  "topic": "Patient types and COB",
+  "q": "What does COB stand for?",
+  "opts": [
+   "Coordination of Benefits",
+   "Calculation of Billing",
+   "Contract of Benefits",
+   "Claim Order Balance"
+  ],
+  "why": "COB determines the coordination of benefits when more than one insurance plan is involved. | Study basis: handwritten notes pp. 13."
+ },
+ {
+  "topic": "Patient types and COB",
+  "q": "What is the main purpose of COB when a patient has multiple insurance plans?",
+  "opts": [
+   "Determine the order and coordination of payer benefits",
+   "Increase the billed charge",
+   "Change the diagnosis",
+   "Replace the date of service"
+  ],
+  "why": "COB helps establish which plan processes the claim first and how benefits coordinate. | Study basis: handwritten notes pp. 13."
+ },
+ {
+  "topic": "Patient types and COB",
+  "q": "Which insurance plan normally processes the claim first under the established COB order?",
+  "opts": [
+   "Primary insurance",
+   "Secondary insurance",
+   "Tertiary insurance",
+   "Any plan chosen by the patient"
+  ],
+  "why": "Primary insurance is first in the established payer order. | Study basis: handwritten notes pp. 13."
+ },
+ {
+  "topic": "Patient types and COB",
+  "q": "Which payer ordinarily reviews the claim after primary insurance has processed it?",
+  "opts": [
+   "Secondary insurance",
+   "Tertiary insurance",
+   "Primary insurance again",
+   "The patient's employer automatically"
+  ],
+  "why": "Secondary insurance follows the primary payer, subject to coverage rules. | Study basis: handwritten notes pp. 13."
+ },
+ {
+  "topic": "Patient types and COB",
+  "q": "A patient has three active policies and the first two have processed the claim. Which plan is next under the established order?",
+  "opts": [
+   "Tertiary insurance",
+   "Primary insurance",
+   "Secondary insurance",
+   "A fourth insurance policy"
+  ],
+  "why": "Tertiary insurance is the third payer in the coordination order. | Study basis: handwritten notes pp. 13."
+ },
+ {
+  "topic": "Patient types and COB",
+  "q": "Which sequence correctly represents the three payer priorities in the notes?",
+  "opts": [
+   "Primary, secondary, tertiary",
+   "Tertiary, primary, secondary",
+   "Secondary, tertiary, primary",
+   "Primary, tertiary, secondary"
+  ],
+  "why": "The notes list primary, secondary and tertiary in that order. | Study basis: handwritten notes pp. 13."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "What does EOB mean in payment posting?",
+  "opts": [
+   "Explanation of Benefits",
+   "Electronic Order of Billing",
+   "Estimate of Balance",
+   "End of Benefits"
+  ],
+  "why": "An EOB explains the payer's claim processing and benefit decision. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "What does ERA stand for in the remittance workflow?",
+  "opts": [
+   "Electronic Remittance Advice",
+   "Electronic Revenue Account",
+   "Estimated Reimbursement Amount",
+   "Eligibility Review Advice"
+  ],
+  "why": "ERA is the electronic remittance sent to providers with claim processing information. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "Which code type gives the reason for a claim payment adjustment?",
+  "opts": [
+   "CARC — Claim Adjustment Reason Code",
+   "RARC — diagnosis code",
+   "CPT — payment group code",
+   "POS — adjustment reason"
+  ],
+  "why": "CARCs explain the reasons for differences between billed and processed amounts. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "Which code type provides further explanation of a remittance adjustment?",
+  "opts": [
+   "RARC — Remittance Advice Remark Code",
+   "CPT — Current Procedural Terminology",
+   "ICD — diagnosis classification",
+   "PTAN — provider identification"
+  ],
+  "why": "RARCs can supplement the adjustment reason with additional information. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "What does CO-16 commonly indicate on a remittance?",
+  "opts": [
+   "Missing information or a submission/billing error",
+   "Deductible applied",
+   "Filing time expired",
+   "Benefit maximum reached"
+  ],
+  "why": "CARC 16 relates to missing information or billing/submission errors; consult the accompanying remark code for details. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "Which adjustment reason identifies that the benefit maximum for the relevant period or occurrence has been reached?",
+  "opts": [
+   "CO-119",
+   "CO-16",
+   "PR-2",
+   "CO-29"
+  ],
+  "why": "CARC 119 identifies the applicable benefit maximum being reached. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "What does the group code CO indicate?",
+  "opts": [
+   "Contractual obligation",
+   "Coinsurance only",
+   "Coordination order",
+   "Cash outstanding"
+  ],
+  "why": "CO assigns an adjustment to the provider under the applicable contractual or regulatory obligation. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "EOB, ERA and adjustment codes",
+  "q": "Which pairing of patient responsibility codes is correct?",
+  "opts": [
+   "PR-1 deductible, PR-2 coinsurance, PR-3 copay",
+   "PR-1 copay, PR-2 deductible, PR-3 coinsurance",
+   "PR-1 denial, PR-2 write-off, PR-3 premium",
+   "PR-1 coinsurance, PR-2 copay, PR-3 deductible"
+  ],
+  "why": "The standardized CARCs 1, 2 and 3 identify deductible, coinsurance and copayment respectively; PR indicates patient responsibility. | Study basis: handwritten notes pp. 13–14."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "What does BA represent on an EOB worksheet?",
+  "opts": [
+   "Billed Amount",
+   "Balance Adjustment",
+   "Benefits Authorization",
+   "Bank Amount"
+  ],
+  "why": "BA is the provider's charge for the service. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "What is the Allowed Amount (AA) in payment posting?",
+  "opts": [
+   "The amount recognized or approved by the plan for the service",
+   "The total premium paid by a patient",
+   "The amount always deposited by the insurer",
+   "The amount charged for every unrelated visit"
+  ],
+  "why": "The allowed amount is the amount recognized for the service; it is not necessarily the actual payer payment. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "What does Paid Amount (PA) represent?",
+  "opts": [
+   "The amount the payer actually pays for the claim or service",
+   "The original billed charge",
+   "The full patient deductible",
+   "The amount of a provider's fee reduction"
+  ],
+  "why": "PA is the actual payer payment in the notes. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "What is a contractual adjustment?",
+  "opts": [
+   "The amount adjusted under the applicable provider-payer fee agreement",
+   "The patient's monthly premium",
+   "A second payment from the insurer",
+   "A new charge for the same service"
+  ],
+  "why": "For the simple contracted claim examples, CA is the difference between billed and allowed amounts. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "Which term describes a fixed dollar amount the patient pays for a covered visit, when required by the plan?",
+  "opts": [
+   "Copay",
+   "Coinsurance",
+   "Contractual adjustment",
+   "Premium refund"
+  ],
+  "why": "Copay is a fixed cost-sharing amount. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "Which term describes a percentage of the covered cost shared by the patient?",
+  "opts": [
+   "Coinsurance",
+   "Copay",
+   "Contractual write-off",
+   "Electronic remittance"
+  ],
+  "why": "Coinsurance is percentage-based cost sharing. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "What is a deductible?",
+  "opts": [
+   "An amount the patient pays for applicable covered services before the plan begins sharing those costs",
+   "A fixed monthly premium",
+   "A discount owed by the provider on every claim",
+   "The insurer's final payment"
+  ],
+  "why": "A deductible must be met for services subject to it, according to the plan. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "Which four deductible categories are written in the notes?",
+  "opts": [
+   "In-network, out-of-network, individual and family",
+   "Primary, secondary, tertiary and federal",
+   "Copay, coinsurance, premium and billed amount",
+   "New, established, inpatient and outpatient"
+  ],
+  "why": "Page 16 lists these four deductible categories. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "Which amounts commonly contribute to a patient's out-of-pocket cost sharing for covered services?",
+  "opts": [
+   "Deductible, copay and coinsurance",
+   "Provider contractual adjustments and payroll",
+   "Insurer's administrative costs",
+   "The full billed charge on every claim"
+  ],
+  "why": "The notes identify deductible, copay and coinsurance as out-of-pocket costs. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "Payment amounts and cost sharing",
+  "q": "What is the contracted rate?",
+  "opts": [
+   "An agreed reimbursement rate between a provider and payer",
+   "The member's monthly premium",
+   "The date a claim is submitted",
+   "The amount always owed by the patient"
+  ],
+  "why": "A contracted rate reflects an applicable agreement; in-network providers typically have such arrangements. | Study basis: handwritten notes pp. 14–16."
+ },
+ {
+  "topic": "EFT, zero pay, denial, appeal and write-off",
+  "q": "Which term describes electronically transferring insurance payment funds to the provider?",
+  "opts": [
+   "EFT — Electronic Funds Transfer",
+   "ERA — Electronic Remittance Advice",
+   "EOB — Explanation of Benefits",
+   "COB — Coordination of Benefits"
+  ],
+  "why": "EFT transfers money electronically; ERA communicates payment and adjustment information. | Study basis: handwritten notes pp. 16."
+ },
+ {
+  "topic": "EFT, zero pay, denial, appeal and write-off",
+  "q": "What does zero pay mean in the handwritten payment posting examples?",
+  "opts": [
+   "The payer paid zero dollars",
+   "The billed amount must be zero",
+   "The patient has no responsibility in every case",
+   "The claim must be deleted"
+  ],
+  "why": "Zero pay means there is no payer payment; the reason needs to be reviewed. | Study basis: handwritten notes pp. 16."
+ },
+ {
+  "topic": "EFT, zero pay, denial, appeal and write-off",
+  "q": "What distinguishes a denial from a covered claim paid at zero because of deductible?",
+  "opts": [
+   "A denial is a refusal of payment for a stated reason; a deductible allocation may be covered",
+   "Every zero payment is necessarily a denial",
+   "A denial always means a full payer payment",
+   "A deductible always means the claim was rejected"
+  ],
+  "why": "A covered claim can have zero insurer payment because its allowed amount is allocated to deductible. | Study basis: handwritten notes pp. 16."
+ },
+ {
+  "topic": "EFT, zero pay, denial, appeal and write-off",
+  "q": "What is an appeal in the claims process?",
+  "opts": [
+   "A request for the payer to reconsider its decision",
+   "Posting a duplicate payment",
+   "Increasing the original charge without review",
+   "Transferring funds to the provider"
+  ],
+  "why": "An appeal asks the payer to reconsider a claim determination. | Study basis: handwritten notes pp. 16."
+ },
+ {
+  "topic": "EFT, zero pay, denial, appeal and write-off",
+  "q": "What should a representative check before submitting an appeal?",
+  "opts": [
+   "The payer's applicable appeal requirements and deadline",
+   "Only the patient's age",
+   "The number of other patients treated",
+   "The provider's next appointment time"
+  ],
+  "why": "Your notes say appeals have a time period; the actual requirements vary by payer. | Study basis: handwritten notes pp. 16."
+ },
+ {
+  "topic": "EFT, zero pay, denial, appeal and write-off",
+  "q": "What is a write-off in payment posting?",
+  "opts": [
+   "An authorized adjustment removing an amount that will not be collected",
+   "A new billed charge",
+   "The amount of cash received",
+   "A patient appointment confirmation"
+  ],
+  "why": "A write-off removes a balance under the applicable adjustment rules; it is not an automatic action for every unpaid claim. | Study basis: handwritten notes pp. 16."
+ },
+ {
+  "topic": "EFT, zero pay, denial, appeal and write-off",
+  "q": "A payer reports CO-29 and zero payment because filing time expired. Which classification best fits?",
+  "opts": [
+   "A timely-filing denial",
+   "An ordinary deductible allocation",
+   "A full insurance payment",
+   "A patient premium"
+  ],
+  "why": "CARC 29 identifies expired filing time; a zero payment with this reason differs from zero pay due to a deductible. | Study basis: handwritten notes pp. 16."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "Which formula gives contractual adjustment (CA) in a simple contracted claim?",
+  "opts": [
+   "BA − AA",
+   "AA − PA",
+   "PA + PR",
+   "BA + AA"
+  ],
+  "why": "CA = billed amount minus allowed amount. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "Which formula calculates allowed amount when BA and CA are known?",
+  "opts": [
+   "BA − CA",
+   "BA + CA",
+   "PA − PR",
+   "CA − BA"
+  ],
+  "why": "AA = BA − CA. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "Which formula gives billed amount when AA and CA are known?",
+  "opts": [
+   "AA + CA",
+   "AA − CA",
+   "PA − PR",
+   "CA − AA"
+  ],
+  "why": "BA = AA + CA. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "For a simple covered claim with no other adjustments, which formula gives allowed amount?",
+  "opts": [
+   "PA + PR",
+   "PA − PR",
+   "BA + CA",
+   "CA − PR"
+  ],
+  "why": "AA = PA + PR under the stated simplified assumptions. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "For the same simple covered claim, which equation balances the billed amount?",
+  "opts": [
+   "PA + PR + CA",
+   "PA − PR − CA",
+   "AA + PR + PA",
+   "BA + AA + CA"
+  ],
+  "why": "BA = PA + PR + CA. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "With no other adjustments or payer payments, which formula calculates patient responsibility?",
+  "opts": [
+   "AA − PA",
+   "BA − PA",
+   "CA + PA",
+   "AA + PA"
+  ],
+  "why": "PR = AA − PA in a simple covered claim; do not use blindly for denied claims. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "With no other adjustments, which formula calculates payer paid amount?",
+  "opts": [
+   "AA − PR",
+   "AA + PR",
+   "BA − PR",
+   "CA − PR"
+  ],
+  "why": "PA = AA − PR in the simple worksheet. The last handwritten line is unclear; this follows algebraically from AA = PA + PR. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "BA is $600 and AA is $450. What is the contractual adjustment?",
+  "opts": [
+   "$150",
+   "$450",
+   "$1,050",
+   "$250"
+  ],
+  "why": "CA = 600 − 450 = 150. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "BA is $800 and CA is $260. What is AA?",
+  "opts": [
+   "$540",
+   "$1,060",
+   "$460",
+   "$260"
+  ],
+  "why": "AA = 800 − 260 = 540. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "AA is $370 and CA is $130. What is BA?",
+  "opts": [
+   "$500",
+   "$240",
+   "$370",
+   "$130"
+  ],
+  "why": "BA = 370 + 130 = 500. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "AA is $450 and the patient's coinsurance is 20% of AA. No deductible or copay applies. What is the patient share?",
+  "opts": [
+   "$90",
+   "$360",
+   "$45",
+   "$450"
+  ],
+  "why": "PR = 450 × 20% = 90. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "AA is $450 and PR is $90. With no other adjustments, what is PA?",
+  "opts": [
+   "$360",
+   "$540",
+   "$90",
+   "$450"
+  ],
+  "why": "PA = 450 − 90 = 360. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "A covered claim has BA $500, AA $300 and PA $0; the entire allowed amount is allocated to deductible. What is PR?",
+  "opts": [
+   "$300",
+   "$500",
+   "$200",
+   "$0"
+  ],
+  "why": "The remittance assigns the $300 allowed amount to the patient deductible; CA is $200. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "A covered claim has BA $950, AA $700 and PA $560. The only remaining allowed amount is patient cost sharing. What is PR?",
+  "opts": [
+   "$140",
+   "$390",
+   "$250",
+   "$560"
+  ],
+  "why": "PR = 700 − 560 = 140. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "An EOB lists PA $280, PR $70 and CA $150. Under the simple balancing equation, what is BA?",
+  "opts": [
+   "$500",
+   "$350",
+   "$430",
+   "$200"
+  ],
+  "why": "BA = 280 + 70 + 150 = 500. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "AA is $200. The plan allocates $40 to deductible and $20 to copay, with no other cost sharing or adjustments. What is PA?",
+  "opts": [
+   "$140",
+   "$160",
+   "$180",
+   "$60"
+  ],
+  "why": "PR = 40 + 20 = 60; PA = 200 − 60 = 140. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "BA is $1,000, AA is $600 and PA is $480. All remaining allowed dollars are assigned to the patient. Which pair is correct?",
+  "opts": [
+   "CA $400 and PR $120",
+   "CA $520 and PR $480",
+   "CA $120 and PR $400",
+   "CA $600 and PR $520"
+  ],
+  "why": "CA = 1,000 − 600 = 400; PR = 600 − 480 = 120. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ },
+ {
+  "topic": "EOB formulas and calculations",
+  "q": "A claim has BA $700 and an insurer payment of $0 due to CO-29. Can the representative simply calculate patient responsibility as BA minus PA?",
+  "opts": [
+   "No; check adjustment codes and applicable billing rules before assigning a patient balance",
+   "Yes, always bill the entire $700 to the patient",
+   "Yes, automatically assign a $700 copay",
+   "No, because the insurer must always pay $700"
+  ],
+  "why": "The simplified EOB equations do not assign financial responsibility on a denial. Use the remittance and applicable rules. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
+ }
+]);
 const dayModules=[
  {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i)},
  {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:Array.from({length:50},(_,i)=>day2Part1Start+i)},
  {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:Array.from({length:50},(_,i)=>day2Part2Start+i)},
- {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:[]},
+ {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:Array.from({length:50},(_,i)=>day3Part1Start+i)},
  {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:5,ids:day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i)}
 ];
 let day1State,day1OnlyWrong=false,dayPart=0;
