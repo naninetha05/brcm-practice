@@ -134,6 +134,7 @@ function drawStandings(rows){
  }
 }
 async function showBoard(){
+ if(!session)return
  const ticket=++boardRequest
  clearTimeout(refreshTimer)
  if(!board.open){board.showModal();$('standing').textContent='';board.scrollTop=0}
@@ -141,16 +142,18 @@ async function showBoard(){
  note.textContent='Updating…'
  try{
   await flushScores()
-  const res=await fetch(endpoint.replace('/scores','/assessments'),{
-   cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)
-  })
-  if(!res.ok)throw Error()
-  const rows=await res.json()
+  const rows=await api('standings',{session})
   if(!Array.isArray(rows))throw Error()
   if(ticket!==boardRequest||!board.open)return
   drawStandings(rows.filter(row=>row.source==='current'))
   note.textContent=pendingScores.size?'Your score is waiting to sync.':'Shared across all devices'
- }catch{
+ }catch(error){
+  if(ticket===boardRequest&&/log in/i.test(error.message)){
+   $('standing').textContent=''
+   note.textContent='Please log in again to see the scoreboard.'
+   boardRequest++
+   return
+  }
   if(ticket===boardRequest)note.textContent='Could not update rankings. Try Refresh.'
  }finally{
   if(ticket===boardRequest&&board.open)refreshTimer=setTimeout(()=>{if(board.open)showBoard()},12000)
@@ -165,7 +168,7 @@ window.addEventListener('storage',event=>{
   if(board.open)showBoard()
  }
 })
-function openSharedLink(){if(location.hash==='#scoreboard')showBoard()}
+function openSharedLink(){if(session&&location.hash==='#scoreboard')showBoard()}
 window.addEventListener('hashchange',openSharedLink)
 $('board').addEventListener('close',()=>{
  if(location.hash==='#scoreboard')history.replaceState(null,'',location.pathname+location.search)
