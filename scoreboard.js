@@ -29,10 +29,11 @@ function loadSavedScores(){
  const imports=new Map()
  if(Array.isArray(rows)){
   for(const row of rows){
-   if(typeof row?.id!=='string'||nameKey(row.id)!==nameKey(user))continue
+   const id=row?.id??row?.name
+   if(typeof id!=='string'||nameKey(id)!==nameKey(user))continue
    for(const key of moduleKeys()){
     const n=row.modules?.[key]
-    if(isScore(n))imports.set(key,n)
+    if(isScore(n))imports.set(key,Math.max(n,imports.get(key)??0))
    }
   }
  }
@@ -48,7 +49,9 @@ function loadSavedScores(){
   if(saved.submission){
    const e={kind:'submit',module:key,answers,...saved.submission}
    if(validSubmission(e))pendingScores.set(e.id,e)
-  }else if(!imports.has(key)){
+  }else if(!imports.has(key)&&i===0&&saved.ids.includes(250)){
+   // The revised Day 1 question was introduced after the six-folder release.
+   // Other unversioned drafts alone cannot establish the assessment season.
    imports.set(key,answers.filter(n=>n===0).length)
   }
  })
@@ -116,36 +119,24 @@ function flushScores(){
 function drawStandings(rows){
  const target=$('standing')
  if(!rows.length){
-  target.textContent='No submissions yet. Complete any assessment to join the Top 25.'
+  target.textContent='No submissions yet. Complete any assessment to join the scoreboard.'
   return
  }
  target.innerHTML='<table><thead><tr><th>#</th><th>Player</th><th>Answered</th><th>Score / 300</th><th>Accuracy</th></tr></thead><tbody></tbody></table>'
  const body=target.querySelector('tbody')
  const medals=['🥇 1','🥈 2','🥉 3']
- for(const [i,row] of rows.slice(0,25).entries()){
+ for(const [i,row] of rows.entries()){
   const tr=body.insertRow()
   if(i<3)tr.className='rank-'+(i+1)
   for(const val of [medals[i]||i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%']){
    tr.insertCell().textContent=val
   }
-  if(row.source==='earlier'){
-   const tag=document.createElement('small')
-   tag.className='prior-score'
-   tag.textContent='Earlier quiz'
-   tr.cells[1].appendChild(tag)
-  }
- }
- if(rows.some(r=>r.source==='earlier')){
-  const note=document.createElement('p')
-  note.className='score-note'
-  note.textContent='Earlier quiz scores stay visible until the player syncs a six-folder result. To bring in a saved score, sign in on the browser where you earned it.'
-  target.appendChild(note)
  }
 }
 async function showBoard(){
  const ticket=++boardRequest
  clearTimeout(refreshTimer)
- if(!board.open){board.showModal();$('standing').textContent=''}
+ if(!board.open){board.showModal();$('standing').textContent='';board.scrollTop=0}
  const note=$('boardStatus')
  note.textContent='Updating…'
  try{
@@ -157,12 +148,26 @@ async function showBoard(){
   const rows=await res.json()
   if(!Array.isArray(rows))throw Error()
   if(ticket!==boardRequest||!board.open)return
-  drawStandings(rows)
+  drawStandings(rows.filter(row=>row.source==='current'))
   note.textContent=pendingScores.size?'Your score is waiting to sync.':'Shared across all devices'
  }catch{
   if(ticket===boardRequest)note.textContent='Could not update rankings. Try Refresh.'
  }finally{
-  if(ticket===boardRequest&&board.open)refreshTimer=setTimeout(()=>{if(board.open)showBoard()},30000)
+  if(ticket===boardRequest&&board.open)refreshTimer=setTimeout(()=>{if(board.open)showBoard()},12000)
  }
 }
 $('board').addEventListener('close',()=>{clearTimeout(refreshTimer);boardRequest++})
+
+// A tab with an older build may still publish a six-folder result locally.
+window.addEventListener('storage',event=>{
+ if(session&&event.key===localBoardKey){
+  loadSavedScores()
+  if(board.open)showBoard()
+ }
+})
+function openSharedLink(){if(location.hash==='#scoreboard')showBoard()}
+window.addEventListener('hashchange',openSharedLink)
+$('board').addEventListener('close',()=>{
+ if(location.hash==='#scoreboard')history.replaceState(null,'',location.pathname+location.search)
+})
+openSharedLink()
