@@ -2932,7 +2932,7 @@ day1Bank.push(...[
   "why": "The two categories in the handwritten notes describe functions; actual coding and reimbursement rules depend on context. | Study basis: handwritten MOD notes; applied examples where relevant."
  }
 ]);
-// Starred revision assessment: selected Day 1 through Day 2 Part II questions, plus CMS-1500 note details.
+// Starred revision assessment: selected questions across all five modules, plus CMS-1500 note details.
 day1Bank.push(...[
  {
   "topic": "CMS-1500",
@@ -2974,7 +2974,7 @@ const dayModules=[
  {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:Array.from({length:50},(_,i)=>day2Part2Start+i)},
  {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:Array.from({length:50},(_,i)=>day3Part1Start+i)},
  {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:'5-v2',ids:[...day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i),...Array.from({length:40},(_,i)=>day3Part2ExtraStart+i)]},
- {label:'Strat IMP',title:'Star-marked topics: Day 1 to Day 2 Part II',key:'star-imp-v1',ids:[43,154,60,61,62,63,65,68,71,72,76,77,79,80,81,82,84,85,89,90,92,94,95,98,99,100,101,104,105,107,108,109,110,111,112,118,120,124,125,126,128,132,133,137,138,143,145,250,251,252]}
+ {label:'Strat IMP',title:'Star-marked topics: Day 1 to Day 3 Part II',key:'star-imp-v2',ids:[43,250,251,252,60,61,62,63,68,71,72,79,80,81,82,90,92,98,100,108,154,111,118,124,125,128,132,137,143,166,169,170,171,172,179,181,185,187,188,190,202,208,210,224,225,226,54,56,57,58]}
 ];
 let day1State,day1OnlyWrong=false,dayPart=0;
 function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+dayModules[i].key}
