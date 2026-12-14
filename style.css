@@ -139,3 +139,12 @@ form{margin-top:22px}.eyebrow{font-size:10px}
 #standing td:nth-child(4){font-weight:800;color:#087154}
 #standing :is(td,th):nth-child(2){text-align:left;width:36%}
 @media(max-width:540px){#board{padding:14px}#board h2{font-size:25px}#standing th{font-size:12px;padding:9px 2px}#standing td{font-size:14px;padding:10px 2px}#leaders{padding:8px;gap:4px}#standing table{table-layout:fixed}#standing th{overflow-wrap:anywhere}#standing th:first-child{width:8%}#standing th:nth-child(2){width:26%}#standing th:nth-child(3){width:25%}}
+
+/* Medal highlights for the top three ranked players. */
+#standing tbody tr.rank-1{background:#fff0b8;color:#654500}
+#standing tbody tr.rank-2{background:#e8edf4;color:#35445b}
+#standing tbody tr.rank-3{background:#f8dcc7;color:#783d20}
+#standing tbody tr:is(.rank-1,.rank-2,.rank-3) td:first-child{font-weight:900;white-space:nowrap}
+#standing tbody tr:is(.rank-1,.rank-2,.rank-3) td:nth-child(2){font-weight:800}
+#board .board-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:540px){#standing th:first-child{width:15%}#standing tbody tr:is(.rank-1,.rank-2,.rank-3) td:first-child{white-space:normal}}
