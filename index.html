@@ -4,9 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BRCM Practice Room</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="hero.css?v=9"></head>
 <body class="entering"><div id="intro"></div>
 <header><nav><button id="brand" class="plain" onclick="user?home():welcome()"><svg viewBox="0 0 46 46" width="42" height="42"><rect x="1" y="1" width="44" height="44" rx="14" fill="#384bea"/><path d="M18 8h10v10h10v10H28v10H18V28H8V18h10z" fill="white"/><path d="m15 22 6 6 12-13" fill="none" stroke="#384bea" stroke-width="4"/></svg>BRCM</button><button class="secondary" id="leaders" onclick="showBoard()"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Leaderboard</button><button class="plain" onclick="signOut()">Log out</button></nav><button id="syncStatus" class="plain" onclick="syncScores()" aria-live="polite">Saved</button></header>
-<dialog id="board" aria-labelledby="boardTitle"><div class="between"><div><div class="eyebrow">TOP 25</div><h2 id="boardTitle">Leaderboard</h2></div><button class="secondary" onclick="board.close()" aria-label="Close leaderboard">✕</button></div><p id="boardDescription">New assessment leaderboard · local to this browser.</p><div class="board-actions"><button class="secondary" onclick="showBoard()">Refresh new scores</button><button class="secondary" onclick="showLegacyBoard()">Previous shared scores</button></div><div id="standing" aria-live="polite"></div></dialog><main id="app"></main>
-<script src="questions.js?v=8"></script><script src="saved-attempts.js?v=4"></script><script src="app.js?v=24"></script><script type="module" src="hero.js?v=8"></script></body></html>
+<dialog id="board" aria-labelledby="boardTitle"><div class="between"><div><div class="eyebrow">TOP 25</div><h2 id="boardTitle">Leaderboard</h2></div><button class="secondary" onclick="board.close()" aria-label="Close leaderboard">✕</button></div><p id="boardDescription">New assessment leaderboard · local to this browser.</p><div class="board-actions"><button class="secondary" onclick="showBoard()">New Scoreboard</button><button class="secondary" onclick="showLegacyBoard()">Previous shared scores</button></div><div id="standing" aria-live="polite"></div></dialog><main id="app"></main>
+<script src="questions.js?v=8"></script><script src="saved-attempts.js?v=4"></script><script src="app.js?v=24"></script><script type="module" src="hero.js?v=8"></script><button id="backToTop" type="button" aria-label="Back to top of page" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>Back to top</button>
+<script>(()=>{
+ const button=document.getElementById('backToTop');
+ const update=()=>{button.hidden=window.scrollY<300};
+ window.addEventListener('scroll',update,{passive:true});
+ window.addEventListener('pageshow',update);
+ button.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+ update();
+})();</script>
+</body></html>
