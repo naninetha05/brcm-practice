@@ -831,31 +831,40 @@ day1Bank.push(...[
  }
 ]);
 const dayModules=[
- {label:'Day 1, Part I',title:'Selected Healthcare Basics',ids:day1Bank.slice(0,day1OriginalCount).map((q,i)=>q.topic!=='RCM cycle'?i:-1).filter(i=>i>=0)},
- {label:'Day 1, Part II',title:'RCM Cycle',ids:day1Bank.slice(0,day1OriginalCount).map((q,i)=>q.topic==='RCM cycle'?i:-1).filter(i=>i>=0)},
- {label:'Day 2, Part I',title:'Government Insurance',ids:[]},
- {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',ids:[]},
- {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',ids:[]},
- {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',ids:day1Bank.slice(day1OriginalCount).map((_,i)=>day1OriginalCount+i)}
+ {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i)},
+ {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:[]},
+ {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:[]},
+ {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:[]},
+ {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:5,ids:day1Bank.slice(day1OriginalCount).map((_,i)=>day1OriginalCount+i)}
 ];
 let day1State,day1OnlyWrong=false,dayPart=0;
-function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+i}
+function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+dayModules[i].key}
 function day1Valid(x,ids){return !!(x&&Array.isArray(x.ids)&&x.ids.length===ids.length&&new Set(x.ids).size===ids.length&&x.ids.every(id=>ids.includes(id))&&Array.isArray(x.order)&&x.order.length===ids.length&&x.order.every(a=>Array.isArray(a)&&a.length===4&&new Set(a).size===4&&a.every(j=>Number.isInteger(j)&&j>=0&&j<4))&&x.answers&&typeof x.answers==='object'&&Number.isFinite(x.best)&&x.best>=0&&x.best<=ids.length)}
 function day1Load(i=dayPart){
  const ids=dayModules[i].ids
  if(!ids.length)return null
- try{
-  const x=JSON.parse(localStorage.getItem(day1Key(i))||'null')
-  if(day1Valid(x,ids))return x
-  if(i>1)return null
-  const prev=JSON.parse(localStorage.getItem('brcm-day1-v1:'+user.toLowerCase())||'null')
-  if(!day1Valid(prev,day1Bank.slice(0,day1OriginalCount).map((_,j)=>j)))return null
-  const next={ids:[],order:[],answers:{},submitted:!!prev.submitted,best:0}
-  prev.ids.forEach((id,j)=>{if(ids.includes(id)){const k=next.ids.length;next.ids.push(id);next.order.push(prev.order[j]);if(Number.isInteger(prev.answers[j])&&prev.answers[j]>=0&&prev.answers[j]<4)next.answers[k]=prev.answers[j]}})
-  if(next.submitted&&Object.keys(next.answers).length!==ids.length)next.submitted=false
-  if(next.submitted)next.best=Object.values(next.answers).filter(a=>a===0).length
-  return next
- }catch{return null}
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+ const x=read(day1Key(i))
+ if(day1Valid(x,ids))return x
+ if(i!==0)return null
+ const prev=read('brcm-day1-v1:'+user.toLowerCase())
+ const original=day1Valid(prev,ids)?prev:null
+ const splitIds=[ids.filter(id=>day1Bank[id].topic!=='RCM cycle'),ids.filter(id=>day1Bank[id].topic==='RCM cycle')]
+ const split=splitIds.map((group,k)=>{const old=read('brcm-daypart-v1:'+user.toLowerCase()+':'+k);return day1Valid(old,group)?old:null})
+ if(!split.some(Boolean))return original
+ const parts=splitIds.map((group,k)=>{
+  const saved=split[k]||original
+  return {submitted:!!saved?.submitted,entries:group.map(id=>{
+   const j=saved?saved.ids.indexOf(id):-1
+   const answer=j>=0?saved.answers[j]:undefined
+   return {id,order:j>=0?saved.order[j].slice():shuffle([0,1,2,3]),answer:Number.isInteger(answer)&&answer>=0&&answer<4?answer:undefined}
+  })}
+ })
+ const entries=shuffle(parts.flatMap(p=>p.entries))
+ const next={ids:entries.map(e=>e.id),order:entries.map(e=>e.order),answers:{},submitted:parts.every(p=>p.submitted)&&entries.every(e=>e.answer!==undefined),best:original?.best||0}
+ entries.forEach((e,j)=>{if(e.answer!==undefined)next.answers[j]=e.answer})
+ if(next.submitted)next.best=Math.max(next.best,Object.values(next.answers).filter(a=>a===0).length)
+ return next
 }
 function day1Save(){try{localStorage.setItem(day1Key(),JSON.stringify(day1State));return true}catch{return false}}
 function day1New(best=0){const ids=shuffle(dayModules[dayPart].ids.slice());return {ids,order:ids.map(()=>shuffle([0,1,2,3])),answers:{},submitted:false,best}}
