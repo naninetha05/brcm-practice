@@ -15127,9 +15127,9 @@ function t1() {
     }
   }
   return /* @__PURE__ */ Rl.jsxs("div", { className: "room relative flex flex-col items-center justify-center overflow-hidden text-center", children: [
-    /* @__PURE__ */ Rl.jsx("span", { className: "signature liquid-glass", children: /* @__PURE__ */ Rl.jsx("span", { children: "~Nani" }) }),
     /* @__PURE__ */ Rl.jsx("video", { autoPlay: !0, loop: !0, muted: !0, playsInline: !0, className: "absolute inset-0 w-full h-full object-cover z-0", "aria-hidden": "true", src: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" }),
     /* @__PURE__ */ Rl.jsxs("div", { className: "relative z-10 flex flex-col items-center px-6", children: [
+      /* @__PURE__ */ Rl.jsx("span", { className: "signature liquid-glass", children: /* @__PURE__ */ Rl.jsx("span", { children: "~Nani" }) }),
       /* @__PURE__ */ Rl.jsx("div", { className: "animate-fade-rise text-xs tracking-[0.24em] font-medium", children: "BRCM PRACTICE ROOM" }),
       /* @__PURE__ */ Rl.jsxs("h1", { style: { fontFamily: "'Instrument Serif', serif" }, className: "animate-fade-rise text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] font-normal", children: [
         "Ready for",
