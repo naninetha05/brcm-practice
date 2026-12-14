@@ -717,13 +717,126 @@ const day1Bank = [
   "why": "AR follows payment posting to address outstanding balances."
  }
 ];
+const day1OriginalCount=day1Bank.length;
+day1Bank.push(...[
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which POS code identifies a physician's office?",
+  "opts": [
+   "11",
+   "12",
+   "21",
+   "23"
+  ],
+  "why": "POS 11 identifies an office."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A patient receives healthcare services at home. Which POS code applies?",
+  "opts": [
+   "12",
+   "11",
+   "22",
+   "24"
+  ],
+  "why": "POS 12 identifies home."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which POS code identifies an inpatient hospital?",
+  "opts": [
+   "21",
+   "22",
+   "23",
+   "24"
+  ],
+  "why": "POS 21 identifies an inpatient hospital."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which POS code identifies an on-campus outpatient hospital?",
+  "opts": [
+   "22",
+   "21",
+   "12",
+   "24"
+  ],
+  "why": "POS 22 identifies an on-campus outpatient hospital."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which POS code identifies a hospital emergency room?",
+  "opts": [
+   "23",
+   "22",
+   "11",
+   "24"
+  ],
+  "why": "POS 23 identifies a hospital emergency room."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which POS code identifies an ambulatory surgical center?",
+  "opts": [
+   "24",
+   "21",
+   "23",
+   "12"
+  ],
+  "why": "POS 24 identifies an ambulatory surgical center."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "What does a modifier add to a CPT code?",
+  "opts": [
+   "Additional information without changing the base CPT code",
+   "A new patient name",
+   "A different diagnosis",
+   "The insurance premium"
+  ],
+  "why": "Your notes explain that modifiers provide additional information without changing the base CPT code."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "In which block of the CMS-1500 form are modifiers entered?",
+  "opts": [
+   "24D",
+   "24B",
+   "24A",
+   "21"
+  ],
+  "why": "Your notes identify Block 24D for modifiers."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which two categories of modifiers are listed in the training notes?",
+  "opts": [
+   "Payment and informational modifiers",
+   "Primary and secondary modifiers",
+   "Inpatient and outpatient modifiers",
+   "Patient and provider modifiers"
+  ],
+  "why": "The notes distinguish payment modifiers and informational modifiers."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "A procedure needs extra information while retaining its original CPT code. What should be used?",
+  "opts": [
+   "An appropriate modifier",
+   "A new patient ID",
+   "An insurance premium",
+   "A payment receipt"
+  ],
+  "why": "A modifier supplies additional information about the procedure without replacing the base CPT code."
+ }
+]);
 const dayModules=[
- {label:'Day 1, Part I',title:'Selected Healthcare Basics',ids:day1Bank.map((q,i)=>q.topic!=='RCM cycle'?i:-1).filter(i=>i>=0)},
- {label:'Day 1, Part II',title:'RCM Cycle',ids:day1Bank.map((q,i)=>q.topic==='RCM cycle'?i:-1).filter(i=>i>=0)},
+ {label:'Day 1, Part I',title:'Selected Healthcare Basics',ids:day1Bank.slice(0,day1OriginalCount).map((q,i)=>q.topic!=='RCM cycle'?i:-1).filter(i=>i>=0)},
+ {label:'Day 1, Part II',title:'RCM Cycle',ids:day1Bank.slice(0,day1OriginalCount).map((q,i)=>q.topic==='RCM cycle'?i:-1).filter(i=>i>=0)},
  {label:'Day 2, Part I',title:'Government Insurance',ids:[]},
  {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',ids:[]},
  {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',ids:[]},
- {label:'Day 3, Part II',title:'Place of Service (POS)',ids:[]}
+ {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',ids:day1Bank.slice(day1OriginalCount).map((_,i)=>day1OriginalCount+i)}
 ];
 let day1State,day1OnlyWrong=false,dayPart=0;
 function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+i}
@@ -736,7 +849,7 @@ function day1Load(i=dayPart){
   if(day1Valid(x,ids))return x
   if(i>1)return null
   const prev=JSON.parse(localStorage.getItem('brcm-day1-v1:'+user.toLowerCase())||'null')
-  if(!day1Valid(prev,day1Bank.map((_,j)=>j)))return null
+  if(!day1Valid(prev,day1Bank.slice(0,day1OriginalCount).map((_,j)=>j)))return null
   const next={ids:[],order:[],answers:{},submitted:!!prev.submitted,best:0}
   prev.ids.forEach((id,j)=>{if(ids.includes(id)){const k=next.ids.length;next.ids.push(id);next.order.push(prev.order[j]);if(Number.isInteger(prev.answers[j])&&prev.answers[j]>=0&&prev.answers[j]<4)next.answers[k]=prev.answers[j]}})
   if(next.submitted&&Object.keys(next.answers).length!==ids.length)next.submitted=false
