@@ -63,6 +63,15 @@ function home(){
  const passed=dayModules.filter((m,i)=>m.ids.length&&Math.max(day1Load(i)?.best||0,reviews[m.key]?.correct||0)>=Math.ceil(m.ids.length*.9)).length
  app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose a day and part. Score at least 90% to pass.</p></div><div class="medal">${passed}/${dayModules.length}<small>passed</small></div></div>
  <div class="deck">`+dayModules.map((m,i)=>`<button class="folder c${i%5}" onclick="day1Open(${i})" aria-label="${m.label}: ${m.title}"><span class="tab" aria-hidden="true"></span><strong style="font-size:clamp(20px,2.8vw,32px);text-align:center">${m.label}</strong><small style="text-align:center;margin-top:8px">${m.title}</small><small style="margin-top:6px">${m.ids.length?m.ids.length+' MCQs':'Coming soon'}</small></button>`).join('')+`</div><p class="instructions">Your latest submitted score for each folder counts toward the shared scoreboard. Unfinished assessments stay on this browser.</p>`
+ document.querySelectorAll('.deck .folder').forEach((button,i)=>{
+  const m=dayModules[i]
+  if(!m.ids.length||(!Number.isInteger(reviews[m.key]?.correct)&&!day1Load(i)?.submitted))return
+  const stamp=document.createElement('span')
+  stamp.className='completed-stamp'
+  stamp.textContent='✓ Completed'
+  button.appendChild(stamp)
+  button.setAttribute('aria-label',button.getAttribute('aria-label')+', completed')
+ })
  $('who').textContent=user
  scrollTo(0,0)
 }
