@@ -59,10 +59,9 @@ window.addEventListener('online',syncScores)
 window.addEventListener('pagehide',syncScores)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)syncScores()})
 function home(){
- const p=day1Load()
- app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Day 1 · Healthcare Basics &amp; RCM Cycle · 45 of 50 to pass.</p></div><div class="medal">${p?.best>=45?1:0}/1<small>passed</small></div></div>
- <div class="deck"><button class="folder c0" onclick="day1Open()" aria-label="Day 1: Healthcare Basics and RCM Cycle, 50 questions"><span class="tab" aria-hidden="true"></span><strong style="font-size:clamp(28px,4vw,50px)">Day 1</strong><small>50 MCQs</small></button></div>
- <p class="instructions">Day 1 practice progress is saved in this browser for your account name. The shared leaderboard continues to show legacy scores only. ${p?.submitted?'Best score: '+p.best*2+'%.':p?'Resume your unfinished attempt.':''}</p>`
+ const passed=dayModules.filter((m,i)=>m.ids.length&&(day1Load(i)?.best||0)>=Math.ceil(m.ids.length*.9)).length
+ app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose a day and part. Score at least 90% to pass.</p></div><div class="medal">${passed}/${dayModules.length}<small>passed</small></div></div>
+ <div class="deck">`+dayModules.map((m,i)=>`<button class="folder c${i%5}" onclick="day1Open(${i})" aria-label="${m.label}: ${m.title}"><span class="tab" aria-hidden="true"></span><strong style="font-size:clamp(20px,2.8vw,32px);text-align:center">${m.label}</strong><small style="text-align:center;margin-top:8px">${m.title}</small><small style="margin-top:6px">${m.ids.length?m.ids.length+' MCQs':'Coming soon'}</small></button>`).join('')+`</div><p class="instructions">New day-wise progress is saved in this browser for your account name. The shared leaderboard still displays legacy scores.</p>`
  $('who').textContent=user
  scrollTo(0,0)
 }
@@ -718,29 +717,61 @@ const day1Bank = [
   "why": "AR follows payment posting to address outstanding balances."
  }
 ];
-let day1State,day1OnlyWrong=false;
-function day1Key(){return 'brcm-day1-v1:'+user.toLowerCase()}
-function day1Load(){try{const x=JSON.parse(localStorage.getItem(day1Key())||'null');if(x&&x.ids?.length===50&&x.order?.length===50&&x.answers&&x.ids.every((id)=>Number.isInteger(id)&&id>=0&&id<50))return x}catch{}return null}
+const dayModules=[
+ {label:'Day 1, Part I',title:'Selected Healthcare Basics',ids:day1Bank.map((q,i)=>q.topic!=='RCM cycle'?i:-1).filter(i=>i>=0)},
+ {label:'Day 1, Part II',title:'RCM Cycle',ids:day1Bank.map((q,i)=>q.topic==='RCM cycle'?i:-1).filter(i=>i>=0)},
+ {label:'Day 2, Part I',title:'Government Insurance',ids:[]},
+ {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',ids:[]},
+ {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',ids:[]},
+ {label:'Day 3, Part II',title:'Place of Service (POS)',ids:[]}
+];
+let day1State,day1OnlyWrong=false,dayPart=0;
+function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+i}
+function day1Valid(x,ids){return !!(x&&Array.isArray(x.ids)&&x.ids.length===ids.length&&new Set(x.ids).size===ids.length&&x.ids.every(id=>ids.includes(id))&&Array.isArray(x.order)&&x.order.length===ids.length&&x.order.every(a=>Array.isArray(a)&&a.length===4&&new Set(a).size===4&&a.every(j=>Number.isInteger(j)&&j>=0&&j<4))&&x.answers&&typeof x.answers==='object'&&Number.isFinite(x.best)&&x.best>=0&&x.best<=ids.length)}
+function day1Load(i=dayPart){
+ const ids=dayModules[i].ids
+ if(!ids.length)return null
+ try{
+  const x=JSON.parse(localStorage.getItem(day1Key(i))||'null')
+  if(day1Valid(x,ids))return x
+  if(i>1)return null
+  const prev=JSON.parse(localStorage.getItem('brcm-day1-v1:'+user.toLowerCase())||'null')
+  if(!day1Valid(prev,day1Bank.map((_,j)=>j)))return null
+  const next={ids:[],order:[],answers:{},submitted:!!prev.submitted,best:0}
+  prev.ids.forEach((id,j)=>{if(ids.includes(id)){const k=next.ids.length;next.ids.push(id);next.order.push(prev.order[j]);if(Number.isInteger(prev.answers[j])&&prev.answers[j]>=0&&prev.answers[j]<4)next.answers[k]=prev.answers[j]}})
+  if(next.submitted&&Object.keys(next.answers).length!==ids.length)next.submitted=false
+  if(next.submitted)next.best=Object.values(next.answers).filter(a=>a===0).length
+  return next
+ }catch{return null}
+}
 function day1Save(){try{localStorage.setItem(day1Key(),JSON.stringify(day1State));return true}catch{return false}}
-function day1New(best=0){return {ids:shuffle(Array.from({length:50},(_,i)=>i)),order:Array.from({length:50},()=>shuffle([0,1,2,3])),answers:{},submitted:false,best}}
-function day1Open(){day1State=day1Load()||day1New();day1OnlyWrong=false;day1Save();day1Render()}
+function day1New(best=0){const ids=shuffle(dayModules[dayPart].ids.slice());return {ids,order:ids.map(()=>shuffle([0,1,2,3])),answers:{},submitted:false,best}}
+function day1Open(i=0){
+ if(!dayModules[i])return
+ dayPart=i
+ const m=dayModules[i]
+ if(!m.ids.length){app.innerHTML=`<button class="plain back" onclick="home()">← All days</button><div class="title"><h2>${m.label}</h2><p>${m.title}</p></div><section class="summary"><div><h3>Coming soon</h3><p>The question bank for this part has not been added yet.</p></div><button class="secondary" onclick="home()">Back to all days</button></section>`;scrollTo(0,0);return}
+ day1State=day1Load()||day1New();day1OnlyWrong=false;day1Save();day1Render()
+}
 function day1Score(){return day1State.ids.filter((_,i)=>day1State.answers[i]===0).length}
 function day1Answered(){return day1State.ids.filter((_,i)=>Number.isInteger(day1State.answers[i])).length}
+function day1Percent(n,total){return (100*n/total).toFixed(2).replace(/\.?0+$/,'')}
+function day1Pass(){return Math.ceil(day1State.ids.length*.9)}
 function day1Question(id,i){
  const v=day1Bank[id],d=day1State.submitted,on=day1State.answers[i]
  if(d&&day1OnlyWrong&&on===0)return ''
- return `<section class="question c0" id="dayq${i}"><div class="between"><b>Q${String(i+1).padStart(2,'0')}</b><span class="kind">${v.topic}</span></div><h3 id="dayh${i}">${v.q}</h3><div class="choices" role="radiogroup" aria-labelledby="dayh${i}">${day1State.order[i].map(j=>`<label class="opt ${d?(j===0?'good':on===j?'bad':''):''}"><input type="radio" name="dayr${i}" value="${j}" onchange="day1Pick(${i},${j})" ${on===j?'checked':''} ${d?'disabled':''}><span>${v.opts[j]}</span>${d&&j===0?'<b>✓ Correct answer</b>':d&&on===j?'<b>✕ Incorrect</b>':''}</label>`).join('')}</div>${d?`<div class="hint"><strong>Why</strong> · ${v.why}</div>`:'<div class="hint" aria-live="polite"></div>'}</section>`
+ return `<section class="question c${dayPart%5}" id="dayq${i}"><div class="between"><b>Q${String(i+1).padStart(2,'0')}</b><span class="kind">${v.topic}</span></div><h3 id="dayh${i}">${v.q}</h3><div class="choices" role="radiogroup" aria-labelledby="dayh${i}">${day1State.order[i].map(j=>`<label class="opt ${d?(j===0?'good':on===j?'bad':''):''}"><input type="radio" name="dayr${i}" value="${j}" onchange="day1Pick(${i},${j})" ${on===j?'checked':''} ${d?'disabled':''}><span>${v.opts[j]}</span>${d&&j===0?'<b>✓ Correct answer</b>':d&&on===j?'<b>✕ Incorrect</b>':''}</label>`).join('')}</div>${d?`<div class="hint"><strong>Why</strong> · ${v.why}</div>`:'<div class="hint" aria-live="polite"></div>'}</section>`
 }
 function day1Jump(i){$(i<0?'daypanel':'dayq'+i)?.scrollIntoView({block:'start'})}
 function day1Render(){
- const d=day1State.submitted,n=day1Score()
- app.innerHTML=`<button class="plain back" onclick="home()">← All days</button><div class="title between"><div><h2>Day 1</h2><p>Healthcare Basics &amp; RCM Cycle · 50 MCQs</p></div>${d?'':'<button class="secondary" onclick="day1Retry()">Start over ↻</button>'}</div>${d?`<section class="summary ${n>=45?'good':'bad'}"><div><h2>${n>=45?'Passed':'Failed'} · ${n*2}%</h2>${n} correct · ${50-n} wrong · Best ${day1State.best*2}%</div><div class="row">${n<50?`<button class="secondary" onclick="day1OnlyWrong=!day1OnlyWrong;day1Render()">${day1OnlyWrong?'Show all':'Review mistakes'}</button>`:''}<button class="secondary" onclick="day1Retry()">Try again</button></div></section>`:''}<div class="mobile between" id="daymobile"></div><div class="layout"><div>${day1State.ids.map(day1Question).join('')}<button class="main wide" onclick="${d?'scrollTo(0,0)':'day1Finish()'}">${d?'Back to results':'Submit answers →'}</button></div><aside id="daypanel"></aside></div>`
+ const d=day1State.submitted,n=day1Score(),total=day1State.ids.length,pass=day1Pass(),m=dayModules[dayPart]
+ app.innerHTML=`<button class="plain back" onclick="home()">← All days</button><div class="title between"><div><h2>${m.label}</h2><p>${m.title} · ${total} MCQs</p></div>${d?'':'<button class="secondary" onclick="day1Retry()">Start over ↻</button>'}</div>${d?`<section class="summary ${n>=pass?'good':'bad'}"><div><h2>${n>=pass?'Passed':'Failed'} · ${day1Percent(n,total)}%</h2>${n} correct · ${total-n} wrong · Best ${day1Percent(day1State.best,total)}%</div><div class="row">${n<total?`<button class="secondary" onclick="day1OnlyWrong=!day1OnlyWrong;day1Render()">${day1OnlyWrong?'Show all':'Review mistakes'}</button>`:''}<button class="secondary" onclick="day1Retry()">Try again</button></div></section>`:''}<div class="mobile between" id="daymobile"></div><div class="layout"><div>${day1State.ids.map(day1Question).join('')}<button class="main wide" onclick="${d?'scrollTo(0,0)':'day1Finish()'}">${d?'Back to results':'Submit answers →'}</button></div><aside id="daypanel"></aside></div>`
  day1Update();scrollTo(0,0)
 }
 function day1Update(){
- const d=day1State.submitted,n=day1Answered(),sc=day1Score()
- $('daymobile').innerHTML=(d?sc*2+'% · Review':n+'/50 answered')+'<button class="secondary" onclick="day1Jump(-1)">Questions ↓</button>'
- $('daypanel').innerHTML='<h3>'+(d?'Answer review':n+' of 50 answered')+'</h3>'+bar(d?sc:n)+'<div class="grid">'+day1State.ids.map((_,i)=>d&&day1OnlyWrong&&day1State.answers[i]===0?'':`<button class="${d?(day1State.answers[i]===0?'good':'bad'):Number.isInteger(day1State.answers[i])?'done':''}" onclick="day1Jump(${i})">${i+1}</button>`).join('')+'</div>'+(d?'<button class="secondary wide" onclick="scrollTo(0,0)">Back to results</button>':'<p>45 correct to pass. Answer all 50 questions before submitting.</p><button class="main wide" onclick="day1Finish()">Submit answers →</button>')
+ const d=day1State.submitted,n=day1Answered(),sc=day1Score(),total=day1State.ids.length
+ $('daymobile').innerHTML=(d?day1Percent(sc,total)+'% · Review':n+'/'+total+' answered')+'<button class="secondary" onclick="day1Jump(-1)">Questions ↓</button>'
+ $('daypanel').innerHTML='<h3>'+(d?'Answer review':n+' of '+total+' answered')+'</h3><div class="bar"><i style="width:'+100*(d?sc:n)/total+'%"></i></div><div class="grid">'+day1State.ids.map((_,i)=>d&&day1OnlyWrong&&day1State.answers[i]===0?'':`<button class="${d?(day1State.answers[i]===0?'good':'bad'):Number.isInteger(day1State.answers[i])?'done':''}" onclick="day1Jump(${i})">${i+1}</button>`).join('')+'</div>'+(d?'<button class="secondary wide" onclick="scrollTo(0,0)">Back to results</button>':'<p>'+day1Pass()+' correct to pass. Answer all '+total+' questions before submitting.</p><button class="main wide" onclick="day1Finish()">Submit answers →</button>')
 }
 function day1Pick(i,j){if(day1State.submitted)return;day1State.answers[i]=j;const el=$('dayq'+i);el.classList.remove('missing');el.querySelector('.hint').textContent=day1Save()?'':'Browser storage unavailable; progress may not resume.';day1Update()}
 function day1Finish(){
@@ -748,4 +779,4 @@ function day1Finish(){
  if(i>=0){const el=$('dayq'+i);el.classList.add('missing');el.querySelector('.hint').textContent='Choose an answer before submitting.';day1Jump(i);el.querySelector('input').focus({preventScroll:true});return}
  day1State.submitted=true;day1State.best=Math.max(day1State.best,day1Score());day1Save();day1Render()
 }
-function day1Retry(){if(!day1State.submitted&&day1Answered()>0&&!confirm('Clear your current Day 1 answers and shuffle the questions?'))return;day1State=day1New(day1State.best);day1OnlyWrong=false;day1Save();day1Render()}
+function day1Retry(){if(!day1State.submitted&&day1Answered()>0&&!confirm('Clear your current answers for this part and shuffle the questions?'))return;day1State=day1New(day1State.best);day1OnlyWrong=false;day1Save();day1Render()}
