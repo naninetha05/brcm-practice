@@ -61,7 +61,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)syncScores(
 function home(){
  const passed=dayModules.filter((m,i)=>m.ids.length&&(day1Load(i)?.best||0)>=Math.ceil(m.ids.length*.9)).length
  app.innerHTML=`<div class="dash"><div><div class="eyebrow">YOUR PRACTICE ROOM</div><h2>Hi, <span id="who"></span>!</h2><p>Choose a day and part. Score at least 90% to pass.</p></div><div class="medal">${passed}/${dayModules.length}<small>passed</small></div></div>
- <div class="deck">`+dayModules.map((m,i)=>`<button class="folder c${i%5}" onclick="day1Open(${i})" aria-label="${m.label}: ${m.title}"><span class="tab" aria-hidden="true"></span><strong style="font-size:clamp(20px,2.8vw,32px);text-align:center">${m.label}</strong><small style="text-align:center;margin-top:8px">${m.title}</small><small style="margin-top:6px">${m.ids.length?m.ids.length+' MCQs':'Coming soon'}</small></button>`).join('')+`</div><p class="instructions">New day-wise progress is saved in this browser for your account name. The shared leaderboard still displays legacy scores.</p>`
+ <div class="deck">`+dayModules.map((m,i)=>`<button class="folder c${i%5}" onclick="day1Open(${i})" aria-label="${m.label}: ${m.title}"><span class="tab" aria-hidden="true"></span><strong style="font-size:clamp(20px,2.8vw,32px);text-align:center">${m.label}</strong><small style="text-align:center;margin-top:8px">${m.title}</small><small style="margin-top:6px">${m.ids.length?m.ids.length+' MCQs':'Coming soon'}</small></button>`).join('')+`</div><p class="instructions">Practice progress and new leaderboard scores are saved in this browser. The old shared leaderboard is available as an archive; new scores are not synced across devices yet.</p>`
  $('who').textContent=user
  scrollTo(0,0)
 }
@@ -145,22 +145,66 @@ function sources(v){
 }
 const endpoint='https://claimpath-scores-naninetha05.smarthull2.chatgpt.site/scores'
 function recordAnswer(i){profile.answers[s.ids[i]]=selected(i).slice()}
-async function showBoard(){
+// New assessment season. Legacy server scores are not mixed with the new question bank.
+const newBoardKey='brcm-leaderboard-six-folders-v1'
+function readNewBoard(){
+ const raw=localStorage.getItem(newBoardKey)
+ if(!raw)return []
+ const rows=JSON.parse(raw)
+ if(!Array.isArray(rows))throw Error('Invalid local leaderboard')
+ return rows
+}
+function recordNewBoardScore(){
+ try{
+  if(!user||!day1State.submitted||day1Answered()!==50)return false
+  const rows=readNewBoard(),id=user.normalize('NFKC').trim().toLowerCase()
+  let row=rows.find(r=>r.id===id)
+  if(!row){row={id,name:user,modules:{}};rows.push(row)}
+  row.name=user
+  row.modules[String(dayModules[dayPart].key)]=day1Score()
+  localStorage.setItem(newBoardKey,JSON.stringify(rows))
+  return true
+ }catch{return false}
+}
+function rankNewBoard(rows){
+ const keys=dayModules.map(m=>String(m.key))
+ return rows.filter(r=>r&&typeof r.name==='string'&&r.modules&&typeof r.modules==='object').map(r=>{
+  const scores=keys.map(k=>r.modules[k]).filter(n=>Number.isInteger(n)&&n>=0&&n<=50)
+  const correct=scores.reduce((a,b)=>a+b,0),attempted=scores.length*50
+  return {name:r.name,correct,attempted,completed:scores.length}
+ }).filter(r=>r.completed>0).sort((a,b)=>b.correct-a.correct||b.correct/b.attempted-a.correct/a.attempted||a.name.localeCompare(b.name))
+}
+function showBoard(){
  if(!board.open)board.showModal()
- standing.textContent='Loading scores…'
+ $('boardTitle').textContent='Leaderboard'
+ $('boardDescription').textContent='New assessment · local to this browser. Ranked by total correct answers, then accuracy. Latest submitted score per folder counts; up to 300 points.'
+ try{
+  const rows=rankNewBoard(readNewBoard())
+  standing.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Player</th><th>Answered</th><th>Score / 300</th><th>Accuracy</th></tr></thead><tbody></tbody></table>':'<p>No new scores yet. Submit any of the six assessments to join this browser’s leaderboard.</p>'
+  for(const [i,row] of rows.slice(0,25).entries()){
+   const tr=standing.querySelector('tbody').insertRow()
+   tr.className=i<3?'rank-'+(i+1):''
+   const ranks=['🥇 1','🥈 2','🥉 3']
+   for(const val of [ranks[i]||i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
+  }
+ }catch{standing.textContent='Browser storage is unavailable. New scores cannot be loaded on this device.'}
+}
+async function showLegacyBoard(){
+ if(!board.open)board.showModal()
+ $('boardTitle').textContent='Archived leaderboard';$('boardDescription').textContent='Previous question bank · shared historical scores (read-only).';standing.textContent='Loading archived scores…'
  await syncScores()
  try{
   const res=await fetch(endpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(9000)})
   if(!res.ok)throw Error()
   const rows=await res.json()
   if(!Array.isArray(rows))throw Error()
-  standing.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Player</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody></tbody></table>':'No scores yet. Submit a level to join the leaderboard.'
+  standing.innerHTML=rows.length?'<table><thead><tr><th>#</th><th>Player</th><th>Attempted</th><th>Correct</th><th>Accuracy</th></tr></thead><tbody></tbody></table>':'No archived scores.'
   for(const [i,row] of rows.slice(0,25).entries()){
    const tr=standing.querySelector('tbody').insertRow()
-   for(const val of [i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
+   tr.className=i<3?'rank-'+(i+1):'';for(const val of [i+1,row.name,row.attempted,row.correct,Math.round(100*row.correct/row.attempted)+'%'])tr.insertCell().textContent=val
   }
   if(dirty)standing.insertAdjacentHTML('afterbegin','<p>Your latest answers are waiting to sync.</p>')
- }catch{standing.innerHTML='Scores are unavailable right now. <button class="plain" onclick="showBoard()">Retry</button>'}
+ }catch{standing.innerHTML='Scores are unavailable right now. <button class="plain" onclick="showLegacyBoard()">Retry</button>'}
 }
 
 
@@ -3051,6 +3095,6 @@ function day1Pick(i,j){if(day1State.submitted)return;day1State.answers[i]=j;cons
 function day1Finish(){
  const i=day1State.ids.findIndex((_,k)=>!Number.isInteger(day1State.answers[k]))
  if(i>=0){const el=$('dayq'+i);el.classList.add('missing');el.querySelector('.hint').textContent='Choose an answer before submitting.';day1Jump(i);el.querySelector('input').focus({preventScroll:true});return}
- day1State.submitted=true;day1State.best=Math.max(day1State.best,day1Score());day1Save();day1Render()
+ day1State.submitted=true;day1State.best=Math.max(day1State.best,day1Score());day1Save();const ranked=recordNewBoardScore();day1Render();if(!ranked)app.insertAdjacentHTML('afterbegin','<p class="instructions" role="status">Your result is shown below, but the new local leaderboard score could not be saved.</p>')
 }
 function day1Retry(){if(!day1State.submitted&&day1Answered()>0&&!confirm('Clear your current answers for this part and shuffle the questions?'))return;day1State=day1New(day1State.best);day1OnlyWrong=false;day1Save();day1Render()}
