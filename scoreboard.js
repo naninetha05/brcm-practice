@@ -116,6 +116,13 @@ function flushScores(){
  return sendingScores
 }
 
+function top25Standings(rows){
+ return rows.filter(row=>row?.source==='current'&&typeof row.name==='string'&&
+  Number.isInteger(row.attempted)&&row.attempted>=50&&row.attempted<=300&&row.attempted%50===0&&
+  Number.isInteger(row.correct)&&row.correct>=0&&row.correct<=row.attempted)
+ .sort((a,b)=>b.correct-a.correct||b.correct/b.attempted-a.correct/a.attempted||a.name.localeCompare(b.name))
+ .slice(0,25)
+}
 function drawStandings(rows){
  const target=$('standing')
  if(!rows.length){
@@ -145,8 +152,9 @@ async function showBoard(){
   const rows=await api('standings',{session})
   if(!Array.isArray(rows))throw Error()
   if(ticket!==boardRequest||!board.open)return
-  drawStandings(rows.filter(row=>row.source==='current'))
-  note.textContent=pendingScores.size?'Your score is waiting to sync.':'Shared across all devices'
+  const ranked=top25Standings(rows)
+  drawStandings(ranked)
+  note.textContent=pendingScores.size?'Your score is waiting to sync.':'Shared across all devices · '+ranked.length+' ranked'
  }catch(error){
   if(ticket===boardRequest&&/log in/i.test(error.message)){
    $('standing').textContent=''
