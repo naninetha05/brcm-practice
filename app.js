@@ -2489,12 +2489,455 @@ day1Bank.push(...[
   "why": "The simplified EOB equations do not assign financial responsibility on a denial. Use the remittance and applicable rules. | Study basis: handwritten notes pp. 14–17; new numerical examples are practice scenarios."
  }
 ]);
+const day3Part2ExtraStart=day1Bank.length;
+day1Bank.push(...[
+ {
+  "topic": "Place of Service (POS)",
+  "q": "How many digits are used in a Place of Service (POS) code?",
+  "opts": [
+   "Two",
+   "Three",
+   "Four",
+   "Five"
+  ],
+  "why": "The handwritten notes define POS as a two-digit code. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "What information does a POS code identify on a professional medical claim?",
+  "opts": [
+   "The setting where medical services were rendered",
+   "The patient's diagnosis",
+   "The amount paid by insurance",
+   "The type of health insurance policy"
+  ],
+  "why": "POS identifies the service setting rather than the diagnosis or payment. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A claim shows POS 11. Which setting does this represent?",
+  "opts": [
+   "Office",
+   "Home",
+   "Inpatient hospital",
+   "Emergency room"
+  ],
+  "why": "POS 11 is Office. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A service line contains POS 12. Where did the patient receive the service?",
+  "opts": [
+   "Home",
+   "Physician's office",
+   "Ambulatory surgical center",
+   "On-campus outpatient hospital"
+  ],
+  "why": "POS 12 identifies a patient's home. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "The POS field contains code 21. Which setting does this identify?",
+  "opts": [
+   "Inpatient hospital",
+   "On-campus outpatient hospital",
+   "Emergency room",
+   "Home"
+  ],
+  "why": "POS 21 is the inpatient hospital setting. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "The claim lists POS 22. Which facility setting does this indicate?",
+  "opts": [
+   "On-campus outpatient hospital",
+   "Inpatient hospital",
+   "Independent ambulatory surgical center",
+   "Physician's office"
+  ],
+  "why": "POS 22 identifies an outpatient department on a hospital's main campus. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "What location is represented by POS 23?",
+  "opts": [
+   "Hospital emergency room",
+   "Inpatient hospital ward",
+   "Freestanding ambulatory surgical center",
+   "Patient's home"
+  ],
+  "why": "POS 23 is the hospital emergency room. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A professional claim shows POS 24. Which type of facility does this identify?",
+  "opts": [
+   "Ambulatory surgical center (ASC)",
+   "Hospital emergency room",
+   "Inpatient hospital",
+   "Physician's office"
+  ],
+  "why": "POS 24 identifies a freestanding ambulatory surgical center. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A patient attends a scheduled examination at a physician's private office, not a hospital department. Which POS is appropriate for that setting?",
+  "opts": [
+   "11",
+   "12",
+   "22",
+   "23"
+  ],
+  "why": "The documented setting is a physician's office, represented by POS 11. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A clinician provides an in-person medical service in a patient's own private residence. Which POS code matches the setting?",
+  "opts": [
+   "12",
+   "11",
+   "21",
+   "24"
+  ],
+  "why": "A service in the patient's private residence matches POS 12. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A physician treats a patient formally admitted to a nonpsychiatric hospital ward. Which POS code matches the inpatient status?",
+  "opts": [
+   "21",
+   "22",
+   "23",
+   "11"
+  ],
+  "why": "The setting and inpatient status identify POS 21. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A patient receives a scheduled diagnostic service in the main-campus hospital outpatient department without being admitted. Which POS code applies to this setting?",
+  "opts": [
+   "22",
+   "21",
+   "24",
+   "12"
+  ],
+  "why": "An on-campus outpatient hospital department is POS 22. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A patient receives immediate treatment in a hospital emergency department before being discharged. Which setting code matches that emergency department encounter?",
+  "opts": [
+   "23",
+   "21",
+   "22",
+   "24"
+  ],
+  "why": "A hospital emergency department is identified by POS 23. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A patient has same-day surgery at a freestanding facility specifically established as an ambulatory surgical center. Which POS code matches that facility?",
+  "opts": [
+   "24",
+   "22",
+   "21",
+   "11"
+  ],
+  "why": "A freestanding ASC is POS 24. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which pair correctly distinguishes inpatient hospital from on-campus outpatient hospital?",
+  "opts": [
+   "Inpatient 21; on-campus outpatient 22",
+   "Inpatient 22; on-campus outpatient 21",
+   "Inpatient 23; on-campus outpatient 24",
+   "Inpatient 11; on-campus outpatient 12"
+  ],
+  "why": "The notes distinguish these two hospital settings using POS 21 and 22. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "A procedure takes place in an on-campus hospital outpatient department rather than in a freestanding ASC. Which comparison is correct?",
+  "opts": [
+   "Hospital outpatient 22; ASC 24",
+   "Hospital outpatient 24; ASC 22",
+   "Hospital outpatient 21; ASC 23",
+   "Hospital outpatient 12; ASC 11"
+  ],
+  "why": "The site matters even when both encounters are outpatient procedures. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which pair correctly identifies the two nonhospital settings in the handwritten POS list?",
+  "opts": [
+   "Office 11 and home 12",
+   "Office 12 and home 11",
+   "Office 21 and home 22",
+   "Office 23 and home 24"
+  ],
+  "why": "Office and home are coded 11 and 12 respectively. | Study basis: handwritten BRCM (1), p. 18."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which CMS-1500 item records the place of service for a service line?",
+  "opts": [
+   "24B",
+   "24D",
+   "24E",
+   "24F"
+  ],
+  "why": "Item 24B is the POS field. Supplemental CMS claim-form detail. | Supplemental reference: CMS claim-form guidance and POS code set."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which POS code identifies an off-campus provider-based hospital outpatient department?",
+  "opts": [
+   "19",
+   "22",
+   "21",
+   "24"
+  ],
+  "why": "CMS identifies off-campus hospital outpatient departments with POS 19, unlike on-campus POS 22. Supplemental CMS code. | Supplemental reference: CMS claim-form guidance and POS code set."
+ },
+ {
+  "topic": "Place of Service (POS)",
+  "q": "Which POS code identifies an urgent care facility that is distinct from a hospital emergency room?",
+  "opts": [
+   "20",
+   "23",
+   "21",
+   "24"
+  ],
+  "why": "CMS identifies urgent care facilities with POS 20. Hospital emergency rooms use POS 23. Supplemental CMS code. | Supplemental reference: CMS claim-form guidance and POS code set."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier category in your notes is associated with how a service is reimbursed?",
+  "opts": [
+   "Payment modifier",
+   "Place of service code",
+   "Diagnosis pointer",
+   "Patient identifier"
+  ],
+  "why": "Payment modifiers may affect reimbursement under applicable payer rules. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier category primarily communicates additional service details?",
+  "opts": [
+   "Informational modifier",
+   "Insurance premium",
+   "Diagnosis code",
+   "Payer identifier"
+  ],
+  "why": "Informational modifiers convey additional details about a service. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "The base procedure is correctly coded, but a documented circumstance must be communicated to the payer. Which coding element can supply that detail?",
+  "opts": [
+   "A suitable CPT or HCPCS modifier",
+   "A different patient account number",
+   "A new insurance premium",
+   "The billed amount alone"
+  ],
+  "why": "A modifier adds qualifying information to the procedure code without replacing the base code. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which statement correctly distinguishes a POS code from a modifier?",
+  "opts": [
+   "POS identifies the service setting; a modifier adds information about the coded service",
+   "POS identifies a diagnosis; a modifier identifies the payer",
+   "Both identify the patient's insurance member ID",
+   "Both replace the base procedure code"
+  ],
+  "why": "POS and modifiers convey different information on the claim. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "A professional claim requires both a service setting and a procedure modifier. Which CMS-1500 item combination is correct?",
+  "opts": [
+   "POS in 24B; modifier with procedure in 24D",
+   "POS in 24D; modifier in 24B",
+   "Both in 24F",
+   "Both in item 21"
+  ],
+  "why": "CMS-1500 uses item 24B for POS and item 24D for procedure codes and modifiers. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Does adding a modifier automatically guarantee claim payment?",
+  "opts": [
+   "No, it must be appropriate and coverage and payment rules still apply",
+   "Yes, any modifier guarantees full payment",
+   "Yes, modifiers cancel all coverage exclusions",
+   "No, because modifiers can never affect payments"
+  ],
+  "why": "An appropriate modifier communicates information; adjudication still depends on the claim and payer rules. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "What should a representative use to confirm that a modifier is appropriate?",
+  "opts": [
+   "Relevant documentation and applicable coding and payer rules",
+   "The amount the representative wants the payer to pay",
+   "A randomly selected modifier",
+   "The patient's name alone"
+  ],
+  "why": "Supplemental practice: modifier selection must be supported by the service documentation and applicable rules. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Two claims contain the same valid base procedure code but different applicable payment modifiers. What may differ between the claims?",
+  "opts": [
+   "The reimbursement calculation",
+   "The patient's date of birth automatically",
+   "The meaning of every diagnosis code",
+   "The patient's insurance member ID automatically"
+  ],
+  "why": "Payment modifiers can affect the applicable reimbursement without replacing the underlying procedure code. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "The payer reports a possible modifier error. What is the appropriate first step?",
+  "opts": [
+   "Review the documented service and applicable coding rules before correcting the claim",
+   "Add unrelated modifiers until the claim pays",
+   "Change the patient's diagnosis without documentation",
+   "Remove all modifiers regardless of their purpose"
+  ],
+  "why": "Supplemental practice: verify the actual error before making a supported correction. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "How many modifiers can the standard CMS-1500 claim form capture on one service line?",
+  "opts": [
+   "Four",
+   "One",
+   "Two",
+   "Six"
+  ],
+  "why": "CMS states the form has capacity for up to four modifiers. Supplemental claim-form detail. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "When applicable payer instructions require payment modifiers before informational modifiers, which order should be used?",
+  "opts": [
+   "Payment modifiers first, then informational modifiers",
+   "Informational modifiers first in every case",
+   "Always put modifiers in alphabetical order",
+   "Always put modifiers in the POS field"
+  ],
+  "why": "Some CMS contractor billing instructions require payment modifiers before informational modifiers; follow the applicable payer instructions. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier identifies the professional component of a diagnostic service when separate component billing is permitted?",
+  "opts": [
+   "26",
+   "TC",
+   "RT",
+   "LT"
+  ],
+  "why": "Modifier 26 identifies the professional component for eligible services. Supplemental CMS example. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier identifies the technical component when a diagnostic service can be billed in separate components?",
+  "opts": [
+   "TC",
+   "26",
+   "25",
+   "50"
+  ],
+  "why": "TC identifies the technical component for eligible services. Supplemental CMS example. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "For an eligible diagnostic test, a physician bills only the interpretation and report rather than the equipment-related component. Which modifier indicates the professional portion?",
+  "opts": [
+   "26",
+   "TC",
+   "LT",
+   "50"
+  ],
+  "why": "The interpretation is the professional component in this simplified example. Supplemental CMS practice. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier is used to identify a service performed on the right side of the body when laterality coding is applicable?",
+  "opts": [
+   "RT",
+   "LT",
+   "TC",
+   "26"
+  ],
+  "why": "RT denotes the right side. Supplemental CMS laterality example. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier identifies the left side of the body when laterality coding is applicable?",
+  "opts": [
+   "LT",
+   "RT",
+   "TC",
+   "25"
+  ],
+  "why": "LT denotes the left side. Supplemental CMS laterality example. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier identifies a bilateral procedure when applicable coding and payer rules permit it?",
+  "opts": [
+   "50",
+   "26",
+   "TC",
+   "25"
+  ],
+  "why": "Modifier 50 identifies a bilateral procedure when appropriate. Supplemental CMS example. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which modifier can be appended to an E/M code for a significant, separately identifiable evaluation and management service on the same day as another procedure, when supported?",
+  "opts": [
+   "25",
+   "50",
+   "RT",
+   "TC"
+  ],
+  "why": "Modifier 25 indicates a separately identifiable E/M service under the applicable requirements. Supplemental CMS example. | Supplemental reference: CMS claim-form and modifier guidance."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "A valid procedure code describes the service, and a supported modifier identifies its right-sided location. What happens to the base procedure code?",
+  "opts": [
+   "It remains the procedure code and the appropriate modifier is appended",
+   "It is replaced entirely by the POS code",
+   "It is replaced by the patient's diagnosis",
+   "It becomes the insurance claim number"
+  ],
+  "why": "This applies the handwritten principle that a modifier adds information without changing the base code. | Study basis: handwritten MOD notes; applied examples where relevant."
+ },
+ {
+  "topic": "Modifiers (MOD)",
+  "q": "Which statement about payment and informational modifiers is most accurate?",
+  "opts": [
+   "They describe different functions, and the actual effect depends on the code and payer rules",
+   "Every informational modifier always increases reimbursement",
+   "Payment modifiers must replace the base CPT code",
+   "Modifiers exist only for inpatient claims"
+  ],
+  "why": "The two categories in the handwritten notes describe functions; actual coding and reimbursement rules depend on context. | Study basis: handwritten MOD notes; applied examples where relevant."
+ }
+]);
 const dayModules=[
  {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i)},
  {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:Array.from({length:50},(_,i)=>day2Part1Start+i)},
  {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:Array.from({length:50},(_,i)=>day2Part2Start+i)},
  {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:Array.from({length:50},(_,i)=>day3Part1Start+i)},
- {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:5,ids:day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i)}
+ {label:'Day 3, Part II',title:'Place of Service (POS) &amp; Modifiers',key:'5-v2',ids:[...day1Bank.slice(day1OriginalCount,day2Part1Start).map((_,i)=>day1OriginalCount+i),...Array.from({length:40},(_,i)=>day3Part2ExtraStart+i)]}
 ];
 let day1State,day1OnlyWrong=false,dayPart=0;
 function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+dayModules[i].key}
@@ -2505,6 +2948,19 @@ function day1Load(i=dayPart){
  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
  const x=read(day1Key(i))
  if(day1Valid(x,ids))return x
+ if(dayModules[i].key==='5-v2'){
+  const previousIds=ids.slice(0,10)
+  const previous=read('brcm-daypart-v1:'+user.toLowerCase()+':5')
+  if(!day1Valid(previous,previousIds))return null
+  const entries=shuffle(ids.map(id=>{
+   const j=previous.ids.indexOf(id)
+   const answer=j>=0?previous.answers[j]:undefined
+   return {id,order:j>=0?previous.order[j].slice():shuffle([0,1,2,3]),answer:Number.isInteger(answer)&&answer>=0&&answer<4?answer:undefined}
+  }))
+  const migrated={ids:entries.map(e=>e.id),order:entries.map(e=>e.order),answers:{},submitted:false,best:0}
+  entries.forEach((e,j)=>{if(e.answer!==undefined)migrated.answers[j]=e.answer})
+  return migrated
+ }
  if(i!==0)return null
  const prev=read('brcm-day1-v1:'+user.toLowerCase())
  const original=day1Valid(prev,ids)?prev:null
