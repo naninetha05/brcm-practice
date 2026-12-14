@@ -3023,7 +3023,7 @@ day1Bank.push(...[
  }
 ]);
 const dayModules=[
- {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i)},
+ {label:'Day 1',title:'Healthcare Basics &amp; RCM Cycle',key:'day1-merged',ids:day1Bank.slice(0,day1OriginalCount).map((_,i)=>i===9?250:i)},
  {label:'Day 2, Part I',title:'Government Insurance',key:2,ids:Array.from({length:50},(_,i)=>day2Part1Start+i)},
  {label:'Day 2, Part II',title:'Liability &amp; Commercial Insurance',key:3,ids:Array.from({length:50},(_,i)=>day2Part2Start+i)},
  {label:'Day 3, Part I',title:'Payment Posting &amp; EOB Calculations',key:4,ids:Array.from({length:50},(_,i)=>day3Part1Start+i)},
@@ -3034,7 +3034,7 @@ let day1State,day1OnlyWrong=false,dayPart=0;
 function day1Key(i=dayPart){return 'brcm-daypart-v1:'+user.toLowerCase()+':'+dayModules[i].key}
 function day1Valid(x,ids){return !!(x&&Array.isArray(x.ids)&&x.ids.length===ids.length&&new Set(x.ids).size===ids.length&&x.ids.every(id=>ids.includes(id))&&Array.isArray(x.order)&&x.order.length===ids.length&&x.order.every(a=>Array.isArray(a)&&a.length===4&&new Set(a).size===4&&a.every(j=>Number.isInteger(j)&&j>=0&&j<4))&&x.answers&&typeof x.answers==='object'&&Number.isFinite(x.best)&&x.best>=0&&x.best<=ids.length)}
 function day1Load(i=dayPart){
- const ids=dayModules[i].ids
+ let ids=dayModules[i].ids
  if(!ids.length)return null
  const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
  const x=read(day1Key(i))
@@ -3053,11 +3053,23 @@ function day1Load(i=dayPart){
   return migrated
  }
  if(i!==0)return null
+ // Replace the retired question without transferring its answer to the new question.
+ const upgrade=old=>{
+  if(!old)return null
+  const j=old.ids.indexOf(9)
+  if(j<0)return old
+  const migrated={...old,ids:old.ids.map(id=>id===9?250:id),order:old.order.map(a=>a.slice()),answers:{...old.answers},submitted:false}
+  delete migrated.answers[j]
+  migrated.order[j]=shuffle([0,1,2,3])
+  return migrated
+ }
+ ids=ids.map(id=>id===250?9:id)
+ if(day1Valid(x,ids))return upgrade(x)
  const prev=read('brcm-day1-v1:'+user.toLowerCase())
  const original=day1Valid(prev,ids)?prev:null
  const splitIds=[ids.filter(id=>day1Bank[id].topic!=='RCM cycle'),ids.filter(id=>day1Bank[id].topic==='RCM cycle')]
  const split=splitIds.map((group,k)=>{const old=read('brcm-daypart-v1:'+user.toLowerCase()+':'+k);return day1Valid(old,group)?old:null})
- if(!split.some(Boolean))return original
+ if(!split.some(Boolean))return upgrade(original)
  const parts=splitIds.map((group,k)=>{
   const saved=split[k]||original
   return {submitted:!!saved?.submitted,entries:group.map(id=>{
@@ -3070,7 +3082,7 @@ function day1Load(i=dayPart){
  const next={ids:entries.map(e=>e.id),order:entries.map(e=>e.order),answers:{},submitted:parts.every(p=>p.submitted)&&entries.every(e=>e.answer!==undefined),best:original?.best||0}
  entries.forEach((e,j)=>{if(e.answer!==undefined)next.answers[j]=e.answer})
  if(next.submitted)next.best=Math.max(next.best,Object.values(next.answers).filter(a=>a===0).length)
- return next
+ return upgrade(next)
 }
 function day1Save(){try{localStorage.setItem(day1Key(),JSON.stringify(day1State));return true}catch{return false}}
 function day1New(best=0){const ids=shuffle(dayModules[dayPart].ids.slice());return {ids,order:ids.map(()=>shuffle([0,1,2,3])),answers:{},submitted:false,best}}
