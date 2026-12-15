@@ -116,13 +116,18 @@ function flushScores(){
  return sendingScores
 }
 
-function top25Standings(rows){
- return rows.filter(row=>row?.source==='current'&&typeof row.name==='string'&&
-  Number.isInteger(row.attempted)&&row.attempted>=50&&row.attempted<=300&&row.attempted%50===0&&
+// Accept numeric totals serialized as either integers or decimal digit strings.
+function standingInteger(value){
+ return typeof value==='string'&&/^\d{1,3}$/.test(value)?Number(value):value
+}
+function eligibleStandings(rows){
+ return rows.filter(row=>row?.source==='current'&&typeof row.name==='string'&&row.name.trim())
+ .map(row=>({...row,attempted:standingInteger(row.attempted),correct:standingInteger(row.correct)}))
+ .filter(row=>Number.isInteger(row.attempted)&&row.attempted>=50&&row.attempted<=300&&row.attempted%50===0&&
   Number.isInteger(row.correct)&&row.correct>=0&&row.correct<=row.attempted)
  .sort((a,b)=>b.correct-a.correct||b.correct/b.attempted-a.correct/a.attempted||a.name.localeCompare(b.name))
- .slice(0,25)
 }
+function top25Standings(rows){return eligibleStandings(rows).slice(0,25)}
 function drawStandings(rows){
  const target=$('standing')
  if(!rows.length){
@@ -152,9 +157,14 @@ async function showBoard(){
   const rows=await api('standings',{session})
   if(!Array.isArray(rows))throw Error()
   if(ticket!==boardRequest||!board.open)return
-  const ranked=top25Standings(rows)
+  const eligible=eligibleStandings(rows),ranked=eligible.slice(0,25)
   drawStandings(ranked)
-  note.textContent=pendingScores.size?'Your score is waiting to sync.':'Shared across all devices · '+ranked.length+' ranked'
+  const currentCount=rows.filter(row=>row?.source==='current').length
+  const invalidCount=currentCount-eligible.length
+  note.textContent=(pendingScores.size?'Your score is waiting to sync. · ':'')+
+   'Showing '+ranked.length+' of '+eligible.length+' eligible players · Server returned '+rows.length+' rows'+
+   (invalidCount?' · '+invalidCount+' current rows have invalid or incomplete totals':'')+
+   (rows.length>currentCount?' · '+(rows.length-currentCount)+' rows not marked current':'')
  }catch(error){
   if(ticket===boardRequest&&/log in/i.test(error.message)){
    $('standing').textContent=''
